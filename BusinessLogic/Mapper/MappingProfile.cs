@@ -10,7 +10,6 @@ using BusinessLogic.Models.Product;
 using BusinessLogic.Models.User;
 using Newtonsoft.Json;
 using Repository.Entity;
-using Repository.Enums.Types;
 
 namespace BusinessLogic.Mapper;
 
@@ -33,25 +32,35 @@ public class MappingProfile : Profile
             .ForMember(dest => dest.Settings,
                 opt => opt.MapFrom(src => JsonConvert.SerializeObject(src.Settings, AppJsonSettings.Default)));
 
-        #pragma warning disable CS0618
         CreateMap<ProductCreateModel, Product>()
             .ForMember(dest => dest.Categories,
-                opt => opt.MapFrom(src => src.Categories != null
-                    ? src.Categories.Select(c => new ProductCategory { CategoryId = (ulong)c }).ToList()
+                opt => opt.MapFrom(src => src.CategoryIds != null
+                    ? src.CategoryIds.Distinct().Select(id => new ProductCategory { CategoryId = id }).ToList()
                     : new List<ProductCategory>()))
             .ForMember(dest => dest.Images,
                 opt => opt.MapFrom(src => src.Images != null
-                    ? src.Images.Select(i => new ProductImage { ImageUrl = i }).ToList()
+                    ? src.Images.Where(i => !string.IsNullOrWhiteSpace(i)).Distinct().Select(i => new ProductImage { ImageUrl = i }).ToList()
                     : new List<ProductImage>()));
 
         CreateMap<Product, ProductReadModel>()
-            .ForCtorParam(nameof(ProductReadModel.Categories),
+            .ForCtorParam(nameof(ProductReadModel.CategoryIds),
                 opt => opt.MapFrom(src => src.Categories != null
-                    ? src.Categories.Select(pc => (CategoryType)pc.CategoryId).ToList()
-                    : new List<CategoryType>()))
+                    ? src.Categories
+                        .Where(pc => pc.DeletedAt == null && (pc.Category == null || pc.Category.DeletedAt == null))
+                        .Select(pc => pc.CategoryId)
+                        .ToList()
+                    : new List<ulong>()))
+            .ForCtorParam(nameof(ProductReadModel.CategoryNames),
+                opt => opt.MapFrom(src => src.Categories != null
+                    ? src.Categories
+                        .Where(pc => pc.DeletedAt == null && pc.Category != null && pc.Category.DeletedAt == null)
+                        .Select(pc => pc.Category!.Name)
+                        .OrderBy(n => n)
+                        .ToList()
+                    : new List<string>()))
             .ForCtorParam(nameof(ProductReadModel.Images),
                 opt => opt.MapFrom(src => src.Images != null
-                    ? src.Images.Select(pi => pi.ImageUrl).ToList()
+                    ? src.Images.Where(pi => pi.DeletedAt == null).Select(pi => pi.ImageUrl).ToList()
                     : new List<string>()));
 
         CreateMap<Product, ProductListingModel>()
@@ -59,25 +68,35 @@ public class MappingProfile : Profile
                 opt => opt.MapFrom(src => src.Description.Length > 100
                     ? src.Description.Substring(0, 100) + "..."
                     : src.Description))
-            .ForCtorParam(nameof(ProductListingModel.Categories),
+            .ForCtorParam(nameof(ProductListingModel.CategoryIds),
                 opt => opt.MapFrom(src => src.Categories != null
-                    ? src.Categories.Select(pc => (CategoryType)pc.CategoryId).ToList()
-                    : new List<CategoryType>()))
+                    ? src.Categories
+                        .Where(pc => pc.DeletedAt == null && (pc.Category == null || pc.Category.DeletedAt == null))
+                        .Select(pc => pc.CategoryId)
+                        .ToList()
+                    : new List<ulong>()))
+            .ForCtorParam(nameof(ProductListingModel.CategoryNames),
+                opt => opt.MapFrom(src => src.Categories != null
+                    ? src.Categories
+                        .Where(pc => pc.DeletedAt == null && pc.Category != null && pc.Category.DeletedAt == null)
+                        .Select(pc => pc.Category!.Name)
+                        .OrderBy(n => n)
+                        .ToList()
+                    : new List<string>()))
             .ForCtorParam(nameof(ProductListingModel.FirstImageUrl),
-                opt => opt.MapFrom(src => src.Images != null && src.Images.Any()
-                    ? src.Images.First().ImageUrl
+                opt => opt.MapFrom(src => src.Images != null && src.Images.Any(pi => pi.DeletedAt == null)
+                    ? src.Images.First(pi => pi.DeletedAt == null).ImageUrl
                     : string.Empty));
 
         CreateMap<ProductUpdateModel, Product>()
             .ForMember(dest => dest.Categories,
-                opt => opt.MapFrom(src => src.Categories != null
-                    ? src.Categories.Select(c => new ProductCategory { ProductId = src.Id, CategoryId = (ulong)c }).ToList()
+                opt => opt.MapFrom(src => src.CategoryIds != null
+                    ? src.CategoryIds.Distinct().Select(id => new ProductCategory { ProductId = src.Id, CategoryId = id }).ToList()
                     : new List<ProductCategory>()))
             .ForMember(dest => dest.Images,
                 opt => opt.MapFrom(src => src.Images != null
-                    ? src.Images.Select(i => new ProductImage { ProductId = src.Id, ImageUrl = i }).ToList()
+                    ? src.Images.Where(i => !string.IsNullOrWhiteSpace(i)).Distinct().Select(i => new ProductImage { ProductId = src.Id, ImageUrl = i }).ToList()
                     : new List<ProductImage>()));
-        #pragma warning restore CS0618
 
         CreateMap<CartEntryCreateModel, CartEntry>();
         CreateMap<CartEntry, CartEntryReadModel>()

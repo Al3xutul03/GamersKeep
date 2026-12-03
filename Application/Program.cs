@@ -1,4 +1,6 @@
 using Application.Security;
+using Application.Services;
+using Application.Services.Abstractions;
 using BusinessLogic.Mapper;
 using BusinessLogic.Services;
 using BusinessLogic.Options;
@@ -47,6 +49,7 @@ builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IProductService, ProductService>();
+builder.Services.AddScoped<IImageStorageService, LocalImageStorageService>();
 builder.Services.AddScoped<ICartService, CartService>();
 builder.Services.AddScoped<IStockService, StockService>();
 builder.Services.AddScoped<IAddressService, AddressService>();

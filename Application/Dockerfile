@@ -148,4 +148,7 @@ RUN dotnet publish "./Application.csproj" -c $BUILD_CONFIGURATION -o /app/publis
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
+USER root
+RUN mkdir -p /app/wwwroot/img/products && chown -R "$APP_UID:$APP_UID" /app/wwwroot/img/products
+USER $APP_UID
 ENTRYPOINT ["/usr/local/bin/start.sh"]

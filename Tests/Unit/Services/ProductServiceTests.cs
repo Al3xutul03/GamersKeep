@@ -102,12 +102,12 @@ public class ProductServiceTests
     [TestMethod]
     public async Task GetProductListingsAsync_FilterByCategory_ReturnsMatchingProducts()
     {
-        var filter = new SearchFilterModel(Category: CategoryType.Strategy);
+        var filter = new SearchFilterModel(CategoryId: 1ul);
 
         var listings = await _productService.GetProductListingsAsync(1, 10, filter);
 
         Assert.HasCount(3, listings);
-        Assert.IsTrue(listings.All(l => l.Categories.Contains(CategoryType.Strategy)));
+        Assert.IsTrue(listings.All(l => l.CategoryIds.Contains(1ul)));
     }
 
     [TestMethod]

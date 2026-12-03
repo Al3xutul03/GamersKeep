@@ -9,5 +9,6 @@ public record ProductListingModel(
     string ShortDescription,
     decimal Price,
     uint Stock,
-    ICollection<CategoryType> Categories,
+    ICollection<ulong> CategoryIds,
+    IReadOnlyList<string> CategoryNames,
     string FirstImageUrl);

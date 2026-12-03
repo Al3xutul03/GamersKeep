@@ -22,4 +22,13 @@ public class WishlistRepository(DbContext context)
 
         return await query.Where(w => w.UserId == userId).ToListAsync();
     }
+
+    public async Task RemoveByProductIdAsync(ulong productId)
+    {
+        var entries = await _dbSet.Where(w => w.ProductId == productId).ToListAsync();
+        if (entries.Count > 0)
+        {
+            _dbSet.RemoveRange(entries);
+        }
+    }
 }
