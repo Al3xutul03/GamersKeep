@@ -300,21 +300,18 @@ public class ProductService(
             .ToList();
     }
 
-    #pragma warning disable CS0618
     private static Expression<Func<Product, bool>> CreateFilterExpression(SearchFilterModel filter)
     {
         var normalizedSlug = string.IsNullOrWhiteSpace(filter.CategorySlug)
             ? null
             : CategoryService.GenerateSlug(filter.CategorySlug);
 
-        ulong? effectiveCategoryId = filter.CategoryId ?? (filter.Category.HasValue ? (ulong)filter.Category.Value : null);
-
         return p => p.DeletedAt == null &&
                     (string.IsNullOrEmpty(filter.SearchQuery) || p.Name.Contains(filter.SearchQuery)) &&
                     (!filter.AgeRating.HasValue || p.AgeRating == filter.AgeRating.Value) &&
-                    (!effectiveCategoryId.HasValue || p.Categories.Any(c =>
+                    (!filter.CategoryId.HasValue || p.Categories.Any(c =>
                         c.DeletedAt == null &&
-                        c.CategoryId == effectiveCategoryId.Value &&
+                        c.CategoryId == filter.CategoryId.Value &&
                         (c.Category == null || c.Category.DeletedAt == null))) &&
                     (normalizedSlug == null || p.Categories.Any(c =>
                         c.DeletedAt == null &&
@@ -325,5 +322,4 @@ public class ProductService(
                     (!filter.MaxPrice.HasValue || p.Price <= filter.MaxPrice.Value) &&
                     (filter.IncludeOutOfStock || p.Stock > 0);
     }
-    #pragma warning restore CS0618
 }

@@ -1,19 +1,8 @@
-﻿@{
-    ViewData["Title"] = "Acasă";
+﻿@model IReadOnlyList<BusinessLogic.Models.Category.CategoryDto>
 
-    var categories = new (string Key, string Label)[]
-  {
-        ("Strategy", "Strategie"),
-        ("Family", "Familie"),
-        ("Party", "Party"),
-        ("Cooperative", "Cooperative"),
-        ("TTRPG", "TTRPG"),
-        ("TradingCardGame", "Jocuri de cărți"),
-        ("Accessory", "Accesorii"),
-        ("Miniatures", "Miniaturi"),
-        ("PaintingSupplies", "Pictură"),
-        ("Other", "Merchandise")
-  };
+@{
+    ViewData["Title"] = "Acasă";
+    var categories = Model ?? Array.Empty<BusinessLogic.Models.Category.CategoryDto>();
 }
 
 <section class="hero-landing hero-landing--image" style="--hero-image: url('@Url.Content("~/img/hero.jpg")')">
@@ -40,9 +29,9 @@
     </div>
 
     <div class="chip-row">
-        @foreach (var c in categories)
+        @foreach (var c in categories.Take(12))
         {
-            <a class="chip" asp-controller="Catalog" asp-action="Index" asp-route-Category="@c.Key">@c.Label</a>
+            <a class="chip" asp-controller="Catalog" asp-action="Index" asp-route-CategorySlug="@c.Slug">@c.Name</a>
         }
     </div>
 </section>

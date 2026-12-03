@@ -63,6 +63,10 @@
             {
                 <span class="badge badge--success">În stoc</span>
             }
+            @foreach (var categoryName in product.CategoryNames)
+            {
+                <span class="badge">@categoryName</span>
+            }
         </div>
 
         <p class="pdp__price">@product.Price.ToString("F2") RON</p>

@@ -1,0 +1,88 @@
+@model Application.Models.Admin.AdminCategoriesViewModel
+
+@{
+    ViewData["Title"] = "Categorii · Admin";
+}
+
+<div class="page-head">
+    <h1 class="page-head__title">Categorii</h1>
+    <p class="page-head__sub">@Model.Categories.Count categorii active</p>
+</div>
+
+<partial name="_AdminNav" />
+<partial name="_AdminAlerts" />
+
+<section class="card" style="margin-bottom: 1.5rem;">
+    <h2 class="cart-summary__title" style="margin-bottom: 1rem;">Adaugă categorie nouă</h2>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert--error" role="alert">
+            <div asp-validation-summary="All"></div>
+        </div>
+    }
+
+    <form asp-controller="Admin" asp-action="CreateCategory" method="post">
+        @Html.AntiForgeryToken()
+        <div class="grid-2">
+            <div class="field">
+                <label class="field__label" asp-for="NewCategory.Name">Nume categorie</label>
+                <input class="field__input" asp-for="NewCategory.Name" required maxlength="100" placeholder="ex. Deckbuilders" />
+                <span class="field__error" asp-validation-for="NewCategory.Name"></span>
+            </div>
+            <div class="field">
+                <label class="field__label" asp-for="NewCategory.Slug">Slug (opțional)</label>
+                <input class="field__input" asp-for="NewCategory.Slug" maxlength="100" placeholder="generat automat din nume" />
+                <span class="field__hint">Lăsat gol, se generează automat URL-safe.</span>
+            </div>
+        </div>
+        <div class="field">
+            <label class="field__label" asp-for="NewCategory.Description">Descriere</label>
+            <textarea class="field__input" asp-for="NewCategory.Description" rows="2" required style="padding-block: 0.75rem;"></textarea>
+            <span class="field__error" asp-validation-for="NewCategory.Description"></span>
+        </div>
+        <button type="submit" class="btn btn--primary">Adaugă categoria</button>
+    </form>
+</section>
+
+<section class="card admin-section">
+    @if (Model.Categories.Count == 0)
+    {
+        <p class="hero__text">Nu există categorii active.</p>
+    }
+    else
+    {
+        <table class="order-table">
+            <thead>
+                <tr>
+                    <th>Nume</th>
+                    <th>Slug</th>
+                    <th>Descriere</th>
+                    <th class="num">Produse</th>
+                    <th class="num">Acțiuni</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var cat in Model.Categories)
+                {
+                    <tr>
+                        <td><strong>@cat.Name</strong></td>
+                        <td><code>@cat.Slug</code></td>
+                        <td style="max-width: 420px; color: var(--muted);">@cat.Description</td>
+                        <td class="num"><span class="badge">@cat.ProductCount</span></td>
+                        <td class="num">
+                            <a class="btn btn--ghost btn--sm" href="/admin/categories/@cat.Id/edit">Editează</a>
+                            <form asp-controller="Admin" asp-action="DeleteCategory" asp-route-id="@cat.Id" method="post" style="display: inline;">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn--danger btn--sm"
+                                        onclick="return confirm('Sigur dorești să ștergi categoria „@cat.Name”?');">
+                                    Șterge
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</section>
