@@ -1,6 +1,7 @@
 ﻿using BusinessLogic.Models.Category;
 using BusinessLogic.Models.Order;
 using BusinessLogic.Models.Product;
+using BusinessLogic.Models.Review;
 using Repository.Enums.Types;
 using System.ComponentModel.DataAnnotations;
 
@@ -78,3 +79,8 @@ public class AdminCategoryFormViewModel
 public record AdminCategoriesViewModel(
     IReadOnlyList<CategoryDto> Categories,
     AdminCategoryFormViewModel NewCategory);
+
+public record AdminReviewsViewModel(
+    IReadOnlyList<AdminReviewDto> Reviews,
+    bool? IsHiddenFilter,
+    ulong? ProductIdFilter);

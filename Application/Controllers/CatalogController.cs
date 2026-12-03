@@ -11,7 +11,8 @@ namespace Application.Controllers;
 public class CatalogController(
     IProductService productService,
     IWishlistService wishlistService,
-    ICategoryService categoryService) : Controller
+    ICategoryService categoryService,
+    IReviewService reviewService) : Controller
 {
     private const string VariantSeparator = " – ";
 
@@ -122,9 +123,21 @@ public class CatalogController(
             }
         }
 
+        var currentUserId = TryGetCurrentUserId();
+        var reviewSummary = await reviewService.GetProductReviewsSummaryAsync(id, currentUserId);
+        model.Reviews = reviewSummary.Reviews;
+        model.CanUserReview = reviewSummary.CanUserReview;
+        model.CurrentUserReview = reviewSummary.CurrentUserReview;
+
         ViewData["WishlistIds"] = await LoadWishlistIdsAsync();
 
         return View(model);
+    }
+
+    private ulong? TryGetCurrentUserId()
+    {
+        var claim = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        return ulong.TryParse(claim, out var userId) ? userId : null;
     }
 
     private async Task<HashSet<ulong>> LoadWishlistIdsAsync()
