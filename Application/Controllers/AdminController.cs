@@ -1,10 +1,11 @@
 ﻿using Application.Models.Admin;
+using Application.Security;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Application.Controllers;
 
-[Authorize(Roles = "Admin")]
+[Authorize(Policy = AdminAuthorizationPolicies.AdminOnly)]
 [Route("admin")]
 public class AdminController : Controller
 {

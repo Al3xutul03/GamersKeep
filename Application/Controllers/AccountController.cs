@@ -1,4 +1,5 @@
 ﻿using Application.Models;
+using Application.Security;
 using BusinessLogic.Models.Login;
 using BusinessLogic.Models.User;
 using BusinessLogic.Services.Abstractions;
@@ -67,6 +68,13 @@ public class AccountController(IAuthService authService) : Controller
         return RedirectToAction("Login");
     }
 
+    [HttpGet, AllowAnonymous]
+    public IActionResult AccessDenied(string? returnUrl = null)
+    {
+        Response.StatusCode = StatusCodes.Status403Forbidden;
+        return View(model: returnUrl);
+    }
+
     /// <summary>
     /// Builds the login cookie from the claims inside the JWT issued by <see cref="IAuthService"/>.
     /// </summary>
@@ -82,7 +90,7 @@ public class AccountController(IAuthService authService) : Controller
         };
 
         if (jwt.Claims.FirstOrDefault(c => c.Type == "isAdmin")?.Value == "true")
-            claims.Add(new Claim(ClaimTypes.Role, "Admin"));
+            claims.Add(new Claim(ClaimTypes.Role, AdminAuthorizationPolicies.AdminRole));
 
         var principal = new ClaimsPrincipal(
             new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme));

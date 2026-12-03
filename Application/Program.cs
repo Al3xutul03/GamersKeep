@@ -1,3 +1,4 @@
+using Application.Security;
 using BusinessLogic.Mapper;
 using BusinessLogic.Services;
 using BusinessLogic.Options;
@@ -65,13 +66,23 @@ builder.Services
     {
         o.LoginPath = "/Account/Login";
         o.LogoutPath = "/Account/Logout";
-        o.AccessDeniedPath = "/Account/Login";
+        o.AccessDeniedPath = "/Account/AccessDenied";
         o.Cookie.HttpOnly = true;
         o.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest; 
         o.Cookie.SameSite = SameSiteMode.Lax;
         o.SlidingExpiration = true;
         o.ExpireTimeSpan = TimeSpan.FromDays(7);
+        o.Events = new CookieAuthenticationEvents
+        {
+            OnValidatePrincipal = AdminCookieValidator.ValidatePrincipalAsync,
+            OnRedirectToAccessDenied = AdminCookieValidator.HandleAccessDeniedAsync,
+        };
     });
+
+builder.Services.AddAuthorizationBuilder()
+    .AddPolicy(AdminAuthorizationPolicies.AdminOnly, policy =>
+        policy.RequireAuthenticatedUser()
+              .RequireRole(AdminAuthorizationPolicies.AdminRole));
 
 var app = builder.Build();
 
