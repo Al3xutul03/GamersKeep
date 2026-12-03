@@ -133,6 +133,10 @@ public class MappingProfile : Profile
 
         CreateMap<Order, OrderDetailDto>()
             .ForCtorParam(nameof(OrderDetailDto.Items),
-                opt => opt.MapFrom(src => src.Items));
+                opt => opt.MapFrom(src => src.Items))
+            .ForCtorParam(nameof(OrderDetailDto.CustomerName),
+                opt => opt.MapFrom(src => src.User != null ? src.User.Name : src.ShippingFullName))
+            .ForCtorParam(nameof(OrderDetailDto.CustomerEmail),
+                opt => opt.MapFrom(src => src.User != null ? src.User.Email : null));
     }
 }

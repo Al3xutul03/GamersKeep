@@ -35,6 +35,8 @@ public record OrderDetailDto(
     OrderStatusType Status,
     DateTime CreatedAt,
     DateTime? PaidAt,
+    DateTime? ShippedAt,
+    DateTime? DeliveredAt,
     DateTime? CancelledAt,
     string ShippingFullName,
     string ShippingPhone,
@@ -46,4 +48,37 @@ public record OrderDetailDto(
     decimal DeliveryCost,
     decimal Subtotal,
     decimal Total,
-    IReadOnlyList<OrderItemDto> Items);
+    IReadOnlyList<OrderItemDto> Items,
+    string? CustomerName = null,
+    string? CustomerEmail = null);
+
+/// <summary>
+/// Result of attempting an order lifecycle status transition.
+/// </summary>
+public record OrderTransitionResult(
+    bool Success,
+    string? ErrorMessage,
+    OrderStatusType? NewStatus);
+
+/// <summary>
+/// Summary row for admin order tables with allowed next lifecycle transitions.
+/// </summary>
+public record AdminOrderSummaryDto(
+    ulong Id,
+    string OrderNumber,
+    string CustomerName,
+    string CustomerEmail,
+    DateTime CreatedAt,
+    decimal Total,
+    OrderStatusType Status,
+    IReadOnlyList<OrderStatusType> AllowedTransitions);
+
+/// <summary>
+/// Live database-backed metrics and recent orders for the Admin Dashboard.
+/// </summary>
+public record AdminDashboardDto(
+    int OrdersToday,
+    decimal RevenueLast7Days,
+    int AwaitingShipment,
+    int LowStockCount,
+    IReadOnlyList<AdminOrderSummaryDto> RecentOrders);
