@@ -52,6 +52,8 @@ public static class MySqlContainerFixture
     public static async Task ResetAsync()
     {
         await using var context = CreateContext();
+        await context.Reviews.ExecuteDeleteAsync();
+        await context.Orders.ExecuteDeleteAsync();
         await context.Users.ExecuteDeleteAsync();
     }
 }

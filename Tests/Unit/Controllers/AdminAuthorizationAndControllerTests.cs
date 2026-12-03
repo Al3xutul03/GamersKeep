@@ -4,6 +4,7 @@ using Application.Security;
 using Application.Services.Abstractions;
 using BusinessLogic.Models.Category;
 using BusinessLogic.Models.Order;
+using BusinessLogic.Models.Review;
 using BusinessLogic.Services.Abstractions;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -176,6 +177,58 @@ public class AdminAuthorizationAndControllerTests
 
         Assert.IsNotNull(result);
         Assert.AreEqual(nameof(AdminController.Categories), result!.ActionName);
+        Assert.IsNotNull(controller.TempData["AdminSuccess"]);
+    }
+
+    [TestMethod]
+    public async Task AdminController_Reviews_ReturnsFilteredViewModel()
+    {
+        var reviewService = Substitute.For<IReviewService>();
+        reviewService.GetAllForAdminAsync(true, 10ul)
+            .Returns(new List<AdminReviewDto>
+            {
+                new(1, 10, "Catan", 2, "Maria", "maria@test.com", 2, "Hidden", true, DateTime.UtcNow, DateTime.UtcNow)
+            });
+
+        var controller = new AdminController(
+            Substitute.For<IOrderService>(),
+            Substitute.For<IProductService>(),
+            Substitute.For<ICategoryService>(),
+            Substitute.For<IImageStorageService>(),
+            reviewService);
+
+        var result = await controller.Reviews(isHidden: true, productId: 10ul) as ViewResult;
+
+        Assert.IsNotNull(result);
+        var vm = result!.Model as AdminReviewsViewModel;
+        Assert.IsNotNull(vm);
+        Assert.HasCount(1, vm!.Reviews);
+        Assert.IsTrue(vm.IsHiddenFilter);
+        Assert.AreEqual(10ul, vm.ProductIdFilter);
+    }
+
+    [TestMethod]
+    public async Task AdminController_SetReviewVisibility_CallsServiceAndSetsFlashMessage()
+    {
+        var reviewService = Substitute.For<IReviewService>();
+        reviewService.SetVisibilityAsync(5ul, true)
+            .Returns(new AdminReviewDto(5, 10, "Catan", 2, "Maria", "maria@test.com", 1, "Spam", true, DateTime.UtcNow, DateTime.UtcNow));
+
+        var controller = new AdminController(
+            Substitute.For<IOrderService>(),
+            Substitute.For<IProductService>(),
+            Substitute.For<ICategoryService>(),
+            Substitute.For<IImageStorageService>(),
+            reviewService);
+
+        var httpContext = new DefaultHttpContext();
+        controller.ControllerContext = new ControllerContext { HttpContext = httpContext };
+        controller.TempData = new TempDataDictionary(httpContext, Substitute.For<ITempDataProvider>());
+
+        var result = await controller.SetReviewVisibility(5ul, isHidden: true) as RedirectToActionResult;
+
+        Assert.IsNotNull(result);
+        Assert.AreEqual(nameof(AdminController.Reviews), result!.ActionName);
         Assert.IsNotNull(controller.TempData["AdminSuccess"]);
     }
 }
