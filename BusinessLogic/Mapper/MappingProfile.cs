@@ -3,6 +3,7 @@ using BusinessLogic.Json;
 using BusinessLogic.Json.Model;
 using BusinessLogic.Models.Address;
 using BusinessLogic.Models.CartEntry;
+using BusinessLogic.Models.Category;
 using BusinessLogic.Models.DeliveryMethod;
 using BusinessLogic.Models.Order;
 using BusinessLogic.Models.Product;
@@ -92,6 +93,13 @@ public class MappingProfile : Profile
 
         // DeliveryMethod mappings
         CreateMap<DeliveryMethod, DeliveryMethodDto>();
+
+        // Category mappings
+        CreateMap<Category, CategoryDto>()
+            .ForCtorParam(nameof(CategoryDto.ProductCount),
+                opt => opt.MapFrom(src => src.Products != null
+                    ? src.Products.Count(pc => pc.DeletedAt == null && (pc.Product == null || pc.Product.DeletedAt == null))
+                    : 0));
 
         // Order mappings
         CreateMap<OrderItem, OrderItemDto>()
