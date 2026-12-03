@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Application.Controllers;
 
-[AllowAnonymous]
+[Authorize(Roles = "Admin")]
 [Route("admin")]
 public class AdminController : Controller
 {
