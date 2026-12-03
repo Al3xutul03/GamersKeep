@@ -10,4 +10,6 @@ public interface IWishlistRepository : IBaseRepository<(ulong UserId, ulong Prod
         ulong userId,
         IncludeBehaviour behavior = IncludeBehaviour.NoInclude,
         Func<IQueryable<WishlistEntry>, IQueryable<WishlistEntry>>? includes = null);
+
+    public Task RemoveByProductIdAsync(ulong productId);
 }

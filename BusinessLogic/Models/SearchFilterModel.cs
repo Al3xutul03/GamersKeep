@@ -6,7 +6,8 @@ namespace BusinessLogic.Models;
 public record SearchFilterModel(
     string SearchQuery = "",
     AgeRatingType? AgeRating = null,
-    CategoryType? Category = null,
+    ulong? CategoryId = null,
+    string? CategorySlug = null,
     SortByType SortBy = SortByType.None,
     bool SortDescending = false,
     bool IncludeOutOfStock = false,

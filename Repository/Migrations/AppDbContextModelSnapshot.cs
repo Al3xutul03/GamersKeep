@@ -117,9 +117,11 @@ namespace Repository.Migrations
 
             modelBuilder.Entity("Repository.Entity.Category", b =>
                 {
-                    b.Property<string>("Type")
-                        .HasMaxLength(100)
-                        .HasColumnType("varchar(100)");
+                    b.Property<ulong>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint unsigned");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<ulong>("Id"));
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime(6)");
@@ -131,187 +133,250 @@ namespace Repository.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("Slug")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime(6)");
 
-                    b.HasKey("Type");
+                    b.HasKey("Id");
+
+                    b.HasIndex("Slug")
+                        .IsUnique();
 
                     b.ToTable("categories", (string)null);
 
                     b.HasData(
                         new
                         {
-                            Type = "strategy",
+                            Id = 1ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Games focused on tactical planning, resource management, and strategic decision-making.",
+                            Name = "Strategy",
+                            Slug = "strategy",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
-                            Type = "crime-and-mistery",
+                            Id = 2ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Investigative games involving deduction, solving crimes, and uncovering secrets.",
+                            Name = "Crime & Mystery",
+                            Slug = "crime-and-mystery",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
-                            Type = "family",
+                            Id = 3ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Accessible and engaging games suitable for players of all ages to enjoy together.",
+                            Name = "Family",
+                            Slug = "family",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
-                            Type = "children",
+                            Id = 4ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Simple, fun, and educational games designed specifically for younger players.",
+                            Name = "Children",
+                            Slug = "children",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
-                            Type = "two-players",
+                            Id = 5ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Games designed or balanced specifically for head-to-head or cooperative two-player experiences.",
+                            Name = "Two Players",
+                            Slug = "two-players",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
-                            Type = "travel-sized",
+                            Id = 6ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Compact and portable games ideal for playing on the go.",
+                            Name = "Travel Sized",
+                            Slug = "travel-sized",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
-                            Type = "party",
+                            Id = 7ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Social, fast-paced games built for larger groups and lively gatherings.",
+                            Name = "Party",
+                            Slug = "party",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
-                            Type = "cooperative",
+                            Id = 8ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Games where players work together as a team against the game itself.",
+                            Name = "Cooperative",
+                            Slug = "cooperative",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
-                            Type = "t-t-r-p-g",
+                            Id = 9ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Tabletop Role-Playing Games including rulebooks, adventures, and dice.",
+                            Name = "TTRPG",
+                            Slug = "ttrpg",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
-                            Type = "board-game",
+                            Id = 10ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Classic and modern tabletop board games.",
+                            Name = "Board Game",
+                            Slug = "board-game",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
-                            Type = "trading-card-game",
+                            Id = 11ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Collectible and trading card games, booster packs, and starter decks.",
+                            Name = "Trading Card Game",
+                            Slug = "trading-card-game",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
-                            Type = "wargame",
+                            Id = 12ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Tabletop miniature wargaming sets, rules, and army expansions.",
+                            Name = "Wargame",
+                            Slug = "wargame",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
-                            Type = "puzzle",
+                            Id = 13ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Jigsaw puzzles, 3D puzzles, and logic brainteasers.",
+                            Name = "Puzzle",
+                            Slug = "puzzle",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
-                            Type = "accessory",
+                            Id = 14ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Gaming accessories including card sleeves, playmats, dice towers, and organizers.",
+                            Name = "Accessory",
+                            Slug = "accessory",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
-                            Type = "painting-supplies",
+                            Id = 15ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Acrylic paints, brushes, primers, and hobby tools for miniature painting.",
+                            Name = "Painting Supplies",
+                            Slug = "painting-supplies",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
-                            Type = "miniatures",
+                            Id = 16ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Unpainted and pre-painted plastic, resin, and metal miniatures.",
+                            Name = "Miniatures",
+                            Slug = "miniatures",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
-                            Type = "terrain",
+                            Id = 17ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "3D tabletop terrain, battle mats, and scenery for RPGs and wargames.",
+                            Name = "Terrain",
+                            Slug = "terrain",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
-                            Type = "fantasy",
+                            Id = 18ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Games set in magical worlds of dragons, dungeons, and mythical creatures.",
+                            Name = "Fantasy",
+                            Slug = "fantasy",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
-                            Type = "sci-fi",
+                            Id = 19ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Futuristic games featuring space exploration, cybernetics, and alien civilizations.",
+                            Name = "Sci-Fi",
+                            Slug = "sci-fi",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
-                            Type = "horror",
+                            Id = 20ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Suspenseful and dark-themed games of survival, monsters, and the occult.",
+                            Name = "Horror",
+                            Slug = "horror",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
-                            Type = "mystery",
+                            Id = 21ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Enigmatic games centered around riddles, hidden identities, and suspense.",
+                            Name = "Mystery",
+                            Slug = "mystery",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
-                            Type = "romance",
+                            Id = 22ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Games focusing on relationships, dating sim mechanics, and storytelling.",
+                            Name = "Romance",
+                            Slug = "romance",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
-                            Type = "adventure",
+                            Id = 23ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Exploration-driven games with quests, storytelling, and character progression.",
+                            Name = "Adventure",
+                            Slug = "adventure",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
-                            Type = "historical",
+                            Id = 24ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Games inspired by real-world historical eras, battles, and civilizations.",
+                            Name = "Historical",
+                            Slug = "historical",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
-                            Type = "other",
+                            Id = 25ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Miscellaneous tabletop items, novelty gifts, and merchandise.",
+                            Name = "Other",
+                            Slug = "other",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         });
                 });
@@ -409,6 +474,9 @@ namespace Repository.Migrations
                         .HasMaxLength(3)
                         .HasColumnType("varchar(3)");
 
+                    b.Property<DateTime?>("DeliveredAt")
+                        .HasColumnType("datetime(6)");
+
                     b.Property<decimal>("DeliveryCost")
                         .HasColumnType("decimal(18,2)");
 
@@ -429,6 +497,9 @@ namespace Repository.Migrations
                         .HasColumnType("datetime(6)");
 
                     b.Property<DateTime?>("RefundedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime?>("ShippedAt")
                         .HasColumnType("datetime(6)");
 
                     b.Property<string>("ShippingCity")
@@ -952,9 +1023,8 @@ namespace Repository.Migrations
                     b.Property<ulong>("ProductId")
                         .HasColumnType("bigint unsigned");
 
-                    b.Property<string>("CategoryId")
-                        .HasMaxLength(100)
-                        .HasColumnType("varchar(100)");
+                    b.Property<ulong>("CategoryId")
+                        .HasColumnType("bigint unsigned");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime(6)");
@@ -975,490 +1045,490 @@ namespace Repository.Migrations
                         new
                         {
                             ProductId = 1ul,
-                            CategoryId = "board-game",
+                            CategoryId = 10ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 1ul,
-                            CategoryId = "strategy",
+                            CategoryId = 1ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 1ul,
-                            CategoryId = "family",
+                            CategoryId = 3ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 2ul,
-                            CategoryId = "board-game",
+                            CategoryId = 10ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 2ul,
-                            CategoryId = "family",
+                            CategoryId = 3ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 2ul,
-                            CategoryId = "historical",
+                            CategoryId = 24ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 3ul,
-                            CategoryId = "board-game",
+                            CategoryId = 10ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 3ul,
-                            CategoryId = "family",
+                            CategoryId = 3ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 4ul,
-                            CategoryId = "board-game",
+                            CategoryId = 10ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 4ul,
-                            CategoryId = "strategy",
+                            CategoryId = 1ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 4ul,
-                            CategoryId = "sci-fi",
+                            CategoryId = 19ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 5ul,
-                            CategoryId = "board-game",
+                            CategoryId = 10ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 5ul,
-                            CategoryId = "cooperative",
+                            CategoryId = 8ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 5ul,
-                            CategoryId = "fantasy",
+                            CategoryId = 18ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 5ul,
-                            CategoryId = "adventure",
+                            CategoryId = 23ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 6ul,
-                            CategoryId = "board-game",
+                            CategoryId = 10ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 6ul,
-                            CategoryId = "cooperative",
+                            CategoryId = 8ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 7ul,
-                            CategoryId = "board-game",
+                            CategoryId = 10ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 7ul,
-                            CategoryId = "two-players",
+                            CategoryId = 5ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 7ul,
-                            CategoryId = "strategy",
+                            CategoryId = 1ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 7ul,
-                            CategoryId = "historical",
+                            CategoryId = 24ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 8ul,
-                            CategoryId = "board-game",
+                            CategoryId = 10ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 8ul,
-                            CategoryId = "party",
+                            CategoryId = 7ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 9ul,
-                            CategoryId = "board-game",
+                            CategoryId = 10ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 9ul,
-                            CategoryId = "party",
+                            CategoryId = 7ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 9ul,
-                            CategoryId = "family",
+                            CategoryId = 3ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 10ul,
-                            CategoryId = "board-game",
+                            CategoryId = 10ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 10ul,
-                            CategoryId = "family",
+                            CategoryId = 3ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 11ul,
-                            CategoryId = "board-game",
+                            CategoryId = 10ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 11ul,
-                            CategoryId = "strategy",
+                            CategoryId = 1ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 12ul,
-                            CategoryId = "board-game",
+                            CategoryId = 10ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 12ul,
-                            CategoryId = "strategy",
+                            CategoryId = 1ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 12ul,
-                            CategoryId = "sci-fi",
+                            CategoryId = 19ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 13ul,
-                            CategoryId = "board-game",
+                            CategoryId = 10ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 13ul,
-                            CategoryId = "strategy",
+                            CategoryId = 1ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 13ul,
-                            CategoryId = "adventure",
+                            CategoryId = 23ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 14ul,
-                            CategoryId = "board-game",
+                            CategoryId = 10ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 14ul,
-                            CategoryId = "horror",
+                            CategoryId = 20ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 14ul,
-                            CategoryId = "mystery",
+                            CategoryId = 21ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 14ul,
-                            CategoryId = "cooperative",
+                            CategoryId = 8ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 15ul,
-                            CategoryId = "board-game",
+                            CategoryId = 10ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 15ul,
-                            CategoryId = "crime-and-mistery",
+                            CategoryId = 2ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 15ul,
-                            CategoryId = "mystery",
+                            CategoryId = 21ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 16ul,
-                            CategoryId = "t-t-r-p-g",
+                            CategoryId = 9ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 16ul,
-                            CategoryId = "fantasy",
+                            CategoryId = 18ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 16ul,
-                            CategoryId = "adventure",
+                            CategoryId = 23ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 17ul,
-                            CategoryId = "t-t-r-p-g",
+                            CategoryId = 9ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 17ul,
-                            CategoryId = "fantasy",
+                            CategoryId = 18ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 18ul,
-                            CategoryId = "t-t-r-p-g",
+                            CategoryId = 9ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 18ul,
-                            CategoryId = "horror",
+                            CategoryId = 20ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 18ul,
-                            CategoryId = "mystery",
+                            CategoryId = 21ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 19ul,
-                            CategoryId = "trading-card-game",
+                            CategoryId = 11ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 19ul,
-                            CategoryId = "fantasy",
+                            CategoryId = 18ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 19ul,
-                            CategoryId = "two-players",
+                            CategoryId = 5ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 20ul,
-                            CategoryId = "accessory",
+                            CategoryId = 14ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 21ul,
-                            CategoryId = "accessory",
+                            CategoryId = 14ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 22ul,
-                            CategoryId = "accessory",
+                            CategoryId = 14ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 24ul,
-                            CategoryId = "t-t-r-p-g",
+                            CategoryId = 9ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 24ul,
-                            CategoryId = "accessory",
+                            CategoryId = 14ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 25ul,
-                            CategoryId = "t-t-r-p-g",
+                            CategoryId = 9ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 25ul,
-                            CategoryId = "accessory",
+                            CategoryId = 14ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 26ul,
-                            CategoryId = "t-t-r-p-g",
+                            CategoryId = 9ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 29ul,
-                            CategoryId = "painting-supplies",
+                            CategoryId = 15ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 30ul,
-                            CategoryId = "miniatures",
+                            CategoryId = 16ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 30ul,
-                            CategoryId = "fantasy",
+                            CategoryId = 18ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 33ul,
-                            CategoryId = "other",
+                            CategoryId = 25ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 34ul,
-                            CategoryId = "other",
+                            CategoryId = 25ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 35ul,
-                            CategoryId = "other",
+                            CategoryId = 25ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 36ul,
-                            CategoryId = "accessory",
+                            CategoryId = 14ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             ProductId = 37ul,
-                            CategoryId = "accessory",
+                            CategoryId = 14ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         });
@@ -1777,7 +1847,7 @@ namespace Repository.Migrations
                             Email = "alex@gamerskeep.com",
                             IsAdmin = false,
                             Name = "AlexGamer",
-                            PasswordHash = "$2a$11$K7Tq1Z9z8mJ9V6Q7X5R8uO1Y3W2E4R6T8Y0U2I4O6P8A0S2D4F6G8",
+                            PasswordHash = "$2a$11$JgIdZAb7GLlta0dQy2uBYebWQ.hM8CRMZh5Jo4XU.JDc0mYM7VnZq",
                             Settings = "{}",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -1788,7 +1858,7 @@ namespace Repository.Migrations
                             Email = "maria@gamerskeep.com",
                             IsAdmin = false,
                             Name = "MariaBoard",
-                            PasswordHash = "$2a$11$K7Tq1Z9z8mJ9V6Q7X5R8uO1Y3W2E4R6T8Y0U2I4O6P8A0S2D4F6G8",
+                            PasswordHash = "$2a$11$JgIdZAb7GLlta0dQy2uBYebWQ.hM8CRMZh5Jo4XU.JDc0mYM7VnZq",
                             Settings = "{}",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -1799,7 +1869,7 @@ namespace Repository.Migrations
                             Email = "dan@gamerskeep.com",
                             IsAdmin = false,
                             Name = "DanDice",
-                            PasswordHash = "$2a$11$K7Tq1Z9z8mJ9V6Q7X5R8uO1Y3W2E4R6T8Y0U2I4O6P8A0S2D4F6G8",
+                            PasswordHash = "$2a$11$JgIdZAb7GLlta0dQy2uBYebWQ.hM8CRMZh5Jo4XU.JDc0mYM7VnZq",
                             Settings = "{}",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -1810,7 +1880,7 @@ namespace Repository.Migrations
                             Email = "admin1@gamerskeep.com",
                             IsAdmin = true,
                             Name = "AdminMaster",
-                            PasswordHash = "$2a$11$K7Tq1Z9z8mJ9V6Q7X5R8uO1Y3W2E4R6T8Y0U2I4O6P8A0S2D4F6G8",
+                            PasswordHash = "$2a$11$JgIdZAb7GLlta0dQy2uBYebWQ.hM8CRMZh5Jo4XU.JDc0mYM7VnZq",
                             Settings = "{}",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         },
@@ -1821,7 +1891,7 @@ namespace Repository.Migrations
                             Email = "admin2@gamerskeep.com",
                             IsAdmin = true,
                             Name = "KeeperAdmin",
-                            PasswordHash = "$2a$11$K7Tq1Z9z8mJ9V6Q7X5R8uO1Y3W2E4R6T8Y0U2I4O6P8A0S2D4F6G8",
+                            PasswordHash = "$2a$11$JgIdZAb7GLlta0dQy2uBYebWQ.hM8CRMZh5Jo4XU.JDc0mYM7VnZq",
                             Settings = "{}",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         });

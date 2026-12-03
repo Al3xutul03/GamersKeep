@@ -27,4 +27,14 @@ public class CartEntryRepository(DbContext context)
 
         return await query.Where(ce => ce.UserId == userId).ToListAsync();
     }
+
+    /// <inheritdoc />
+    public async Task RemoveByProductIdAsync(ulong productId)
+    {
+        var entries = await _dbSet.Where(ce => ce.ProductId == productId).ToListAsync();
+        if (entries.Count > 0)
+        {
+            _dbSet.RemoveRange(entries);
+        }
+    }
 }

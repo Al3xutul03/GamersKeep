@@ -1,5 +1,6 @@
 ﻿using Application.Models;
 using BusinessLogic.Models;
+using BusinessLogic.Models.Category;
 using BusinessLogic.Models.Product;
 using BusinessLogic.Services.Abstractions;
 using Microsoft.AspNetCore.Mvc;
@@ -7,7 +8,10 @@ using System.Security.Claims;
 
 namespace Application.Controllers;
 
-public class CatalogController(IProductService productService, IWishlistService wishlistService) : Controller
+public class CatalogController(
+    IProductService productService,
+    IWishlistService wishlistService,
+    ICategoryService categoryService) : Controller
 {
     private const string VariantSeparator = " – ";
 
@@ -31,9 +35,23 @@ public class CatalogController(IProductService productService, IWishlistService 
 
         ulong totalPages = 1;
         ICollection<ProductListingModel> products = new List<ProductListingModel>();
+        IReadOnlyList<CategoryDto> categories = Array.Empty<CategoryDto>();
 
         try
         {
+            categories = await categoryService.GetAllActiveAsync();
+
+            // Resolve CategorySlug to CategoryId when navigated from homepage category chips
+            if (!filter.CategoryId.HasValue && !string.IsNullOrWhiteSpace(filter.CategorySlug))
+            {
+                var matched = categories.FirstOrDefault(c =>
+                    string.Equals(c.Slug, filter.CategorySlug, StringComparison.OrdinalIgnoreCase));
+                if (matched != null)
+                {
+                    filter = filter with { CategoryId = matched.Id };
+                }
+            }
+
             totalPages = await productService.GetNoPages(pageSize, filter);
             products = await productService.GetProductListingsAsync(page, pageSize, filter) ?? new List<ProductListingModel>();
         }
@@ -46,6 +64,7 @@ public class CatalogController(IProductService productService, IWishlistService 
         var viewModel = new CatalogViewModel
         {
             Products = products,
+            Categories = categories,
             Filter = filter,
             CurrentPage = page,
             TotalPages = totalPages == 0 ? 1 : totalPages,

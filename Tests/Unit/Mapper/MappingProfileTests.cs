@@ -82,7 +82,7 @@ public class MappingProfileTests
             "Strategy board game",
             189.99m,
             10u,
-            new List<CategoryType> { CategoryType.BoardGame, CategoryType.Strategy },
+            new List<ulong> { 10ul, 1ul },
             new List<string> { "https://example.com/catan.jpg" });
 
         var entity = _mapper.Map<Product>(dto);
@@ -111,7 +111,12 @@ public class MappingProfileTests
             UpdatedAt = DateTime.UtcNow,
             Categories = new List<ProductCategory>
             {
-                new ProductCategory { ProductId = 10, CategoryId = CategoryType.Fantasy }
+                new ProductCategory
+                {
+                    ProductId = 10,
+                    CategoryId = 18,
+                    Category = new Category { Id = 18, Name = "Fantasy", Slug = "fantasy", Description = "Fantasy" }
+                }
             },
             Images = new List<ProductImage>
             {
@@ -125,8 +130,9 @@ public class MappingProfileTests
         Assert.AreEqual("Gloomhaven", dto.Name);
         Assert.AreEqual(AgeRatingType.SixteenPlus, dto.AgeRating);
         Assert.AreEqual(699.00m, dto.Price);
-        Assert.AreEqual(1, dto.Categories.Count);
-        Assert.IsTrue(dto.Categories.Contains(CategoryType.Fantasy));
+        Assert.AreEqual(1, dto.CategoryIds.Count);
+        Assert.IsTrue(dto.CategoryIds.Contains(18ul));
+        Assert.Contains("Fantasy", dto.CategoryNames.ToList());
         Assert.AreEqual(1, dto.Images.Count);
         Assert.IsTrue(dto.Images.Contains("https://example.com/gh.jpg"));
     }
@@ -143,7 +149,12 @@ public class MappingProfileTests
             Price = 699.00m,
             Categories = new List<ProductCategory>
             {
-                new ProductCategory { ProductId = 10, CategoryId = CategoryType.Fantasy }
+                new ProductCategory
+                {
+                    ProductId = 10,
+                    CategoryId = 18,
+                    Category = new Category { Id = 18, Name = "Fantasy", Slug = "fantasy", Description = "Fantasy" }
+                }
             },
             Images = new List<ProductImage>
             {
@@ -158,7 +169,8 @@ public class MappingProfileTests
         Assert.AreEqual("Gloomhaven", dto.Name);
         Assert.AreEqual("Dungeon crawler", dto.ShortDescription);
         Assert.AreEqual("https://example.com/gh1.jpg", dto.FirstImageUrl);
-        Assert.IsTrue(dto.Categories.Contains(CategoryType.Fantasy));
+        Assert.IsTrue(dto.CategoryIds.Contains(18ul));
+        Assert.Contains("Fantasy", dto.CategoryNames.ToList());
     }
 
     [TestMethod]
@@ -171,7 +183,7 @@ public class MappingProfileTests
             "Updated description",
             649.00m,
             5u,
-            new List<CategoryType> { CategoryType.Cooperative });
+            new List<ulong> { 8ul });
 
         var entity = _mapper.Map<Product>(dto);
 

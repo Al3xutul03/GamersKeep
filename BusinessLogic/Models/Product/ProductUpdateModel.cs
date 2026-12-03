@@ -12,5 +12,5 @@ public record ProductUpdateModel(
     string Description,
     decimal Price,
     uint Stock,
-    ICollection<CategoryType>? Categories = null,
+    ICollection<ulong>? CategoryIds = null,
     ICollection<string>? Images = null);

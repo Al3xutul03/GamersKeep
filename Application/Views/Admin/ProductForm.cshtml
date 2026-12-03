@@ -1,0 +1,132 @@
+@using Repository.Enums.Types
+@model Application.Models.Admin.AdminProductFormViewModel
+
+@{
+    var title = Model.IsEdit ? $"Editează produs · {Model.Name}" : "Adaugă produs nou";
+    ViewData["Title"] = $"{title} · Admin";
+    var formAction = Model.IsEdit ? $"/admin/products/{Model.Id}/edit" : "/admin/products/create";
+}
+
+<a class="pdp__back" href="/admin/products">&larr; Înapoi la produse</a>
+
+<div class="page-head">
+    <h1 class="page-head__title">@title</h1>
+    <p class="page-head__sub">Completează detaliile produsului, categoriile și imaginile.</p>
+</div>
+
+<partial name="_AdminNav" />
+
+<section class="card" style="max-width: 860px;">
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert--error" role="alert">
+            <div asp-validation-summary="All"></div>
+        </div>
+    }
+
+    <form action="@formAction" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+
+        <div class="field">
+            <label class="field__label" asp-for="Name">Nume produs</label>
+            <input class="field__input" asp-for="Name" required maxlength="255" placeholder="ex. Catan: Orașe și Cavaleri" />
+            <span class="field__error" asp-validation-for="Name"></span>
+        </div>
+
+        <div class="grid-3">
+            <div class="field">
+                <label class="field__label" asp-for="Price">Preț (RON)</label>
+                <input class="field__input" asp-for="Price" type="number" step="0.01" min="0" required />
+                <span class="field__error" asp-validation-for="Price"></span>
+            </div>
+
+            <div class="field">
+                <label class="field__label" asp-for="Stock">Stoc (buc.)</label>
+                <input class="field__input" asp-for="Stock" type="number" min="0" required />
+                <span class="field__error" asp-validation-for="Stock"></span>
+            </div>
+
+            <div class="field">
+                <label class="field__label" asp-for="AgeRating">Vârstă recomandată</label>
+                <select class="field__input" asp-for="AgeRating" asp-items="Html.GetEnumSelectList<AgeRatingType>()"></select>
+            </div>
+        </div>
+
+        <div class="field">
+            <label class="field__label" asp-for="Description">Descriere</label>
+            <textarea class="field__input" asp-for="Description" rows="5" required style="padding-block: 0.75rem; min-height: 120px;"></textarea>
+            <span class="field__error" asp-validation-for="Description"></span>
+        </div>
+
+        <div class="field">
+            <span class="field__label">Categorii</span>
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.5rem;">
+                @foreach (var cat in Model.AvailableCategories)
+                {
+                    var isChecked = Model.SelectedCategoryIds.Contains(cat.Id);
+                    <label class="check" style="margin-bottom: 0; padding: 0.5rem 0.75rem; border: 1px solid var(--line); border-radius: var(--radius-sm);">
+                        <input type="checkbox" name="SelectedCategoryIds" value="@cat.Id" checked="@(isChecked ? "checked" : null)" />
+                        <span>@cat.Name</span>
+                    </label>
+                }
+            </div>
+        </div>
+
+        @if (Model.ExistingImages.Count > 0)
+        {
+            <div class="field">
+                <span class="field__label">Imagini existente (bifează pentru eliminare)</span>
+                <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+                    @foreach (var imgUrl in Model.ExistingImages)
+                    {
+                        <label style="display: flex; flex-direction: column; align-items: center; gap: 0.4rem; padding: 0.5rem; border: 1px solid var(--line); border-radius: var(--radius-md); cursor: pointer;">
+                            <img src="@imgUrl" alt="Imagine produs" style="width: 110px; height: 110px; object-fit: cover; border-radius: var(--radius-sm);" />
+                            <span style="display: inline-flex; align-items: center; gap: 0.35rem; font-size: var(--text-sm); color: var(--danger);">
+                                <input type="checkbox" name="RemovedImages" value="@imgUrl" />
+                                Elimină
+                            </span>
+                        </label>
+                    }
+                </div>
+            </div>
+        }
+
+        <div class="field">
+            <label class="field__label" for="newImagesInput">Încarcă imagini noi (JPG, PNG, WebP · max 5 MB)</label>
+            <input id="newImagesInput" class="field__input" type="file" name="NewImages" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple style="padding-top: 0.65rem;" />
+            <span class="field__hint">Poți selecta una sau mai multe imagini. Fișierele sunt validate pe server.</span>
+            <div id="imagePreviewGrid" style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem;"></div>
+        </div>
+
+        <div style="display: flex; gap: 0.75rem; margin-top: 1.5rem;">
+            <button type="submit" class="btn btn--primary">@(Model.IsEdit ? "Salvează modificările" : "Creează produsul")</button>
+            <a href="/admin/products" class="btn btn--ghost">Anulează</a>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <script>
+        (function () {
+            var input = document.getElementById('newImagesInput');
+            var grid = document.getElementById('imagePreviewGrid');
+            if (!input || !grid) return;
+
+            input.addEventListener('change', function () {
+                grid.innerHTML = '';
+                Array.from(input.files || []).forEach(function (file) {
+                    if (!file.type.startsWith('image/')) return;
+                    var img = document.createElement('img');
+                    img.style.width = '96px';
+                    img.style.height = '96px';
+                    img.style.objectFit = 'cover';
+                    img.style.borderRadius = '8px';
+                    img.style.border = '1px solid var(--line)';
+                    img.alt = file.name;
+                    img.src = URL.createObjectURL(file);
+                    grid.appendChild(img);
+                });
+            });
+        })();
+    </script>
+}

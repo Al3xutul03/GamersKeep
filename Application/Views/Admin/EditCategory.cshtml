@@ -1,0 +1,50 @@
+@model Application.Models.Admin.AdminCategoryFormViewModel
+
+@{
+    ViewData["Title"] = $"Editează categorie · {Model.Name} · Admin";
+}
+
+<a class="pdp__back" href="/admin/categories">&larr; Înapoi la categorii</a>
+
+<div class="page-head">
+    <h1 class="page-head__title">Editează categoria „@Model.Name”</h1>
+</div>
+
+<partial name="_AdminNav" />
+
+<section class="card" style="max-width: 720px;">
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert--error" role="alert">
+            <div asp-validation-summary="All"></div>
+        </div>
+    }
+
+    <form action="/admin/categories/@Model.Id/edit" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="grid-2">
+            <div class="field">
+                <label class="field__label" asp-for="Name">Nume categorie</label>
+                <input class="field__input" asp-for="Name" required maxlength="100" />
+                <span class="field__error" asp-validation-for="Name"></span>
+            </div>
+            <div class="field">
+                <label class="field__label" asp-for="Slug">Slug</label>
+                <input class="field__input" asp-for="Slug" maxlength="100" />
+                <span class="field__hint">Lăsat gol, se regenerează din nume.</span>
+            </div>
+        </div>
+
+        <div class="field">
+            <label class="field__label" asp-for="Description">Descriere</label>
+            <textarea class="field__input" asp-for="Description" rows="4" required style="padding-block: 0.75rem; min-height: 100px;"></textarea>
+            <span class="field__error" asp-validation-for="Description"></span>
+        </div>
+
+        <div style="display: flex; gap: 0.75rem; margin-top: 1.25rem;">
+            <button type="submit" class="btn btn--primary">Salvează</button>
+            <a href="/admin/categories" class="btn btn--ghost">Anulează</a>
+        </div>
+    </form>
+</section>

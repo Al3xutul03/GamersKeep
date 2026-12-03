@@ -1,0 +1,123 @@
+@using Repository.Enums.Types
+@model Application.Models.Admin.AdminOrderDetailsViewModel
+
+@{
+    var order = Model.Order;
+    ViewData["Title"] = $"Comanda {order.OrderNumber} · Admin";
+    var currentUrl = Context.Request.Path + Context.Request.QueryString;
+}
+
+<a class="pdp__back" href="/admin/orders">&larr; Înapoi la comenzi</a>
+
+<div class="page-head order-head">
+    <div>
+        <h1 class="page-head__title">Comanda @order.OrderNumber</h1>
+        <p class="page-head__sub">
+            Plasată pe @order.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")
+            @if (!string.IsNullOrWhiteSpace(order.CustomerName))
+            {
+                <span> · Client: <strong>@order.CustomerName</strong></span>
+            }
+            @if (!string.IsNullOrWhiteSpace(order.CustomerEmail))
+            {
+                <span> (@order.CustomerEmail)</span>
+            }
+        </p>
+    </div>
+    <partial name="_OrderStatusBadge" model="order.Status" />
+</div>
+
+<partial name="_AdminNav" />
+<partial name="_AdminAlerts" />
+
+@if (Model.AllowedTransitions.Count > 0)
+{
+    <div class="card" style="margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
+        <strong>Actualizează statusul comenzii:</strong>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            @foreach (var next in Model.AllowedTransitions)
+            {
+                var (btnLabel, btnClass) = next switch
+                {
+                    OrderStatusType.Paid => ("Confirmă plata", "btn btn--primary btn--sm"),
+                    OrderStatusType.Shipped => ("Marchează expediată", "btn btn--primary btn--sm"),
+                    OrderStatusType.Delivered => ("Marchează livrată", "btn btn--primary btn--sm"),
+                    OrderStatusType.Cancelled => ("Anulează comanda", "btn btn--danger btn--sm"),
+                    _ => (next.ToString(), "btn btn--ghost btn--sm")
+                };
+
+                <form asp-controller="Admin" asp-action="TransitionOrderStatus" asp-route-orderId="@order.Id" method="post" style="display: inline;">
+                    <input type="hidden" name="targetStatus" value="@next" />
+                    <input type="hidden" name="returnUrl" value="@currentUrl" />
+                    <button type="submit" class="@btnClass"
+                            onclick="@(next == OrderStatusType.Cancelled ? "return confirm('Sigur dorești să anulezi această comandă?');" : null)">
+                        @btnLabel
+                    </button>
+                </form>
+            }
+        </div>
+    </div>
+}
+
+<div class="cart-layout">
+    <section class="card">
+        <h2 class="cart-summary__title">Produse</h2>
+        <table class="order-table">
+            <thead>
+                <tr>
+                    <th>Produs</th>
+                    <th class="num">Preț</th>
+                    <th class="num">Cant.</th>
+                    <th class="num">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in order.Items)
+                {
+                    <tr>
+                        <td>@item.ProductName</td>
+                        <td class="num">@item.UnitPrice.ToString("F2") RON</td>
+                        <td class="num">@item.Quantity</td>
+                        <td class="num"><strong>@item.TotalPrice.ToString("F2") RON</strong></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </section>
+
+    <aside class="order-summary">
+        <h2 class="order-summary__title">Rezumat</h2>
+
+        <div class="summary-row"><span>Produse</span><strong>@order.Subtotal.ToString("F2") RON</strong></div>
+        <div class="summary-row"><span>Livrare (@order.DeliveryMethodName)</span><strong>@order.DeliveryCost.ToString("F2") RON</strong></div>
+        <div class="summary-row summary-row--total"><span>Total</span><strong>@order.Total.ToString("F2") RON</strong></div>
+
+        <h3 style="margin-top: 1.5rem; font-size: 1rem;">Adresă de livrare</h3>
+        <address class="address-block">
+            @order.ShippingFullName<br />
+            @order.ShippingPhone<br />
+            @order.ShippingStreet<br />
+            @order.ShippingCity, @order.ShippingCounty @order.ShippingPostalCode
+        </address>
+
+        <ul class="timeline">
+            <li><span>Plasată</span><span>@order.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</span></li>
+            @if (order.PaidAt.HasValue)
+            {
+                <li><span>Plătită</span><span>@order.PaidAt.Value.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</span></li>
+            }
+            @if (order.ShippedAt.HasValue)
+            {
+                <li><span>Expediată</span><span>@order.ShippedAt.Value.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</span></li>
+            }
+            @if (order.DeliveredAt.HasValue)
+            {
+                <li><span>Livrată</span><span>@order.DeliveredAt.Value.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</span></li>
+            }
+            @if (order.CancelledAt.HasValue)
+            {
+                <li><span>Anulată</span><span>@order.CancelledAt.Value.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</span></li>
+            }
+        </ul>
+    </aside>
+</div>

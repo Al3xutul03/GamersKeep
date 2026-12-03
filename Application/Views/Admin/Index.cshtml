@@ -10,6 +10,7 @@
 </div>
 
 <partial name="_AdminNav" />
+<partial name="_AdminAlerts" />
 
 <div class="stat-grid">
     <div class="stat-card">
@@ -18,15 +19,15 @@
     </div>
     <div class="stat-card">
         <span class="stat-card__label">Venit (7 zile)</span>
-        <strong class="stat-card__value">@Model.Revenue.ToString("F2") RON</strong>
+        <strong class="stat-card__value">@Model.RevenueLast7Days.ToString("F2") RON</strong>
     </div>
     <div class="stat-card">
         <span class="stat-card__label">De expediat</span>
         <strong class="stat-card__value">@Model.AwaitingShipment</strong>
     </div>
     <div class="stat-card">
-        <span class="stat-card__label">Stoc scăzut</span>
-        <strong class="stat-card__value">@Model.LowStock</strong>
+        <span class="stat-card__label">Stoc scăzut (&le; 5)</span>
+        <strong class="stat-card__value">@Model.LowStockCount</strong>
     </div>
 </div>
 
@@ -35,27 +36,36 @@
         <h2 class="cart-summary__title">Comenzi recente</h2>
         <a class="btn btn--ghost btn--sm" href="/admin/orders">Vezi toate</a>
     </div>
-    <table class="order-table">
-        <thead>
-            <tr>
-                <th>Comandă</th>
-                <th>Client</th>
-                <th>Data</th>
-                <th class="num">Total</th>
-                <th>Status</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var o in Model.Recent)
-            {
+    @if (Model.RecentOrders.Count == 0)
+    {
+        <p class="hero__text">Nu există comenzi plasate încă.</p>
+    }
+    else
+    {
+        <table class="order-table">
+            <thead>
                 <tr>
-                    <td><strong>@o.Number</strong></td>
-                    <td>@o.Customer</td>
-                    <td>@o.Date.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
-                    <td class="num">@o.Total.ToString("F2") RON</td>
-                    <td><partial name="_AdminStatus" model="o.Status" /></td>
+                    <th>Comandă</th>
+                    <th>Client</th>
+                    <th>Data</th>
+                    <th class="num">Total</th>
+                    <th>Status</th>
                 </tr>
-            }
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                @foreach (var o in Model.RecentOrders)
+                {
+                    <tr>
+                        <td>
+                            <a href="/admin/orders/@o.OrderNumber"><strong>@o.OrderNumber</strong></a>
+                        </td>
+                        <td>@o.CustomerName</td>
+                        <td>@o.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
+                        <td class="num">@o.Total.ToString("F2") RON</td>
+                        <td><partial name="_OrderStatusBadge" model="o.Status" /></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
 </section>

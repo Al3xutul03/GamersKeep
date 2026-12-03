@@ -1,0 +1,115 @@
+@model Application.Models.Admin.AdminProductsViewModel
+
+@{
+    ViewData["Title"] = "Produse · Admin";
+}
+
+<div class="page-head order-head">
+    <div>
+        <h1 class="page-head__title">Produse</h1>
+        <p class="page-head__sub">@Model.Products.Count produse active în catalog</p>
+    </div>
+    <a class="btn btn--primary" href="/admin/products/create">+ Adaugă produs</a>
+</div>
+
+<partial name="_AdminNav" />
+<partial name="_AdminAlerts" />
+
+<section class="card" style="margin-bottom: 1.5rem;">
+    <form method="get" action="/admin/products" style="display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: end;">
+        <div class="field" style="flex: 2; min-width: 220px; margin-bottom: 0;">
+            <label class="field__label" for="adminProductSearch">Caută produs</label>
+            <input id="adminProductSearch" type="text" name="q" value="@Model.SearchQuery" class="field__input" placeholder="Nume produs..." />
+        </div>
+        <div class="field" style="flex: 1; min-width: 200px; margin-bottom: 0;">
+            <label class="field__label" for="adminCategoryFilter">Categorie</label>
+            <select id="adminCategoryFilter" name="categoryId" class="field__input">
+                <option value="">Toate categoriile</option>
+                @foreach (var cat in Model.Categories)
+                {
+                    <option value="@cat.Id" selected="@(Model.CategoryId == cat.Id ? "selected" : null)">@cat.Name</option>
+                }
+            </select>
+        </div>
+        <div style="display: flex; gap: 0.5rem;">
+            <button type="submit" class="btn btn--primary">Filtrează</button>
+            <a href="/admin/products" class="btn btn--ghost">Resetează</a>
+        </div>
+    </form>
+</section>
+
+<section class="card admin-section">
+    @if (Model.Products.Count == 0)
+    {
+        <p class="hero__text">Niciun produs găsit.</p>
+    }
+    else
+    {
+        <table class="order-table">
+            <thead>
+                <tr>
+                    <th>Produs</th>
+                    <th>Categorii</th>
+                    <th class="num">Preț</th>
+                    <th class="num">Stoc</th>
+                    <th class="num">Acțiuni</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model.Products)
+                {
+                    <tr>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                @if (!string.IsNullOrEmpty(p.FirstImageUrl))
+                                {
+                                    <img src="@p.FirstImageUrl" alt="@p.Name" style="width: 48px; height: 48px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line);" />
+                                }
+                                else
+                                {
+                                    <div style="width: 48px; height: 48px; border-radius: 8px; background: var(--bg-soft); display: grid; place-items: center; font-size: 0.75rem; color: var(--muted);">—</div>
+                                }
+                                <div>
+                                    <strong>@p.Name</strong>
+                                    <div class="field__hint" style="margin: 0;">#@p.Id</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div style="display: flex; flex-wrap: wrap; gap: 0.25rem;">
+                                @foreach (var catName in p.CategoryNames)
+                                {
+                                    <span class="badge">@catName</span>
+                                }
+                            </div>
+                        </td>
+                        <td class="num">@p.Price.ToString("F2") RON</td>
+                        <td class="num">
+                            @if (p.Stock == 0)
+                            {
+                                <span class="badge badge--danger">0</span>
+                            }
+                            else if (p.Stock <= 5)
+                            {
+                                <span class="badge badge--warning">@p.Stock</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge--success">@p.Stock</span>
+                            }
+                        </td>
+                        <td class="num">
+                            <a class="btn btn--ghost btn--sm" href="/admin/products/@p.Id/edit">Editează</a>
+                            <form asp-controller="Admin" asp-action="DeleteProduct" asp-route-id="@p.Id" method="post" style="display: inline;">
+                                <button type="submit" class="btn btn--danger btn--sm"
+                                        onclick="return confirm('Sigur dorești să ștergi produsul „@p.Name”?');">
+                                    Șterge
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</section>

@@ -1,3 +1,6 @@
+using Application.Security;
+using Application.Services;
+using Application.Services.Abstractions;
 using BusinessLogic.Mapper;
 using BusinessLogic.Services;
 using BusinessLogic.Options;
@@ -44,7 +47,9 @@ builder.Services.AddScoped<IWishlistService, WishlistService>();
 builder.Services.AddScoped<IProcessedStripeEventRepository, ProcessedStripeEventRepository>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IProductService, ProductService>();
+builder.Services.AddScoped<IImageStorageService, LocalImageStorageService>();
 builder.Services.AddScoped<ICartService, CartService>();
 builder.Services.AddScoped<IStockService, StockService>();
 builder.Services.AddScoped<IAddressService, AddressService>();
@@ -65,13 +70,23 @@ builder.Services
     {
         o.LoginPath = "/Account/Login";
         o.LogoutPath = "/Account/Logout";
-        o.AccessDeniedPath = "/Account/Login";
+        o.AccessDeniedPath = "/Account/AccessDenied";
         o.Cookie.HttpOnly = true;
         o.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest; 
         o.Cookie.SameSite = SameSiteMode.Lax;
         o.SlidingExpiration = true;
         o.ExpireTimeSpan = TimeSpan.FromDays(7);
+        o.Events = new CookieAuthenticationEvents
+        {
+            OnValidatePrincipal = AdminCookieValidator.ValidatePrincipalAsync,
+            OnRedirectToAccessDenied = AdminCookieValidator.HandleAccessDeniedAsync,
+        };
     });
+
+builder.Services.AddAuthorizationBuilder()
+    .AddPolicy(AdminAuthorizationPolicies.AdminOnly, policy =>
+        policy.RequireAuthenticatedUser()
+              .RequireRole(AdminAuthorizationPolicies.AdminRole));
 
 var app = builder.Build();
 

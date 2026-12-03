@@ -52,9 +52,9 @@ public class ProductServiceTests
 
     private async Task SeedTestDataAsync()
     {
-        var catStrategy = new Category { Type = CategoryType.Strategy, Description = "Strategy" };
-        var catFamily = new Category { Type = CategoryType.Family, Description = "Family" };
-        var catFantasy = new Category { Type = CategoryType.Fantasy, Description = "Fantasy" };
+        var catStrategy = new Category { Id = 1, Name = "Strategy", Slug = "strategy", Description = "Strategy" };
+        var catFamily = new Category { Id = 3, Name = "Family", Slug = "family", Description = "Family" };
+        var catFantasy = new Category { Id = 18, Name = "Fantasy", Slug = "fantasy", Description = "Fantasy" };
         await _context.Categories.AddRangeAsync(catStrategy, catFamily, catFantasy);
 
         var p1 = new Product { Id = 1, Name = "Catan", AgeRating = AgeRatingType.SevenPlus, Description = "Classic trading game", Price = 189.99m, Stock = 10 };
@@ -65,11 +65,11 @@ public class ProductServiceTests
         await _context.Products.AddRangeAsync(p1, p2, p3, p4);
 
         await _context.ProductCategories.AddRangeAsync(
-            new ProductCategory { ProductId = 1, CategoryId = CategoryType.Strategy, Product = p1, Category = catStrategy },
-            new ProductCategory { ProductId = 1, CategoryId = CategoryType.Family, Product = p1, Category = catFamily },
-            new ProductCategory { ProductId = 2, CategoryId = CategoryType.Strategy, Product = p2, Category = catStrategy },
-            new ProductCategory { ProductId = 3, CategoryId = CategoryType.Fantasy, Product = p3, Category = catFantasy },
-            new ProductCategory { ProductId = 4, CategoryId = CategoryType.Strategy, Product = p4, Category = catStrategy }
+            new ProductCategory { ProductId = 1, CategoryId = 1, Product = p1, Category = catStrategy },
+            new ProductCategory { ProductId = 1, CategoryId = 3, Product = p1, Category = catFamily },
+            new ProductCategory { ProductId = 2, CategoryId = 1, Product = p2, Category = catStrategy },
+            new ProductCategory { ProductId = 3, CategoryId = 18, Product = p3, Category = catFantasy },
+            new ProductCategory { ProductId = 4, CategoryId = 1, Product = p4, Category = catStrategy }
         );
 
         await _context.ProductImages.AddRangeAsync(
@@ -102,12 +102,12 @@ public class ProductServiceTests
     [TestMethod]
     public async Task GetProductListingsAsync_FilterByCategory_ReturnsMatchingProducts()
     {
-        var filter = new SearchFilterModel(Category: CategoryType.Strategy);
+        var filter = new SearchFilterModel(CategoryId: 1ul);
 
         var listings = await _productService.GetProductListingsAsync(1, 10, filter);
 
         Assert.HasCount(3, listings);
-        Assert.IsTrue(listings.All(l => l.Categories.Contains(CategoryType.Strategy)));
+        Assert.IsTrue(listings.All(l => l.CategoryIds.Contains(1ul)));
     }
 
     [TestMethod]

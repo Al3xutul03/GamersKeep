@@ -1,14 +1,26 @@
 using Application.Models;
+using BusinessLogic.Models.Category;
+using BusinessLogic.Services.Abstractions;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 
 namespace Application.Controllers;
 
-public class HomeController : Controller
+public class HomeController(ICategoryService categoryService) : Controller
 {
-    public IActionResult Index()
+    public async Task<IActionResult> Index()
     {
-        return View();
+        IReadOnlyList<CategoryDto> categories;
+        try
+        {
+            categories = await categoryService.GetAllActiveAsync();
+        }
+        catch
+        {
+            categories = Array.Empty<CategoryDto>();
+        }
+
+        return View(categories);
     }
 
     public IActionResult Privacy()

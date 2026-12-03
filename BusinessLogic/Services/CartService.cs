@@ -34,14 +34,19 @@ public class CartService(
                   .Include(ce => ce.Product)
                   .ThenInclude(p => p!.Categories));
 
-        return [.. entries.Select(e => _mapper.Map<CartEntryReadModel>(e))];
+        return [.. entries
+            .Where(e => e.Product == null || e.Product.DeletedAt == null)
+            .Select(e => _mapper.Map<CartEntryReadModel>(e))];
     }
 
     /// <inheritdoc />
     public async Task AddOrUpdateItemAsync(ulong userId, ulong productId, uint quantity = 1)
     {
-        var product = await _productRepository.GetByIdAsync(productId, IncludeBehaviour.NoInclude)
-            ?? throw new KeyNotFoundException($"Produsul cu ID-ul {productId} nu a fost găsit.");
+        var product = await _productRepository.GetByIdAsync(productId, IncludeBehaviour.NoInclude);
+        if (product == null || product.DeletedAt != null)
+        {
+            throw new KeyNotFoundException($"Produsul cu ID-ul {productId} nu a fost găsit.");
+        }
 
         var existing = await CartEntryRepository.GetByIdAsync((userId, productId), IncludeBehaviour.NoInclude);
         var targetQuantity = (existing?.Quantity ?? 0) + quantity;
@@ -91,8 +96,11 @@ public class CartService(
             return;
         }
 
-        var product = await _productRepository.GetByIdAsync(productId, IncludeBehaviour.NoInclude)
-            ?? throw new KeyNotFoundException($"Produsul cu ID-ul {productId} nu a fost găsit.");
+        var product = await _productRepository.GetByIdAsync(productId, IncludeBehaviour.NoInclude);
+        if (product == null || product.DeletedAt != null)
+        {
+            throw new KeyNotFoundException($"Produsul cu ID-ul {productId} nu a fost găsit.");
+        }
 
         if (quantity > product.Stock)
         {

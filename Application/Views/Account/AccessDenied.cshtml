@@ -1,0 +1,22 @@
+@model string?
+
+@{
+    ViewData["Title"] = "Acces interzis";
+}
+
+<section class="confirm">
+    <div class="card confirm__head">
+        <div class="confirm__icon" style="background: var(--danger-bg); color: var(--danger);" aria-hidden="true">!</div>
+        <span class="eyebrow">Eroare 403</span>
+        <h1 class="page-head__title">Acces interzis</h1>
+        <p class="hero__text">Nu ai permisiunile necesare de administrator pentru a accesa această secțiune.</p>
+        @if (!string.IsNullOrWhiteSpace(Model))
+        {
+            <p class="field__hint">Resursă solicitată: <code>@Model</code></p>
+        }
+        <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem;">
+            <a class="btn btn--primary" asp-controller="Home" asp-action="Index">Înapoi la pagina principală</a>
+            <a class="btn btn--ghost" asp-controller="Catalog" asp-action="Index">Explorează catalogul</a>
+        </div>
+    </div>
+</section>

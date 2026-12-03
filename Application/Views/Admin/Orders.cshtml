@@ -1,13 +1,18 @@
-﻿@model Application.Models.Admin.AdminOrdersViewModel
+﻿@using Repository.Enums.Types
+@model Application.Models.Admin.AdminOrdersViewModel
 
 @{
     ViewData["Title"] = "Comenzi · Admin";
-    var filters = new[]
+    var filters = new (OrderStatusType? Value, string Label)[]
     {
-        ("", "Toate"), ("Unpaid", "Neplătite"), ("Paid", "Plătite"),
-        ("Shipped", "Expediate"), ("Delivered", "Livrate"), ("Cancelled", "Anulate")
+        (null, "Toate"),
+        (OrderStatusType.Unpaid, "Neplătite"),
+        (OrderStatusType.Paid, "Plătite"),
+        (OrderStatusType.Shipped, "Expediate"),
+        (OrderStatusType.Delivered, "Livrate"),
+        (OrderStatusType.Cancelled, "Anulate")
     };
-    var active = Model.ActiveStatus ?? "";
+    var currentUrl = Context.Request.Path + Context.Request.QueryString;
 }
 
 <div class="page-head">
@@ -16,12 +21,13 @@
 </div>
 
 <partial name="_AdminNav" />
+<partial name="_AdminAlerts" />
 
 <div class="chip-row" role="group" aria-label="Filtrează după status">
     @foreach (var (value, label) in filters)
     {
-        <a class="chip" href="/admin/orders@(value == "" ? "" : "?status=" + value)"
-           aria-current="@(active.Equals(value, StringComparison.OrdinalIgnoreCase) ? "true" : null)">@label</a>
+        <a class="chip" href="/admin/orders@(value.HasValue ? "?status=" + value.Value : "")"
+           aria-current="@(Model.ActiveStatus == value ? "true" : null)">@label</a>
     }
 </div>
 
@@ -47,24 +53,43 @@
                 @foreach (var o in Model.Orders)
                 {
                     <tr>
-                        <td><strong>@o.Number</strong></td>
-                        <td>@o.Customer</td>
-                        <td>@o.Date.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>
+                            <a href="/admin/orders/@o.OrderNumber"><strong>@o.OrderNumber</strong></a>
+                        </td>
+                        <td>
+                            <div>@o.CustomerName</div>
+                            @if (!string.IsNullOrWhiteSpace(o.CustomerEmail))
+                            {
+                                <small class="field__hint" style="margin: 0;">@o.CustomerEmail</small>
+                            }
+                        </td>
+                        <td>@o.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
                         <td class="num">@o.Total.ToString("F2") RON</td>
-                        <td><partial name="_AdminStatus" model="o.Status" /></td>
+                        <td><partial name="_OrderStatusBadge" model="o.Status" /></td>
                         <td class="num">
-                            @if (o.Status == "Paid")
-                            {
-                                <button type="button" class="btn btn--primary btn--sm">Marchează expediată</button>
-                            }
-                            else if (o.Status == "Shipped")
-                            {
-                                <button type="button" class="btn btn--primary btn--sm">Marchează livrată</button>
-                            }
-                            @if (o.Status == "Paid" || o.Status == "Unpaid")
-                            {
-                                <button type="button" class="btn btn--danger btn--sm">Anulează</button>
-                            }
+                            <div style="display: inline-flex; gap: 0.4rem; flex-wrap: wrap; justify-content: flex-end;">
+                                @foreach (var next in o.AllowedTransitions)
+                                {
+                                    var (btnLabel, btnClass) = next switch
+                                    {
+                                        OrderStatusType.Paid => ("Confirmă plata", "btn btn--primary btn--sm"),
+                                        OrderStatusType.Shipped => ("Marchează expediată", "btn btn--primary btn--sm"),
+                                        OrderStatusType.Delivered => ("Marchează livrată", "btn btn--primary btn--sm"),
+                                        OrderStatusType.Cancelled => ("Anulează", "btn btn--danger btn--sm"),
+                                        _ => (next.ToString(), "btn btn--ghost btn--sm")
+                                    };
+
+                                    <form asp-controller="Admin" asp-action="TransitionOrderStatus" asp-route-orderId="@o.Id" method="post" style="display: inline;">
+                                        <input type="hidden" name="targetStatus" value="@next" />
+                                        <input type="hidden" name="returnUrl" value="@currentUrl" />
+                                        <button type="submit" class="@btnClass"
+                                                onclick="@(next == OrderStatusType.Cancelled ? "return confirm('Sigur dorești să anulezi această comandă?');" : null)">
+                                            @btnLabel
+                                        </button>
+                                    </form>
+                                }
+                                <a class="btn btn--ghost btn--sm" href="/admin/orders/@o.OrderNumber">Detalii</a>
+                            </div>
                         </td>
                     </tr>
                 }

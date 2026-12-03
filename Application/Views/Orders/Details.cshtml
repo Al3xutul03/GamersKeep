@@ -72,6 +72,14 @@
             {
                 <li><span>Plătită</span><span>@Model.PaidAt.Value.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</span></li>
             }
+            @if (Model.ShippedAt.HasValue)
+            {
+                <li><span>Expediată</span><span>@Model.ShippedAt.Value.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</span></li>
+            }
+            @if (Model.DeliveredAt.HasValue)
+            {
+                <li><span>Livrată</span><span>@Model.DeliveredAt.Value.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</span></li>
+            }
             @if (Model.CancelledAt.HasValue)
             {
                 <li><span>Anulată</span><span>@Model.CancelledAt.Value.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</span></li>

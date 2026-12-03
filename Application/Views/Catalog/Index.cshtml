@@ -17,7 +17,7 @@
         <p class="catalog-header__sub">Descoperă jocuri de societate, TTRPG-uri și accesorii pentru aventura ta.</p>
 
         <form method="get" asp-controller="Catalog" asp-action="Index" class="catalog-search">
-            <input type="hidden" name="Category" value="@filter.Category" />
+            <input type="hidden" name="CategoryId" value="@filter.CategoryId" />
             <input type="hidden" name="AgeRating" value="@filter.AgeRating" />
             <input type="hidden" name="MinPrice" value="@filter.MinPrice" />
             <input type="hidden" name="MaxPrice" value="@filter.MaxPrice" />
@@ -38,12 +38,12 @@
 
                 <div class="field">
                     <label class="field__label" for="categorySelect">Categorie</label>
-                    <select id="categorySelect" name="Category" class="field__input" onchange="this.form.submit()">
+                    <select id="categorySelect" name="CategoryId" class="field__input" onchange="this.form.submit()">
                         <option value="">Toate categoriile</option>
-                        @foreach (CategoryType cat in Enum.GetValues(typeof(CategoryType)))
+                        @foreach (var cat in Model?.Categories ?? Array.Empty<BusinessLogic.Models.Category.CategoryDto>())
                         {
-                            <option value="@cat" selected="@(filter.Category == cat ? "selected" : null)">
-                                @cat
+                            <option value="@cat.Id" selected="@(filter.CategoryId == cat.Id ? "selected" : null)">
+                                @cat.Name
                             </option>
                         }
                     </select>
@@ -134,7 +134,7 @@
                                asp-action="Index"
                                asp-route-page="@(currentPage - 1)"
                                asp-route-SearchQuery="@filter.SearchQuery"
-                               asp-route-Category="@filter.Category"
+                               asp-route-CategoryId="@filter.CategoryId"
                                asp-route-AgeRating="@filter.AgeRating"
                                asp-route-MinPrice="@filter.MinPrice"
                                asp-route-MaxPrice="@filter.MaxPrice">Anterior</a>
@@ -148,7 +148,7 @@
                                asp-action="Index"
                                asp-route-page="@(currentPage + 1)"
                                asp-route-SearchQuery="@filter.SearchQuery"
-                               asp-route-Category="@filter.Category"
+                               asp-route-CategoryId="@filter.CategoryId"
                                asp-route-AgeRating="@filter.AgeRating"
                                asp-route-MinPrice="@filter.MinPrice"
                                asp-route-MaxPrice="@filter.MaxPrice">Următor</a>
