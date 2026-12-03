@@ -50,4 +50,10 @@ public interface IOrderRepository : IBaseRepository<ulong, Order>
     /// Check whether an order number is already in use.
     /// </summary>
     public Task<bool> OrderNumberExistsAsync(string orderNumber);
+
+    /// <summary>
+    /// Check whether a user has at least one delivered order containing the given product.
+    /// Used to verify eligibility before submitting or updating a product review.
+    /// </summary>
+    public Task<bool> HasUserDeliveredProductAsync(ulong userId, ulong productId);
 }
