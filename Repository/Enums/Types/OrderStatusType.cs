@@ -6,20 +6,28 @@
 public enum OrderStatusType
 {
     /// <summary>
-    /// The order was placed but no payment confirmation has been received
-    /// from the payment processor yet. A failed payment leaves the order in this state.
+    /// Newly placed order awaiting payment confirmation.
     /// </summary>
     Unpaid,
 
     /// <summary>
-    /// The payment processor confirmed the payment (via webhook).
+    /// Payment confirmed (via Stripe webhook or admin confirmation).
     /// Stock has been deducted for the order items.
     /// </summary>
     Paid,
 
     /// <summary>
-    /// The order was cancelled. If it had been paid, the stock is restored
-    /// and the payment is refunded.
+    /// Order has been handed over to the courier / shipped to the customer.
+    /// </summary>
+    Shipped,
+
+    /// <summary>
+    /// Order has been delivered to the customer (terminal state).
+    /// </summary>
+    Delivered,
+
+    /// <summary>
+    /// Order was cancelled (terminal state). If it had been paid, stock is restored.
     /// </summary>
     Cancelled,
 }

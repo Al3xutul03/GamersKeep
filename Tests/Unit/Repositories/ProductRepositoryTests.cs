@@ -35,8 +35,8 @@ public class ProductRepositoryTests
 
     private async Task SeedSampleProductsAsync()
     {
-        var catStrategy = new Category { Type = CategoryType.Strategy, Description = "Strategy" };
-        var catFamily = new Category { Type = CategoryType.Family, Description = "Family" };
+        var catStrategy = new Category { Id = 1, Name = "Strategy", Slug = "strategy", Description = "Strategy" };
+        var catFamily = new Category { Id = 3, Name = "Family", Slug = "family", Description = "Family" };
         await _context.Categories.AddRangeAsync(catStrategy, catFamily);
 
         var products = new List<Product>
@@ -50,9 +50,9 @@ public class ProductRepositoryTests
 
         await _context.Products.AddRangeAsync(products);
         await _context.ProductCategories.AddRangeAsync(
-            new ProductCategory { ProductId = 1, CategoryId = CategoryType.Strategy, Category = catStrategy },
-            new ProductCategory { ProductId = 1, CategoryId = CategoryType.Family, Category = catFamily },
-            new ProductCategory { ProductId = 3, CategoryId = CategoryType.Strategy, Category = catStrategy }
+            new ProductCategory { ProductId = 1, CategoryId = 1, Category = catStrategy },
+            new ProductCategory { ProductId = 1, CategoryId = 3, Category = catFamily },
+            new ProductCategory { ProductId = 3, CategoryId = 1, Category = catStrategy }
         );
         await _context.SaveChangesAsync();
     }

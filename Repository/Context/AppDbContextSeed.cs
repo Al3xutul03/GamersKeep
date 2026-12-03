@@ -9,7 +9,8 @@ public static class AppDbContextSeed
     public static void SeedData(ModelBuilder modelBuilder)
     {
         var seedDate = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
-        const string defaultPasswordHash = "$2a$11$K7Tq1Z9z8mJ9V6Q7X5R8uO1Y3W2E4R6T8Y0U2I4O6P8A0S2D4F6G8";
+        // Valid BCrypt hash (cost 11) for default local/test password: "Admin123!"
+        const string defaultPasswordHash = "$2a$11$JgIdZAb7GLlta0dQy2uBYebWQ.hM8CRMZh5Jo4XU.JDc0mYM7VnZq";
 
         modelBuilder.Entity<User>().HasData(
             new User
@@ -70,31 +71,31 @@ public static class AppDbContextSeed
         );
 
         modelBuilder.Entity<Category>().HasData(
-            new Category { Type = CategoryType.Strategy, Description = "Games focused on tactical planning, resource management, and strategic decision-making.", CreatedAt = seedDate, UpdatedAt = seedDate },
-            new Category { Type = CategoryType.CrimeAndMistery, Description = "Investigative games involving deduction, solving crimes, and uncovering secrets.", CreatedAt = seedDate, UpdatedAt = seedDate },
-            new Category { Type = CategoryType.Family, Description = "Accessible and engaging games suitable for players of all ages to enjoy together.", CreatedAt = seedDate, UpdatedAt = seedDate },
-            new Category { Type = CategoryType.Children, Description = "Simple, fun, and educational games designed specifically for younger players.", CreatedAt = seedDate, UpdatedAt = seedDate },
-            new Category { Type = CategoryType.TwoPlayers, Description = "Games designed or balanced specifically for head-to-head or cooperative two-player experiences.", CreatedAt = seedDate, UpdatedAt = seedDate },
-            new Category { Type = CategoryType.TravelSized, Description = "Compact and portable games ideal for playing on the go.", CreatedAt = seedDate, UpdatedAt = seedDate },
-            new Category { Type = CategoryType.Party, Description = "Social, fast-paced games built for larger groups and lively gatherings.", CreatedAt = seedDate, UpdatedAt = seedDate },
-            new Category { Type = CategoryType.Cooperative, Description = "Games where players work together as a team against the game itself.", CreatedAt = seedDate, UpdatedAt = seedDate },
-            new Category { Type = CategoryType.TTRPG, Description = "Tabletop Role-Playing Games including rulebooks, adventures, and dice.", CreatedAt = seedDate, UpdatedAt = seedDate },
-            new Category { Type = CategoryType.BoardGame, Description = "Classic and modern tabletop board games.", CreatedAt = seedDate, UpdatedAt = seedDate },
-            new Category { Type = CategoryType.TradingCardGame, Description = "Collectible and trading card games, booster packs, and starter decks.", CreatedAt = seedDate, UpdatedAt = seedDate },
-            new Category { Type = CategoryType.Wargame, Description = "Tabletop miniature wargaming sets, rules, and army expansions.", CreatedAt = seedDate, UpdatedAt = seedDate },
-            new Category { Type = CategoryType.Puzzle, Description = "Jigsaw puzzles, 3D puzzles, and logic brainteasers.", CreatedAt = seedDate, UpdatedAt = seedDate },
-            new Category { Type = CategoryType.Accessory, Description = "Gaming accessories including card sleeves, playmats, dice towers, and organizers.", CreatedAt = seedDate, UpdatedAt = seedDate },
-            new Category { Type = CategoryType.PaintingSupplies, Description = "Acrylic paints, brushes, primers, and hobby tools for miniature painting.", CreatedAt = seedDate, UpdatedAt = seedDate },
-            new Category { Type = CategoryType.Miniatures, Description = "Unpainted and pre-painted plastic, resin, and metal miniatures.", CreatedAt = seedDate, UpdatedAt = seedDate },
-            new Category { Type = CategoryType.Terrain, Description = "3D tabletop terrain, battle mats, and scenery for RPGs and wargames.", CreatedAt = seedDate, UpdatedAt = seedDate },
-            new Category { Type = CategoryType.Fantasy, Description = "Games set in magical worlds of dragons, dungeons, and mythical creatures.", CreatedAt = seedDate, UpdatedAt = seedDate },
-            new Category { Type = CategoryType.SciFi, Description = "Futuristic games featuring space exploration, cybernetics, and alien civilizations.", CreatedAt = seedDate, UpdatedAt = seedDate },
-            new Category { Type = CategoryType.Horror, Description = "Suspenseful and dark-themed games of survival, monsters, and the occult.", CreatedAt = seedDate, UpdatedAt = seedDate },
-            new Category { Type = CategoryType.Mystery, Description = "Enigmatic games centered around riddles, hidden identities, and suspense.", CreatedAt = seedDate, UpdatedAt = seedDate },
-            new Category { Type = CategoryType.Romance, Description = "Games focusing on relationships, dating sim mechanics, and storytelling.", CreatedAt = seedDate, UpdatedAt = seedDate },
-            new Category { Type = CategoryType.Adventure, Description = "Exploration-driven games with quests, storytelling, and character progression.", CreatedAt = seedDate, UpdatedAt = seedDate },
-            new Category { Type = CategoryType.Historical, Description = "Games inspired by real-world historical eras, battles, and civilizations.", CreatedAt = seedDate, UpdatedAt = seedDate },
-            new Category { Type = CategoryType.Other, Description = "Miscellaneous tabletop items, novelty gifts, and merchandise.", CreatedAt = seedDate, UpdatedAt = seedDate }
+            new Category { Id = 1, Name = "Strategy", Slug = "strategy", Description = "Games focused on tactical planning, resource management, and strategic decision-making.", CreatedAt = seedDate, UpdatedAt = seedDate },
+            new Category { Id = 2, Name = "Crime & Mystery", Slug = "crime-and-mystery", Description = "Investigative games involving deduction, solving crimes, and uncovering secrets.", CreatedAt = seedDate, UpdatedAt = seedDate },
+            new Category { Id = 3, Name = "Family", Slug = "family", Description = "Accessible and engaging games suitable for players of all ages to enjoy together.", CreatedAt = seedDate, UpdatedAt = seedDate },
+            new Category { Id = 4, Name = "Children", Slug = "children", Description = "Simple, fun, and educational games designed specifically for younger players.", CreatedAt = seedDate, UpdatedAt = seedDate },
+            new Category { Id = 5, Name = "Two Players", Slug = "two-players", Description = "Games designed or balanced specifically for head-to-head or cooperative two-player experiences.", CreatedAt = seedDate, UpdatedAt = seedDate },
+            new Category { Id = 6, Name = "Travel Sized", Slug = "travel-sized", Description = "Compact and portable games ideal for playing on the go.", CreatedAt = seedDate, UpdatedAt = seedDate },
+            new Category { Id = 7, Name = "Party", Slug = "party", Description = "Social, fast-paced games built for larger groups and lively gatherings.", CreatedAt = seedDate, UpdatedAt = seedDate },
+            new Category { Id = 8, Name = "Cooperative", Slug = "cooperative", Description = "Games where players work together as a team against the game itself.", CreatedAt = seedDate, UpdatedAt = seedDate },
+            new Category { Id = 9, Name = "TTRPG", Slug = "ttrpg", Description = "Tabletop Role-Playing Games including rulebooks, adventures, and dice.", CreatedAt = seedDate, UpdatedAt = seedDate },
+            new Category { Id = 10, Name = "Board Game", Slug = "board-game", Description = "Classic and modern tabletop board games.", CreatedAt = seedDate, UpdatedAt = seedDate },
+            new Category { Id = 11, Name = "Trading Card Game", Slug = "trading-card-game", Description = "Collectible and trading card games, booster packs, and starter decks.", CreatedAt = seedDate, UpdatedAt = seedDate },
+            new Category { Id = 12, Name = "Wargame", Slug = "wargame", Description = "Tabletop miniature wargaming sets, rules, and army expansions.", CreatedAt = seedDate, UpdatedAt = seedDate },
+            new Category { Id = 13, Name = "Puzzle", Slug = "puzzle", Description = "Jigsaw puzzles, 3D puzzles, and logic brainteasers.", CreatedAt = seedDate, UpdatedAt = seedDate },
+            new Category { Id = 14, Name = "Accessory", Slug = "accessory", Description = "Gaming accessories including card sleeves, playmats, dice towers, and organizers.", CreatedAt = seedDate, UpdatedAt = seedDate },
+            new Category { Id = 15, Name = "Painting Supplies", Slug = "painting-supplies", Description = "Acrylic paints, brushes, primers, and hobby tools for miniature painting.", CreatedAt = seedDate, UpdatedAt = seedDate },
+            new Category { Id = 16, Name = "Miniatures", Slug = "miniatures", Description = "Unpainted and pre-painted plastic, resin, and metal miniatures.", CreatedAt = seedDate, UpdatedAt = seedDate },
+            new Category { Id = 17, Name = "Terrain", Slug = "terrain", Description = "3D tabletop terrain, battle mats, and scenery for RPGs and wargames.", CreatedAt = seedDate, UpdatedAt = seedDate },
+            new Category { Id = 18, Name = "Fantasy", Slug = "fantasy", Description = "Games set in magical worlds of dragons, dungeons, and mythical creatures.", CreatedAt = seedDate, UpdatedAt = seedDate },
+            new Category { Id = 19, Name = "Sci-Fi", Slug = "sci-fi", Description = "Futuristic games featuring space exploration, cybernetics, and alien civilizations.", CreatedAt = seedDate, UpdatedAt = seedDate },
+            new Category { Id = 20, Name = "Horror", Slug = "horror", Description = "Suspenseful and dark-themed games of survival, monsters, and the occult.", CreatedAt = seedDate, UpdatedAt = seedDate },
+            new Category { Id = 21, Name = "Mystery", Slug = "mystery", Description = "Enigmatic games centered around riddles, hidden identities, and suspense.", CreatedAt = seedDate, UpdatedAt = seedDate },
+            new Category { Id = 22, Name = "Romance", Slug = "romance", Description = "Games focusing on relationships, dating sim mechanics, and storytelling.", CreatedAt = seedDate, UpdatedAt = seedDate },
+            new Category { Id = 23, Name = "Adventure", Slug = "adventure", Description = "Exploration-driven games with quests, storytelling, and character progression.", CreatedAt = seedDate, UpdatedAt = seedDate },
+            new Category { Id = 24, Name = "Historical", Slug = "historical", Description = "Games inspired by real-world historical eras, battles, and civilizations.", CreatedAt = seedDate, UpdatedAt = seedDate },
+            new Category { Id = 25, Name = "Other", Slug = "other", Description = "Miscellaneous tabletop items, novelty gifts, and merchandise.", CreatedAt = seedDate, UpdatedAt = seedDate }
         );
 
         modelBuilder.Entity<Product>().HasData(
@@ -133,99 +134,99 @@ public static class AppDbContextSeed
         );
 
         modelBuilder.Entity<ProductCategory>().HasData(
-            new ProductCategory { ProductId = 1, CategoryId = CategoryType.BoardGame, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 1, CategoryId = CategoryType.Strategy, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 1, CategoryId = CategoryType.Family, CreatedAt = seedDate, UpdatedAt = seedDate },
+            new ProductCategory { ProductId = 1, CategoryId = 10, CreatedAt = seedDate, UpdatedAt = seedDate }, // BoardGame
+            new ProductCategory { ProductId = 1, CategoryId = 1, CreatedAt = seedDate, UpdatedAt = seedDate },  // Strategy
+            new ProductCategory { ProductId = 1, CategoryId = 3, CreatedAt = seedDate, UpdatedAt = seedDate },  // Family
 
-            new ProductCategory { ProductId = 2, CategoryId = CategoryType.BoardGame, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 2, CategoryId = CategoryType.Family, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 2, CategoryId = CategoryType.Historical, CreatedAt = seedDate, UpdatedAt = seedDate },
+            new ProductCategory { ProductId = 2, CategoryId = 10, CreatedAt = seedDate, UpdatedAt = seedDate }, // BoardGame
+            new ProductCategory { ProductId = 2, CategoryId = 3, CreatedAt = seedDate, UpdatedAt = seedDate },  // Family
+            new ProductCategory { ProductId = 2, CategoryId = 24, CreatedAt = seedDate, UpdatedAt = seedDate }, // Historical
 
-            new ProductCategory { ProductId = 3, CategoryId = CategoryType.BoardGame, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 3, CategoryId = CategoryType.Family, CreatedAt = seedDate, UpdatedAt = seedDate },
+            new ProductCategory { ProductId = 3, CategoryId = 10, CreatedAt = seedDate, UpdatedAt = seedDate }, // BoardGame
+            new ProductCategory { ProductId = 3, CategoryId = 3, CreatedAt = seedDate, UpdatedAt = seedDate },  // Family
 
-            new ProductCategory { ProductId = 4, CategoryId = CategoryType.BoardGame, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 4, CategoryId = CategoryType.Strategy, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 4, CategoryId = CategoryType.SciFi, CreatedAt = seedDate, UpdatedAt = seedDate },
+            new ProductCategory { ProductId = 4, CategoryId = 10, CreatedAt = seedDate, UpdatedAt = seedDate }, // BoardGame
+            new ProductCategory { ProductId = 4, CategoryId = 1, CreatedAt = seedDate, UpdatedAt = seedDate },  // Strategy
+            new ProductCategory { ProductId = 4, CategoryId = 19, CreatedAt = seedDate, UpdatedAt = seedDate }, // SciFi
 
-            new ProductCategory { ProductId = 5, CategoryId = CategoryType.BoardGame, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 5, CategoryId = CategoryType.Cooperative, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 5, CategoryId = CategoryType.Fantasy, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 5, CategoryId = CategoryType.Adventure, CreatedAt = seedDate, UpdatedAt = seedDate },
+            new ProductCategory { ProductId = 5, CategoryId = 10, CreatedAt = seedDate, UpdatedAt = seedDate }, // BoardGame
+            new ProductCategory { ProductId = 5, CategoryId = 8, CreatedAt = seedDate, UpdatedAt = seedDate },  // Cooperative
+            new ProductCategory { ProductId = 5, CategoryId = 18, CreatedAt = seedDate, UpdatedAt = seedDate }, // Fantasy
+            new ProductCategory { ProductId = 5, CategoryId = 23, CreatedAt = seedDate, UpdatedAt = seedDate }, // Adventure
 
-            new ProductCategory { ProductId = 6, CategoryId = CategoryType.BoardGame, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 6, CategoryId = CategoryType.Cooperative, CreatedAt = seedDate, UpdatedAt = seedDate },
+            new ProductCategory { ProductId = 6, CategoryId = 10, CreatedAt = seedDate, UpdatedAt = seedDate }, // BoardGame
+            new ProductCategory { ProductId = 6, CategoryId = 8, CreatedAt = seedDate, UpdatedAt = seedDate },  // Cooperative
 
-            new ProductCategory { ProductId = 7, CategoryId = CategoryType.BoardGame, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 7, CategoryId = CategoryType.TwoPlayers, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 7, CategoryId = CategoryType.Strategy, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 7, CategoryId = CategoryType.Historical, CreatedAt = seedDate, UpdatedAt = seedDate },
+            new ProductCategory { ProductId = 7, CategoryId = 10, CreatedAt = seedDate, UpdatedAt = seedDate }, // BoardGame
+            new ProductCategory { ProductId = 7, CategoryId = 5, CreatedAt = seedDate, UpdatedAt = seedDate },  // TwoPlayers
+            new ProductCategory { ProductId = 7, CategoryId = 1, CreatedAt = seedDate, UpdatedAt = seedDate },  // Strategy
+            new ProductCategory { ProductId = 7, CategoryId = 24, CreatedAt = seedDate, UpdatedAt = seedDate }, // Historical
 
-            new ProductCategory { ProductId = 8, CategoryId = CategoryType.BoardGame, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 8, CategoryId = CategoryType.Party, CreatedAt = seedDate, UpdatedAt = seedDate },
+            new ProductCategory { ProductId = 8, CategoryId = 10, CreatedAt = seedDate, UpdatedAt = seedDate }, // BoardGame
+            new ProductCategory { ProductId = 8, CategoryId = 7, CreatedAt = seedDate, UpdatedAt = seedDate },  // Party
 
-            new ProductCategory { ProductId = 9, CategoryId = CategoryType.BoardGame, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 9, CategoryId = CategoryType.Party, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 9, CategoryId = CategoryType.Family, CreatedAt = seedDate, UpdatedAt = seedDate },
+            new ProductCategory { ProductId = 9, CategoryId = 10, CreatedAt = seedDate, UpdatedAt = seedDate }, // BoardGame
+            new ProductCategory { ProductId = 9, CategoryId = 7, CreatedAt = seedDate, UpdatedAt = seedDate },  // Party
+            new ProductCategory { ProductId = 9, CategoryId = 3, CreatedAt = seedDate, UpdatedAt = seedDate },  // Family
 
-            new ProductCategory { ProductId = 10, CategoryId = CategoryType.BoardGame, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 10, CategoryId = CategoryType.Family, CreatedAt = seedDate, UpdatedAt = seedDate },
+            new ProductCategory { ProductId = 10, CategoryId = 10, CreatedAt = seedDate, UpdatedAt = seedDate }, // BoardGame
+            new ProductCategory { ProductId = 10, CategoryId = 3, CreatedAt = seedDate, UpdatedAt = seedDate },  // Family
 
-            new ProductCategory { ProductId = 11, CategoryId = CategoryType.BoardGame, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 11, CategoryId = CategoryType.Strategy, CreatedAt = seedDate, UpdatedAt = seedDate },
+            new ProductCategory { ProductId = 11, CategoryId = 10, CreatedAt = seedDate, UpdatedAt = seedDate }, // BoardGame
+            new ProductCategory { ProductId = 11, CategoryId = 1, CreatedAt = seedDate, UpdatedAt = seedDate },  // Strategy
 
-            new ProductCategory { ProductId = 12, CategoryId = CategoryType.BoardGame, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 12, CategoryId = CategoryType.Strategy, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 12, CategoryId = CategoryType.SciFi, CreatedAt = seedDate, UpdatedAt = seedDate },
+            new ProductCategory { ProductId = 12, CategoryId = 10, CreatedAt = seedDate, UpdatedAt = seedDate }, // BoardGame
+            new ProductCategory { ProductId = 12, CategoryId = 1, CreatedAt = seedDate, UpdatedAt = seedDate },  // Strategy
+            new ProductCategory { ProductId = 12, CategoryId = 19, CreatedAt = seedDate, UpdatedAt = seedDate }, // SciFi
 
-            new ProductCategory { ProductId = 13, CategoryId = CategoryType.BoardGame, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 13, CategoryId = CategoryType.Strategy, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 13, CategoryId = CategoryType.Adventure, CreatedAt = seedDate, UpdatedAt = seedDate },
+            new ProductCategory { ProductId = 13, CategoryId = 10, CreatedAt = seedDate, UpdatedAt = seedDate }, // BoardGame
+            new ProductCategory { ProductId = 13, CategoryId = 1, CreatedAt = seedDate, UpdatedAt = seedDate },  // Strategy
+            new ProductCategory { ProductId = 13, CategoryId = 23, CreatedAt = seedDate, UpdatedAt = seedDate }, // Adventure
 
-            new ProductCategory { ProductId = 14, CategoryId = CategoryType.BoardGame, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 14, CategoryId = CategoryType.Horror, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 14, CategoryId = CategoryType.Mystery, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 14, CategoryId = CategoryType.Cooperative, CreatedAt = seedDate, UpdatedAt = seedDate },
+            new ProductCategory { ProductId = 14, CategoryId = 10, CreatedAt = seedDate, UpdatedAt = seedDate }, // BoardGame
+            new ProductCategory { ProductId = 14, CategoryId = 20, CreatedAt = seedDate, UpdatedAt = seedDate }, // Horror
+            new ProductCategory { ProductId = 14, CategoryId = 21, CreatedAt = seedDate, UpdatedAt = seedDate }, // Mystery
+            new ProductCategory { ProductId = 14, CategoryId = 8, CreatedAt = seedDate, UpdatedAt = seedDate },  // Cooperative
 
-            new ProductCategory { ProductId = 15, CategoryId = CategoryType.BoardGame, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 15, CategoryId = CategoryType.CrimeAndMistery, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 15, CategoryId = CategoryType.Mystery, CreatedAt = seedDate, UpdatedAt = seedDate },
+            new ProductCategory { ProductId = 15, CategoryId = 10, CreatedAt = seedDate, UpdatedAt = seedDate }, // BoardGame
+            new ProductCategory { ProductId = 15, CategoryId = 2, CreatedAt = seedDate, UpdatedAt = seedDate },  // CrimeAndMystery
+            new ProductCategory { ProductId = 15, CategoryId = 21, CreatedAt = seedDate, UpdatedAt = seedDate }, // Mystery
 
-            new ProductCategory { ProductId = 16, CategoryId = CategoryType.TTRPG, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 16, CategoryId = CategoryType.Fantasy, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 16, CategoryId = CategoryType.Adventure, CreatedAt = seedDate, UpdatedAt = seedDate },
+            new ProductCategory { ProductId = 16, CategoryId = 9, CreatedAt = seedDate, UpdatedAt = seedDate },  // TTRPG
+            new ProductCategory { ProductId = 16, CategoryId = 18, CreatedAt = seedDate, UpdatedAt = seedDate }, // Fantasy
+            new ProductCategory { ProductId = 16, CategoryId = 23, CreatedAt = seedDate, UpdatedAt = seedDate }, // Adventure
 
-            new ProductCategory { ProductId = 17, CategoryId = CategoryType.TTRPG, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 17, CategoryId = CategoryType.Fantasy, CreatedAt = seedDate, UpdatedAt = seedDate },
+            new ProductCategory { ProductId = 17, CategoryId = 9, CreatedAt = seedDate, UpdatedAt = seedDate },  // TTRPG
+            new ProductCategory { ProductId = 17, CategoryId = 18, CreatedAt = seedDate, UpdatedAt = seedDate }, // Fantasy
 
-            new ProductCategory { ProductId = 18, CategoryId = CategoryType.TTRPG, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 18, CategoryId = CategoryType.Horror, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 18, CategoryId = CategoryType.Mystery, CreatedAt = seedDate, UpdatedAt = seedDate },
+            new ProductCategory { ProductId = 18, CategoryId = 9, CreatedAt = seedDate, UpdatedAt = seedDate },  // TTRPG
+            new ProductCategory { ProductId = 18, CategoryId = 20, CreatedAt = seedDate, UpdatedAt = seedDate }, // Horror
+            new ProductCategory { ProductId = 18, CategoryId = 21, CreatedAt = seedDate, UpdatedAt = seedDate }, // Mystery
 
-            new ProductCategory { ProductId = 19, CategoryId = CategoryType.TradingCardGame, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 19, CategoryId = CategoryType.Fantasy, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 19, CategoryId = CategoryType.TwoPlayers, CreatedAt = seedDate, UpdatedAt = seedDate },
+            new ProductCategory { ProductId = 19, CategoryId = 11, CreatedAt = seedDate, UpdatedAt = seedDate }, // TradingCardGame
+            new ProductCategory { ProductId = 19, CategoryId = 18, CreatedAt = seedDate, UpdatedAt = seedDate }, // Fantasy
+            new ProductCategory { ProductId = 19, CategoryId = 5, CreatedAt = seedDate, UpdatedAt = seedDate },  // TwoPlayers
 
-            new ProductCategory { ProductId = 20, CategoryId = CategoryType.Accessory, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 21, CategoryId = CategoryType.Accessory, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 22, CategoryId = CategoryType.Accessory, CreatedAt = seedDate, UpdatedAt = seedDate },
+            new ProductCategory { ProductId = 20, CategoryId = 14, CreatedAt = seedDate, UpdatedAt = seedDate }, // Accessory
+            new ProductCategory { ProductId = 21, CategoryId = 14, CreatedAt = seedDate, UpdatedAt = seedDate }, // Accessory
+            new ProductCategory { ProductId = 22, CategoryId = 14, CreatedAt = seedDate, UpdatedAt = seedDate }, // Accessory
 
-            new ProductCategory { ProductId = 24, CategoryId = CategoryType.TTRPG, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 24, CategoryId = CategoryType.Accessory, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 25, CategoryId = CategoryType.TTRPG, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 25, CategoryId = CategoryType.Accessory, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 26, CategoryId = CategoryType.TTRPG, CreatedAt = seedDate, UpdatedAt = seedDate },
+            new ProductCategory { ProductId = 24, CategoryId = 9, CreatedAt = seedDate, UpdatedAt = seedDate },  // TTRPG
+            new ProductCategory { ProductId = 24, CategoryId = 14, CreatedAt = seedDate, UpdatedAt = seedDate }, // Accessory
+            new ProductCategory { ProductId = 25, CategoryId = 9, CreatedAt = seedDate, UpdatedAt = seedDate },  // TTRPG
+            new ProductCategory { ProductId = 25, CategoryId = 14, CreatedAt = seedDate, UpdatedAt = seedDate }, // Accessory
+            new ProductCategory { ProductId = 26, CategoryId = 9, CreatedAt = seedDate, UpdatedAt = seedDate },  // TTRPG
 
-            new ProductCategory { ProductId = 29, CategoryId = CategoryType.PaintingSupplies, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 30, CategoryId = CategoryType.Miniatures, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 30, CategoryId = CategoryType.Fantasy, CreatedAt = seedDate, UpdatedAt = seedDate },
+            new ProductCategory { ProductId = 29, CategoryId = 15, CreatedAt = seedDate, UpdatedAt = seedDate }, // PaintingSupplies
+            new ProductCategory { ProductId = 30, CategoryId = 16, CreatedAt = seedDate, UpdatedAt = seedDate }, // Miniatures
+            new ProductCategory { ProductId = 30, CategoryId = 18, CreatedAt = seedDate, UpdatedAt = seedDate }, // Fantasy
 
-            new ProductCategory { ProductId = 33, CategoryId = CategoryType.Other, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 34, CategoryId = CategoryType.Other, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 35, CategoryId = CategoryType.Other, CreatedAt = seedDate, UpdatedAt = seedDate },
+            new ProductCategory { ProductId = 33, CategoryId = 25, CreatedAt = seedDate, UpdatedAt = seedDate }, // Other
+            new ProductCategory { ProductId = 34, CategoryId = 25, CreatedAt = seedDate, UpdatedAt = seedDate }, // Other
+            new ProductCategory { ProductId = 35, CategoryId = 25, CreatedAt = seedDate, UpdatedAt = seedDate }, // Other
 
-            new ProductCategory { ProductId = 36, CategoryId = CategoryType.Accessory, CreatedAt = seedDate, UpdatedAt = seedDate },
-            new ProductCategory { ProductId = 37, CategoryId = CategoryType.Accessory, CreatedAt = seedDate, UpdatedAt = seedDate }
+            new ProductCategory { ProductId = 36, CategoryId = 14, CreatedAt = seedDate, UpdatedAt = seedDate }, // Accessory
+            new ProductCategory { ProductId = 37, CategoryId = 14, CreatedAt = seedDate, UpdatedAt = seedDate }  // Accessory
         );
 
         modelBuilder.Entity<DeliveryMethod>().HasData(

@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Repository.Entity;
+using Repository.Enums.Types;
 using Repository.Repositories.Abstractions;
 using Repository.Repositories.Generic;
 
@@ -28,6 +29,34 @@ public class OrderRepository(DbContext context) : BaseRepository<ulong, Order>(c
         return await _dbSet
             .Include(o => o.Items)
             .FirstOrDefaultAsync(o => o.UserId == userId && o.OrderNumber == orderNumber);
+    }
+
+    /// <inheritdoc />
+    public async Task<Order?> GetByOrderNumberWithDetailsAsync(string orderNumber)
+    {
+        return await _dbSet
+            .Include(o => o.Items)
+            .Include(o => o.User)
+            .FirstOrDefaultAsync(o => o.OrderNumber == orderNumber);
+    }
+
+    /// <inheritdoc />
+    public async Task<IReadOnlyList<Order>> GetAllWithCustomerAsync(OrderStatusType? status = null)
+    {
+        var query = _dbSet
+            .Include(o => o.Items)
+            .Include(o => o.User)
+            .AsNoTracking()
+            .AsQueryable();
+
+        if (status.HasValue)
+        {
+            query = query.Where(o => o.Status == status.Value);
+        }
+
+        return await query
+            .OrderByDescending(o => o.CreatedAt)
+            .ToListAsync();
     }
 
     /// <inheritdoc />

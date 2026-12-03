@@ -100,6 +100,16 @@ public class Order
     public DateTime? PaidAt { get; set; }
 
     /// <summary>
+    /// When the order was marked as shipped.
+    /// </summary>
+    public DateTime? ShippedAt { get; set; }
+
+    /// <summary>
+    /// When the order was marked as delivered.
+    /// </summary>
+    public DateTime? DeliveredAt { get; set; }
+
+    /// <summary>
     /// When the order was cancelled.
     /// </summary>
     public DateTime? CancelledAt { get; set; }

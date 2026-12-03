@@ -54,13 +54,15 @@ public class ProductService(IMapper mapper, IProductRepository productRepository
         return [.. products.Select(p => _mapper.Map<ProductListingModel>(p))];
     }
 
+    #pragma warning disable CS0618
     private static Expression<Func<Product, bool>> CreateFilterExpression(SearchFilterModel filter)
     {
         return p => (string.IsNullOrEmpty(filter.SearchQuery) || p.Name.Contains(filter.SearchQuery)) &&
                     (!filter.AgeRating.HasValue || p.AgeRating == filter.AgeRating.Value) &&
-                    (!filter.Category.HasValue || p.Categories!.Any(c => c.CategoryId == filter.Category.Value)) &&
+                    (!filter.Category.HasValue || p.Categories!.Any(c => c.CategoryId == (ulong)filter.Category.Value)) &&
                     (!filter.MinPrice.HasValue || p.Price >= filter.MinPrice.Value) &&
                     (!filter.MaxPrice.HasValue || p.Price <= filter.MaxPrice.Value) &&
                     (filter.IncludeOutOfStock || p.Stock > 0);
     }
+    #pragma warning restore CS0618
 }

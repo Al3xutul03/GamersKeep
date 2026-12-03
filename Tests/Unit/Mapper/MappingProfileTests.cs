@@ -111,7 +111,7 @@ public class MappingProfileTests
             UpdatedAt = DateTime.UtcNow,
             Categories = new List<ProductCategory>
             {
-                new ProductCategory { ProductId = 10, CategoryId = CategoryType.Fantasy }
+                new ProductCategory { ProductId = 10, CategoryId = 18 }
             },
             Images = new List<ProductImage>
             {
@@ -143,7 +143,7 @@ public class MappingProfileTests
             Price = 699.00m,
             Categories = new List<ProductCategory>
             {
-                new ProductCategory { ProductId = 10, CategoryId = CategoryType.Fantasy }
+                new ProductCategory { ProductId = 10, CategoryId = 18 }
             },
             Images = new List<ProductImage>
             {

@@ -32,10 +32,11 @@ public class MappingProfile : Profile
             .ForMember(dest => dest.Settings,
                 opt => opt.MapFrom(src => JsonConvert.SerializeObject(src.Settings, AppJsonSettings.Default)));
 
+        #pragma warning disable CS0618
         CreateMap<ProductCreateModel, Product>()
             .ForMember(dest => dest.Categories,
                 opt => opt.MapFrom(src => src.Categories != null
-                    ? src.Categories.Select(c => new ProductCategory { CategoryId = c }).ToList()
+                    ? src.Categories.Select(c => new ProductCategory { CategoryId = (ulong)c }).ToList()
                     : new List<ProductCategory>()))
             .ForMember(dest => dest.Images,
                 opt => opt.MapFrom(src => src.Images != null
@@ -45,7 +46,7 @@ public class MappingProfile : Profile
         CreateMap<Product, ProductReadModel>()
             .ForCtorParam(nameof(ProductReadModel.Categories),
                 opt => opt.MapFrom(src => src.Categories != null
-                    ? src.Categories.Select(pc => pc.CategoryId).ToList()
+                    ? src.Categories.Select(pc => (CategoryType)pc.CategoryId).ToList()
                     : new List<CategoryType>()))
             .ForCtorParam(nameof(ProductReadModel.Images),
                 opt => opt.MapFrom(src => src.Images != null
@@ -59,7 +60,7 @@ public class MappingProfile : Profile
                     : src.Description))
             .ForCtorParam(nameof(ProductListingModel.Categories),
                 opt => opt.MapFrom(src => src.Categories != null
-                    ? src.Categories.Select(pc => pc.CategoryId).ToList()
+                    ? src.Categories.Select(pc => (CategoryType)pc.CategoryId).ToList()
                     : new List<CategoryType>()))
             .ForCtorParam(nameof(ProductListingModel.FirstImageUrl),
                 opt => opt.MapFrom(src => src.Images != null && src.Images.Any()
@@ -69,12 +70,13 @@ public class MappingProfile : Profile
         CreateMap<ProductUpdateModel, Product>()
             .ForMember(dest => dest.Categories,
                 opt => opt.MapFrom(src => src.Categories != null
-                    ? src.Categories.Select(c => new ProductCategory { ProductId = src.Id, CategoryId = c }).ToList()
+                    ? src.Categories.Select(c => new ProductCategory { ProductId = src.Id, CategoryId = (ulong)c }).ToList()
                     : new List<ProductCategory>()))
             .ForMember(dest => dest.Images,
                 opt => opt.MapFrom(src => src.Images != null
                     ? src.Images.Select(i => new ProductImage { ProductId = src.Id, ImageUrl = i }).ToList()
                     : new List<ProductImage>()));
+        #pragma warning restore CS0618
 
         CreateMap<CartEntryCreateModel, CartEntry>();
         CreateMap<CartEntry, CartEntryReadModel>()

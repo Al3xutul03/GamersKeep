@@ -139,12 +139,17 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         modelBuilder.Entity<Category>(entity =>
         {
             entity.ToTable("categories");
-            entity.HasKey(c => c.Type);
-            entity.Property(c => c.Type)
-                  .HasConversion(
-                      v => ToKebabCase(v.ToString()),
-                      v => EnumParse<CategoryType>(v))
-                  .HasMaxLength(100);
+            entity.HasKey(c => c.Id);
+            entity.Property(c => c.Id)
+                  .ValueGeneratedOnAdd();
+            entity.Property(c => c.Name)
+                  .HasMaxLength(100)
+                  .IsRequired();
+            entity.Property(c => c.Slug)
+                  .HasMaxLength(100)
+                  .IsRequired();
+            entity.HasIndex(c => c.Slug)
+                  .IsUnique();
             entity.Property(c => c.Description)
                   .HasColumnType("text")
                   .IsRequired();
@@ -163,11 +168,6 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         {
             entity.ToTable("product_categories");
             entity.HasKey(pc => new { pc.ProductId, pc.CategoryId });
-            entity.Property(pc => pc.CategoryId)
-                  .HasConversion(
-                      v => ToKebabCase(v.ToString()),
-                      v => EnumParse<CategoryType>(v))
-                  .HasMaxLength(100);
             entity.Property(pc => pc.CreatedAt)
                   .IsRequired();
             entity.Property(pc => pc.UpdatedAt)
@@ -347,6 +347,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                   .IsRequired()
                   .HasDefaultValue(false);
             entity.Property(o => o.PaidAt);
+            entity.Property(o => o.ShippedAt);
+            entity.Property(o => o.DeliveredAt);
             entity.Property(o => o.CancelledAt);
             entity.Property(o => o.RefundedAt);
             entity.Property(o => o.CreatedAt)
