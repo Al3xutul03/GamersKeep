@@ -16,4 +16,6 @@ public record ProductReadModel(
     DateTime UpdatedAt,
     ICollection<ulong> CategoryIds,
     IReadOnlyList<string> CategoryNames,
-    ICollection<string> Images);
+    ICollection<string> Images,
+    double AverageRating = 0.0,
+    int ReviewCount = 0);

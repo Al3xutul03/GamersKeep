@@ -61,7 +61,11 @@ public class MappingProfile : Profile
             .ForCtorParam(nameof(ProductReadModel.Images),
                 opt => opt.MapFrom(src => src.Images != null
                     ? src.Images.Where(pi => pi.DeletedAt == null).Select(pi => pi.ImageUrl).ToList()
-                    : new List<string>()));
+                    : new List<string>()))
+            .ForCtorParam(nameof(ProductReadModel.AverageRating),
+                opt => opt.MapFrom(src => ComputeVisibleAverageRating(src.Reviews)))
+            .ForCtorParam(nameof(ProductReadModel.ReviewCount),
+                opt => opt.MapFrom(src => ComputeVisibleReviewCount(src.Reviews)));
 
         CreateMap<Product, ProductListingModel>()
             .ForCtorParam(nameof(ProductListingModel.ShortDescription),
@@ -86,7 +90,11 @@ public class MappingProfile : Profile
             .ForCtorParam(nameof(ProductListingModel.FirstImageUrl),
                 opt => opt.MapFrom(src => src.Images != null && src.Images.Any(pi => pi.DeletedAt == null)
                     ? src.Images.First(pi => pi.DeletedAt == null).ImageUrl
-                    : string.Empty));
+                    : string.Empty))
+            .ForCtorParam(nameof(ProductListingModel.AverageRating),
+                opt => opt.MapFrom(src => ComputeVisibleAverageRating(src.Reviews)))
+            .ForCtorParam(nameof(ProductListingModel.ReviewCount),
+                opt => opt.MapFrom(src => ComputeVisibleReviewCount(src.Reviews)));
 
         CreateMap<ProductUpdateModel, Product>()
             .ForMember(dest => dest.Categories,
@@ -138,5 +146,23 @@ public class MappingProfile : Profile
                 opt => opt.MapFrom(src => src.User != null ? src.User.Name : src.ShippingFullName))
             .ForCtorParam(nameof(OrderDetailDto.CustomerEmail),
                 opt => opt.MapFrom(src => src.User != null ? src.User.Email : null));
+    }
+
+    private static double ComputeVisibleAverageRating(ICollection<Review>? reviews)
+    {
+        if (reviews == null)
+        {
+            return 0.0;
+        }
+
+        var visible = reviews.Where(r => !r.IsHidden).ToList();
+        return visible.Count == 0
+            ? 0.0
+            : Math.Round(visible.Average(r => r.Rating), 2, MidpointRounding.AwayFromZero);
+    }
+
+    private static int ComputeVisibleReviewCount(ICollection<Review>? reviews)
+    {
+        return reviews?.Count(r => !r.IsHidden) ?? 0;
     }
 }

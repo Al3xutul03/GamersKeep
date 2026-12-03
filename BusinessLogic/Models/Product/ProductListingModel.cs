@@ -11,4 +11,6 @@ public record ProductListingModel(
     uint Stock,
     ICollection<ulong> CategoryIds,
     IReadOnlyList<string> CategoryNames,
-    string FirstImageUrl);
+    string FirstImageUrl,
+    double AverageRating = 0.0,
+    int ReviewCount = 0);
