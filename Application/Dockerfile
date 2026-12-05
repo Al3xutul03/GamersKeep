@@ -119,6 +119,8 @@ RUN sed -i 's/\r$//' /usr/local/bin/start.sh && chmod 755 /usr/local/bin/start.s
 # "app" user (UID 1654) that ships with the .NET base images.
 USER $APP_UID
 WORKDIR /app
+ENV Stripe__SuccessUrl="http://localhost:8080/Checkout/Confirmation?session_id={CHECKOUT_SESSION_ID}" \
+    Stripe__CancelUrl="http://localhost:8080/Checkout/Cancel?orderId={ORDER_ID}"
 EXPOSE 8080
 EXPOSE 8081
 # MySQL, only needs publishing if you want to inspect the DB from the host.

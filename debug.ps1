@@ -74,7 +74,21 @@ foreach ($p in $ports) {
     }
 }
 
-$runArgs = @('run', '-d', '--name', $Name, '-p', "${Port}:8080", '-v', 'gamerskeep-data:/var/lib/mysql')
+$runArgs = @(
+    'run', '-d',
+    '--name', $Name,
+    '-p', "${Port}:8080",
+    '-v', 'gamerskeep-data:/var/lib/mysql',
+    '-e', "Stripe__SuccessUrl=http://localhost:${Port}/Checkout/Confirmation?session_id={CHECKOUT_SESSION_ID}",
+    '-e', "Stripe__CancelUrl=http://localhost:${Port}/Checkout/Cancel?orderId={ORDER_ID}"
+)
+if ($Configuration -eq 'Debug') {
+    $runArgs += @('-e', 'ASPNETCORE_ENVIRONMENT=Development')
+    $userSecretsDir = Join-Path $env:APPDATA 'Microsoft\UserSecrets'
+    if (Test-Path $userSecretsDir) {
+        $runArgs += @('-v', "${userSecretsDir}:/home/app/.microsoft/usersecrets:ro")
+    }
+}
 if ($ExposeDb) { $runArgs += @('-p', "127.0.0.1:${DbPort}:3306") }
 $runArgs += $Image
 

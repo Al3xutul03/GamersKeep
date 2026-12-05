@@ -86,6 +86,158 @@ namespace Repository.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("addresses", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1ul,
+                            City = "București",
+                            County = "București",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Alexandru Popescu",
+                            IsDefault = true,
+                            Label = "Acasă",
+                            Phone = "0721111222",
+                            PostalCode = "030167",
+                            Street = "Bulevardul Unirii nr. 45, bl. E3, ap. 12",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            UserId = 1ul
+                        },
+                        new
+                        {
+                            Id = 2ul,
+                            City = "București",
+                            County = "București",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Alexandru Popescu",
+                            IsDefault = false,
+                            Label = "Birou",
+                            Phone = "0721111222",
+                            PostalCode = "010093",
+                            Street = "Calea Victoriei nr. 120, et. 4",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            UserId = 1ul
+                        },
+                        new
+                        {
+                            Id = 3ul,
+                            City = "București",
+                            County = "București",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DeletedAt = new DateTime(2026, 10, 20, 10, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Alexandru Popescu",
+                            IsDefault = false,
+                            Label = "Adresă veche",
+                            Phone = "0721111222",
+                            PostalCode = "020136",
+                            Street = "Str. Ștefan cel Mare nr. 10",
+                            UpdatedAt = new DateTime(2026, 10, 20, 10, 0, 0, 0, DateTimeKind.Utc),
+                            UserId = 1ul
+                        },
+                        new
+                        {
+                            Id = 4ul,
+                            City = "Cluj-Napoca",
+                            County = "Cluj",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Maria Ionescu",
+                            IsDefault = true,
+                            Label = "Acasă",
+                            Phone = "0742333444",
+                            PostalCode = "400114",
+                            Street = "Str. Memorandumului nr. 18, ap. 6",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            UserId = 2ul
+                        },
+                        new
+                        {
+                            Id = 5ul,
+                            City = "Cluj-Napoca",
+                            County = "Cluj",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Maria Ionescu",
+                            IsDefault = false,
+                            Label = "Birou",
+                            Phone = "0742333444",
+                            PostalCode = "400495",
+                            Street = "Calea Turzii nr. 162, clădirea B",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            UserId = 2ul
+                        },
+                        new
+                        {
+                            Id = 6ul,
+                            City = "Timișoara",
+                            County = "Timiș",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Dan Dumitrescu",
+                            IsDefault = true,
+                            Phone = "0755666777",
+                            PostalCode = "300054",
+                            Street = "Bulevardul Revoluției din 1989 nr. 22, ap. 3",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            UserId = 3ul
+                        },
+                        new
+                        {
+                            Id = 7ul,
+                            City = "București",
+                            County = "București",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Admin Master",
+                            IsDefault = true,
+                            Label = "Sediu Gamer's Keep",
+                            Phone = "0720000100",
+                            PostalCode = "030037",
+                            Street = "Str. Lipscani nr. 55",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            UserId = 4ul
+                        },
+                        new
+                        {
+                            Id = 8ul,
+                            City = "Iași",
+                            County = "Iași",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Elena Vasilescu",
+                            IsDefault = true,
+                            Label = "Acasă",
+                            Phone = "0733888999",
+                            PostalCode = "700506",
+                            Street = "Bulevardul Carol I nr. 11, bl. A2, ap. 9",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            UserId = 6ul
+                        },
+                        new
+                        {
+                            Id = 9ul,
+                            City = "Brașov",
+                            County = "Brașov",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Vlad Marinescu",
+                            IsDefault = true,
+                            Label = "Acasă",
+                            Phone = "0766123456",
+                            PostalCode = "500030",
+                            Street = "Str. Republicii nr. 34, ap. 2",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            UserId = 7ul
+                        },
+                        new
+                        {
+                            Id = 10ul,
+                            City = "Constanța",
+                            County = "Constanța",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            FullName = "Ioana Georgescu",
+                            IsDefault = true,
+                            Label = "Părinți",
+                            Phone = "0744987654",
+                            PostalCode = "900527",
+                            Street = "Bulevardul Mamaia nr. 88, bl. M4, ap. 15",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            UserId = 8ul
+                        });
                 });
 
             modelBuilder.Entity("Repository.Entity.CartEntry", b =>
@@ -113,6 +265,80 @@ namespace Repository.Migrations
                     b.HasIndex("ProductId");
 
                     b.ToTable("cart_entries", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            UserId = 1ul,
+                            ProductId = 4ul,
+                            CreatedAt = new DateTime(2026, 12, 3, 10, 0, 0, 0, DateTimeKind.Utc),
+                            Quantity = 1u,
+                            UpdatedAt = new DateTime(2026, 12, 3, 10, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            UserId = 1ul,
+                            ProductId = 20ul,
+                            CreatedAt = new DateTime(2026, 12, 3, 10, 5, 0, 0, DateTimeKind.Utc),
+                            Quantity = 3u,
+                            UpdatedAt = new DateTime(2026, 12, 3, 10, 5, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            UserId = 2ul,
+                            ProductId = 11ul,
+                            CreatedAt = new DateTime(2026, 12, 4, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Quantity = 1u,
+                            UpdatedAt = new DateTime(2026, 12, 4, 9, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            UserId = 2ul,
+                            ProductId = 39ul,
+                            CreatedAt = new DateTime(2026, 12, 4, 9, 10, 0, 0, DateTimeKind.Utc),
+                            Quantity = 5u,
+                            UpdatedAt = new DateTime(2026, 12, 4, 9, 10, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            UserId = 3ul,
+                            ProductId = 38ul,
+                            CreatedAt = new DateTime(2026, 12, 4, 11, 0, 0, 0, DateTimeKind.Utc),
+                            Quantity = 1u,
+                            UpdatedAt = new DateTime(2026, 12, 4, 11, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            UserId = 3ul,
+                            ProductId = 24ul,
+                            CreatedAt = new DateTime(2026, 12, 4, 11, 5, 0, 0, DateTimeKind.Utc),
+                            Quantity = 2u,
+                            UpdatedAt = new DateTime(2026, 12, 4, 11, 5, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            UserId = 6ul,
+                            ProductId = 16ul,
+                            CreatedAt = new DateTime(2026, 12, 4, 15, 0, 0, 0, DateTimeKind.Utc),
+                            Quantity = 1u,
+                            UpdatedAt = new DateTime(2026, 12, 4, 15, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            UserId = 8ul,
+                            ProductId = 9ul,
+                            CreatedAt = new DateTime(2026, 12, 5, 8, 0, 0, 0, DateTimeKind.Utc),
+                            Quantity = 2u,
+                            UpdatedAt = new DateTime(2026, 12, 5, 8, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            UserId = 8ul,
+                            ProductId = 40ul,
+                            CreatedAt = new DateTime(2026, 11, 5, 8, 0, 0, 0, DateTimeKind.Utc),
+                            Quantity = 1u,
+                            UpdatedAt = new DateTime(2026, 11, 5, 8, 0, 0, 0, DateTimeKind.Utc)
+                        });
                 });
 
             modelBuilder.Entity("Repository.Entity.Category", b =>
@@ -378,6 +604,16 @@ namespace Repository.Migrations
                             Name = "Other",
                             Slug = "other",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 26ul,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DeletedAt = new DateTime(2026, 11, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Categorie arhivată pentru campanii promoționale încheiate.",
+                            Name = "Promoții Sezoniere (Arhivat)",
+                            Slug = "promotii-sezoniere-arhivat",
+                            UpdatedAt = new DateTime(2026, 11, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         });
                 });
 
@@ -452,6 +688,79 @@ namespace Repository.Migrations
                             Price = 25.00m,
                             SortOrder = 2,
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 3ul,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Ridicare non-stop din cel mai apropiat locker automat.",
+                            EstimatedDelivery = "1-2 zile lucrătoare",
+                            IsActive = true,
+                            Name = "Easybox / Locker",
+                            Price = 12.00m,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 4ul,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Ridicare gratuită direct din magazinul Gamer's Keep.",
+                            EstimatedDelivery = "În aceeași zi (2-4 ore)",
+                            IsActive = true,
+                            Name = "Ridicare din magazin (București)",
+                            Price = 0.00m,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 5ul,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Curier dedicat pentru comenzile plasate până la ora 14:00.",
+                            EstimatedDelivery = "3-6 ore lucrătoare",
+                            IsActive = true,
+                            Name = "Livrare în aceeași zi (București & Ilfov)",
+                            Price = 35.00m,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 6ul,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Livrare economică la oficiul poștal de care aparține adresa.",
+                            EstimatedDelivery = "4-7 zile lucrătoare",
+                            IsActive = true,
+                            Name = "Poșta Română",
+                            Price = 10.00m,
+                            SortOrder = 6,
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 7ul,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Livrare specială în weekend, suspendată temporar.",
+                            EstimatedDelivery = "Sâmbăta",
+                            IsActive = false,
+                            Name = "Curier sâmbăta (Temporar indisponibil)",
+                            Price = 30.00m,
+                            SortOrder = 7,
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 8ul,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DeletedAt = new DateTime(2026, 10, 15, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Serviciu de curierat retras din oferta magazinului.",
+                            EstimatedDelivery = "5-8 zile lucrătoare",
+                            IsActive = false,
+                            Name = "Curier economic (Retras)",
+                            Price = 9.00m,
+                            SortOrder = 8,
+                            UpdatedAt = new DateTime(2026, 10, 15, 0, 0, 0, 0, DateTimeKind.Utc)
                         });
                 });
 
@@ -575,6 +884,345 @@ namespace Repository.Migrations
                     b.HasIndex("UserId", "CreatedAt");
 
                     b.ToTable("orders", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1ul,
+                            CreatedAt = new DateTime(2026, 11, 10, 10, 0, 0, 0, DateTimeKind.Utc),
+                            Currency = "RON",
+                            DeliveredAt = new DateTime(2026, 11, 13, 14, 30, 0, 0, DateTimeKind.Utc),
+                            DeliveryCost = 15.00m,
+                            DeliveryMethodId = 1ul,
+                            DeliveryMethodName = "Curier standard",
+                            OrderNumber = "GK-20261110-A1B2C3",
+                            PaidAt = new DateTime(2026, 11, 10, 10, 5, 0, 0, DateTimeKind.Utc),
+                            ShippedAt = new DateTime(2026, 11, 11, 9, 0, 0, 0, DateTimeKind.Utc),
+                            ShippingCity = "București",
+                            ShippingCounty = "București",
+                            ShippingFullName = "Alexandru Popescu",
+                            ShippingPhone = "0721111222",
+                            ShippingPostalCode = "030167",
+                            ShippingStreet = "Bulevardul Unirii nr. 45, bl. E3, ap. 12",
+                            Status = "delivered",
+                            StockDeducted = true,
+                            StripeCheckoutSessionId = "cs_test_seed_0001",
+                            StripePaymentIntentId = "pi_test_seed_0001",
+                            Subtotal = 287.99m,
+                            Total = 302.99m,
+                            UpdatedAt = new DateTime(2026, 11, 13, 14, 30, 0, 0, DateTimeKind.Utc),
+                            UserId = 1ul
+                        },
+                        new
+                        {
+                            Id = 2ul,
+                            CreatedAt = new DateTime(2026, 11, 14, 15, 20, 0, 0, DateTimeKind.Utc),
+                            Currency = "RON",
+                            DeliveredAt = new DateTime(2026, 11, 15, 11, 15, 0, 0, DateTimeKind.Utc),
+                            DeliveryCost = 25.00m,
+                            DeliveryMethodId = 2ul,
+                            DeliveryMethodName = "Curier express",
+                            OrderNumber = "GK-20261114-D4E5F6",
+                            PaidAt = new DateTime(2026, 11, 14, 15, 23, 0, 0, DateTimeKind.Utc),
+                            ShippedAt = new DateTime(2026, 11, 14, 17, 0, 0, 0, DateTimeKind.Utc),
+                            ShippingCity = "Cluj-Napoca",
+                            ShippingCounty = "Cluj",
+                            ShippingFullName = "Maria Ionescu",
+                            ShippingPhone = "0742333444",
+                            ShippingPostalCode = "400114",
+                            ShippingStreet = "Str. Memorandumului nr. 18, ap. 6",
+                            Status = "delivered",
+                            StockDeducted = true,
+                            StripeCheckoutSessionId = "cs_test_seed_0002",
+                            StripePaymentIntentId = "pi_test_seed_0002",
+                            Subtotal = 384.99m,
+                            Total = 409.99m,
+                            UpdatedAt = new DateTime(2026, 11, 15, 11, 15, 0, 0, DateTimeKind.Utc),
+                            UserId = 2ul
+                        },
+                        new
+                        {
+                            Id = 3ul,
+                            CreatedAt = new DateTime(2026, 11, 18, 9, 10, 0, 0, DateTimeKind.Utc),
+                            Currency = "RON",
+                            DeliveredAt = new DateTime(2026, 11, 19, 18, 45, 0, 0, DateTimeKind.Utc),
+                            DeliveryCost = 12.00m,
+                            DeliveryMethodId = 3ul,
+                            DeliveryMethodName = "Easybox / Locker",
+                            OrderNumber = "GK-20261118-G7H8J9",
+                            PaidAt = new DateTime(2026, 11, 18, 9, 12, 0, 0, DateTimeKind.Utc),
+                            ShippedAt = new DateTime(2026, 11, 18, 16, 0, 0, 0, DateTimeKind.Utc),
+                            ShippingCity = "Timișoara",
+                            ShippingCounty = "Timiș",
+                            ShippingFullName = "Dan Dumitrescu",
+                            ShippingPhone = "0755666777",
+                            ShippingPostalCode = "300054",
+                            ShippingStreet = "Bulevardul Revoluției din 1989 nr. 22, ap. 3",
+                            Status = "delivered",
+                            StockDeducted = true,
+                            StripeCheckoutSessionId = "cs_test_seed_0003",
+                            StripePaymentIntentId = "pi_test_seed_0003",
+                            Subtotal = 817.00m,
+                            Total = 829.00m,
+                            UpdatedAt = new DateTime(2026, 11, 19, 18, 45, 0, 0, DateTimeKind.Utc),
+                            UserId = 3ul
+                        },
+                        new
+                        {
+                            Id = 4ul,
+                            CreatedAt = new DateTime(2026, 11, 21, 12, 0, 0, 0, DateTimeKind.Utc),
+                            Currency = "RON",
+                            DeliveredAt = new DateTime(2026, 11, 21, 17, 30, 0, 0, DateTimeKind.Utc),
+                            DeliveryCost = 0.00m,
+                            DeliveryMethodId = 4ul,
+                            DeliveryMethodName = "Ridicare din magazin (București)",
+                            OrderNumber = "GK-20261121-K2L3M4",
+                            PaidAt = new DateTime(2026, 11, 21, 12, 4, 0, 0, DateTimeKind.Utc),
+                            ShippedAt = new DateTime(2026, 11, 21, 14, 0, 0, 0, DateTimeKind.Utc),
+                            ShippingCity = "Iași",
+                            ShippingCounty = "Iași",
+                            ShippingFullName = "Elena Vasilescu",
+                            ShippingPhone = "0733888999",
+                            ShippingPostalCode = "700506",
+                            ShippingStreet = "Bulevardul Carol I nr. 11, bl. A2, ap. 9",
+                            Status = "delivered",
+                            StockDeducted = true,
+                            StripeCheckoutSessionId = "cs_test_seed_0004",
+                            StripePaymentIntentId = "pi_test_seed_0004",
+                            Subtotal = 348.00m,
+                            Total = 348.00m,
+                            UpdatedAt = new DateTime(2026, 11, 21, 17, 30, 0, 0, DateTimeKind.Utc),
+                            UserId = 6ul
+                        },
+                        new
+                        {
+                            Id = 5ul,
+                            CreatedAt = new DateTime(2026, 11, 25, 18, 30, 0, 0, DateTimeKind.Utc),
+                            Currency = "RON",
+                            DeliveredAt = new DateTime(2026, 11, 30, 13, 0, 0, 0, DateTimeKind.Utc),
+                            DeliveryCost = 10.00m,
+                            DeliveryMethodId = 6ul,
+                            DeliveryMethodName = "Poșta Română",
+                            OrderNumber = "GK-20261125-N5P6Q7",
+                            PaidAt = new DateTime(2026, 11, 25, 18, 35, 0, 0, DateTimeKind.Utc),
+                            ShippedAt = new DateTime(2026, 11, 26, 10, 0, 0, 0, DateTimeKind.Utc),
+                            ShippingCity = "Brașov",
+                            ShippingCounty = "Brașov",
+                            ShippingFullName = "Vlad Marinescu",
+                            ShippingPhone = "0766123456",
+                            ShippingPostalCode = "500030",
+                            ShippingStreet = "Str. Republicii nr. 34, ap. 2",
+                            Status = "delivered",
+                            StockDeducted = true,
+                            StripeCheckoutSessionId = "cs_test_seed_0005",
+                            StripePaymentIntentId = "pi_test_seed_0005",
+                            Subtotal = 438.99m,
+                            Total = 448.99m,
+                            UpdatedAt = new DateTime(2026, 11, 30, 13, 0, 0, 0, DateTimeKind.Utc),
+                            UserId = 7ul
+                        },
+                        new
+                        {
+                            Id = 6ul,
+                            CreatedAt = new DateTime(2026, 11, 28, 11, 0, 0, 0, DateTimeKind.Utc),
+                            Currency = "RON",
+                            DeliveredAt = new DateTime(2026, 12, 1, 16, 20, 0, 0, DateTimeKind.Utc),
+                            DeliveryCost = 15.00m,
+                            DeliveryMethodId = 1ul,
+                            DeliveryMethodName = "Curier standard",
+                            OrderNumber = "GK-20261128-R8S9T2",
+                            PaidAt = new DateTime(2026, 11, 28, 11, 5, 0, 0, DateTimeKind.Utc),
+                            ShippedAt = new DateTime(2026, 11, 29, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ShippingCity = "Constanța",
+                            ShippingCounty = "Constanța",
+                            ShippingFullName = "Ioana Georgescu",
+                            ShippingPhone = "0744987654",
+                            ShippingPostalCode = "900527",
+                            ShippingStreet = "Bulevardul Mamaia nr. 88, bl. M4, ap. 15",
+                            Status = "delivered",
+                            StockDeducted = true,
+                            StripeCheckoutSessionId = "cs_test_seed_0006",
+                            StripePaymentIntentId = "pi_test_seed_0006",
+                            Subtotal = 284.99m,
+                            Total = 299.99m,
+                            UpdatedAt = new DateTime(2026, 12, 1, 16, 20, 0, 0, DateTimeKind.Utc),
+                            UserId = 8ul
+                        },
+                        new
+                        {
+                            Id = 7ul,
+                            CreatedAt = new DateTime(2026, 12, 2, 8, 30, 0, 0, DateTimeKind.Utc),
+                            Currency = "RON",
+                            DeliveryCost = 35.00m,
+                            DeliveryMethodId = 5ul,
+                            DeliveryMethodName = "Livrare în aceeași zi (București & Ilfov)",
+                            OrderNumber = "GK-20261202-U3V4W5",
+                            PaidAt = new DateTime(2026, 12, 2, 8, 34, 0, 0, DateTimeKind.Utc),
+                            ShippedAt = new DateTime(2026, 12, 2, 11, 0, 0, 0, DateTimeKind.Utc),
+                            ShippingCity = "București",
+                            ShippingCounty = "București",
+                            ShippingFullName = "Alexandru Popescu",
+                            ShippingPhone = "0721111222",
+                            ShippingPostalCode = "010093",
+                            ShippingStreet = "Calea Victoriei nr. 120, et. 4",
+                            Status = "shipped",
+                            StockDeducted = true,
+                            StripeCheckoutSessionId = "cs_test_seed_0007",
+                            StripePaymentIntentId = "pi_test_seed_0007",
+                            Subtotal = 274.00m,
+                            Total = 309.00m,
+                            UpdatedAt = new DateTime(2026, 12, 2, 11, 0, 0, 0, DateTimeKind.Utc),
+                            UserId = 1ul
+                        },
+                        new
+                        {
+                            Id = 8ul,
+                            CreatedAt = new DateTime(2026, 12, 4, 14, 15, 0, 0, DateTimeKind.Utc),
+                            Currency = "RON",
+                            DeliveryCost = 25.00m,
+                            DeliveryMethodId = 2ul,
+                            DeliveryMethodName = "Curier express",
+                            OrderNumber = "GK-20261204-X6Y7Z8",
+                            PaidAt = new DateTime(2026, 12, 4, 14, 20, 0, 0, DateTimeKind.Utc),
+                            ShippingCity = "Cluj-Napoca",
+                            ShippingCounty = "Cluj",
+                            ShippingFullName = "Maria Ionescu",
+                            ShippingPhone = "0742333444",
+                            ShippingPostalCode = "400495",
+                            ShippingStreet = "Calea Turzii nr. 162, clădirea B",
+                            Status = "paid",
+                            StockDeducted = true,
+                            StripeCheckoutSessionId = "cs_test_seed_0008",
+                            StripePaymentIntentId = "pi_test_seed_0008",
+                            Subtotal = 248.90m,
+                            Total = 273.90m,
+                            UpdatedAt = new DateTime(2026, 12, 4, 14, 20, 0, 0, DateTimeKind.Utc),
+                            UserId = 2ul
+                        },
+                        new
+                        {
+                            Id = 9ul,
+                            CreatedAt = new DateTime(2026, 12, 5, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Currency = "RON",
+                            DeliveryCost = 15.00m,
+                            DeliveryMethodId = 1ul,
+                            DeliveryMethodName = "Curier standard",
+                            OrderNumber = "GK-20261205-B2C3D4",
+                            PaidAt = new DateTime(2026, 12, 5, 9, 30, 0, 0, DateTimeKind.Utc),
+                            ShippingCity = "Brașov",
+                            ShippingCounty = "Brașov",
+                            ShippingFullName = "Vlad Marinescu",
+                            ShippingPhone = "0766123456",
+                            ShippingPostalCode = "500030",
+                            ShippingStreet = "Str. Republicii nr. 34, ap. 2",
+                            Status = "paid",
+                            StockDeducted = true,
+                            Subtotal = 275.00m,
+                            Total = 290.00m,
+                            UpdatedAt = new DateTime(2026, 12, 5, 9, 30, 0, 0, DateTimeKind.Utc),
+                            UserId = 7ul
+                        },
+                        new
+                        {
+                            Id = 10ul,
+                            CreatedAt = new DateTime(2026, 12, 5, 11, 0, 0, 0, DateTimeKind.Utc),
+                            Currency = "RON",
+                            DeliveryCost = 12.00m,
+                            DeliveryMethodId = 3ul,
+                            DeliveryMethodName = "Easybox / Locker",
+                            OrderNumber = "GK-20261205-E5F6G7",
+                            ShippingCity = "București",
+                            ShippingCounty = "București",
+                            ShippingFullName = "Alexandru Popescu",
+                            ShippingPhone = "0721111222",
+                            ShippingPostalCode = "030167",
+                            ShippingStreet = "Bulevardul Unirii nr. 45, bl. E3, ap. 12",
+                            Status = "unpaid",
+                            StockDeducted = false,
+                            StripeCheckoutSessionId = "cs_test_seed_0010",
+                            Subtotal = 198.50m,
+                            Total = 210.50m,
+                            UpdatedAt = new DateTime(2026, 12, 5, 11, 0, 0, 0, DateTimeKind.Utc),
+                            UserId = 1ul
+                        },
+                        new
+                        {
+                            Id = 11ul,
+                            CancelledAt = new DateTime(2026, 11, 22, 15, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedAt = new DateTime(2026, 11, 22, 10, 0, 0, 0, DateTimeKind.Utc),
+                            Currency = "RON",
+                            DeliveryCost = 15.00m,
+                            DeliveryMethodId = 1ul,
+                            DeliveryMethodName = "Curier standard",
+                            OrderNumber = "GK-20261122-H8J9K2",
+                            PaidAt = new DateTime(2026, 11, 22, 10, 5, 0, 0, DateTimeKind.Utc),
+                            RefundedAt = new DateTime(2026, 11, 22, 15, 5, 0, 0, DateTimeKind.Utc),
+                            ShippingCity = "Timișoara",
+                            ShippingCounty = "Timiș",
+                            ShippingFullName = "Dan Dumitrescu",
+                            ShippingPhone = "0755666777",
+                            ShippingPostalCode = "300054",
+                            ShippingStreet = "Bulevardul Revoluției din 1989 nr. 22, ap. 3",
+                            Status = "cancelled",
+                            StockDeducted = false,
+                            StripeCheckoutSessionId = "cs_test_seed_0011",
+                            StripePaymentIntentId = "pi_test_seed_0011",
+                            Subtotal = 399.00m,
+                            Total = 414.00m,
+                            UpdatedAt = new DateTime(2026, 11, 22, 15, 5, 0, 0, DateTimeKind.Utc),
+                            UserId = 3ul
+                        },
+                        new
+                        {
+                            Id = 12ul,
+                            CancelledAt = new DateTime(2026, 11, 29, 20, 30, 0, 0, DateTimeKind.Utc),
+                            CreatedAt = new DateTime(2026, 11, 29, 19, 0, 0, 0, DateTimeKind.Utc),
+                            Currency = "RON",
+                            DeliveryCost = 15.00m,
+                            DeliveryMethodId = 1ul,
+                            DeliveryMethodName = "Curier standard",
+                            OrderNumber = "GK-20261129-M3N4P5",
+                            ShippingCity = "Iași",
+                            ShippingCounty = "Iași",
+                            ShippingFullName = "Elena Vasilescu",
+                            ShippingPhone = "0733888999",
+                            ShippingPostalCode = "700506",
+                            ShippingStreet = "Bulevardul Carol I nr. 11, bl. A2, ap. 9",
+                            Status = "cancelled",
+                            StockDeducted = false,
+                            StripeCheckoutSessionId = "cs_test_seed_0012",
+                            Subtotal = 249.00m,
+                            Total = 264.00m,
+                            UpdatedAt = new DateTime(2026, 11, 29, 20, 30, 0, 0, DateTimeKind.Utc),
+                            UserId = 6ul
+                        },
+                        new
+                        {
+                            Id = 13ul,
+                            CreatedAt = new DateTime(2026, 11, 8, 13, 0, 0, 0, DateTimeKind.Utc),
+                            Currency = "RON",
+                            DeliveredAt = new DateTime(2026, 11, 12, 12, 0, 0, 0, DateTimeKind.Utc),
+                            DeliveryCost = 9.00m,
+                            DeliveryMethodId = 8ul,
+                            DeliveryMethodName = "Curier economic (Retras)",
+                            OrderNumber = "GK-20261108-Q6R7S8",
+                            PaidAt = new DateTime(2026, 11, 8, 13, 4, 0, 0, DateTimeKind.Utc),
+                            ShippedAt = new DateTime(2026, 11, 9, 8, 0, 0, 0, DateTimeKind.Utc),
+                            ShippingCity = "Sibiu",
+                            ShippingCounty = "Sibiu",
+                            ShippingFullName = "Mihai Constantinescu",
+                            ShippingPhone = "0722555888",
+                            ShippingPostalCode = "550028",
+                            ShippingStreet = "Str. Independenței nr. 7",
+                            Status = "delivered",
+                            StockDeducted = true,
+                            StripeCheckoutSessionId = "cs_test_seed_0013",
+                            StripePaymentIntentId = "pi_test_seed_0013",
+                            Subtotal = 249.00m,
+                            Total = 258.00m,
+                            UpdatedAt = new DateTime(2026, 11, 12, 12, 0, 0, 0, DateTimeKind.Utc),
+                            UserId = 10ul
+                        });
                 });
 
             modelBuilder.Entity("Repository.Entity.OrderItem", b =>
@@ -601,6 +1249,184 @@ namespace Repository.Migrations
                     b.HasIndex("ProductId");
 
                     b.ToTable("order_items", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            OrderId = 1ul,
+                            ProductId = 1ul,
+                            ProductName = "Catan",
+                            Quantity = 1u,
+                            UnitPrice = 189.99m
+                        },
+                        new
+                        {
+                            OrderId = 1ul,
+                            ProductId = 20ul,
+                            ProductName = "Huse pentru cărți – Roșu",
+                            Quantity = 2u,
+                            UnitPrice = 49.00m
+                        },
+                        new
+                        {
+                            OrderId = 2ul,
+                            ProductId = 1ul,
+                            ProductName = "Catan",
+                            Quantity = 1u,
+                            UnitPrice = 189.99m
+                        },
+                        new
+                        {
+                            OrderId = 2ul,
+                            ProductId = 10ul,
+                            ProductName = "Azul",
+                            Quantity = 1u,
+                            UnitPrice = 195.00m
+                        },
+                        new
+                        {
+                            OrderId = 3ul,
+                            ProductId = 5ul,
+                            ProductName = "Gloomhaven",
+                            Quantity = 1u,
+                            UnitPrice = 699.00m
+                        },
+                        new
+                        {
+                            OrderId = 3ul,
+                            ProductId = 24ul,
+                            ProductName = "Set de 7 zaruri poliedrice",
+                            Quantity = 2u,
+                            UnitPrice = 59.00m
+                        },
+                        new
+                        {
+                            OrderId = 4ul,
+                            ProductId = 16ul,
+                            ProductName = "Dungeons & Dragons: Player's Handbook",
+                            Quantity = 1u,
+                            UnitPrice = 229.00m
+                        },
+                        new
+                        {
+                            OrderId = 4ul,
+                            ProductId = 25ul,
+                            ProductName = "Paravan pentru Dungeon Master",
+                            Quantity = 1u,
+                            UnitPrice = 119.00m
+                        },
+                        new
+                        {
+                            OrderId = 5ul,
+                            ProductId = 4ul,
+                            ProductName = "Terraforming Mars",
+                            Quantity = 1u,
+                            UnitPrice = 299.99m
+                        },
+                        new
+                        {
+                            OrderId = 5ul,
+                            ProductId = 7ul,
+                            ProductName = "7 Wonders Duel",
+                            Quantity = 1u,
+                            UnitPrice = 139.00m
+                        },
+                        new
+                        {
+                            OrderId = 6ul,
+                            ProductId = 1ul,
+                            ProductName = "Catan",
+                            Quantity = 1u,
+                            UnitPrice = 189.99m
+                        },
+                        new
+                        {
+                            OrderId = 6ul,
+                            ProductId = 8ul,
+                            ProductName = "Codenames",
+                            Quantity = 1u,
+                            UnitPrice = 95.00m
+                        },
+                        new
+                        {
+                            OrderId = 7ul,
+                            ProductId = 3ul,
+                            ProductName = "Ticket to Ride: Europe",
+                            Quantity = 1u,
+                            UnitPrice = 219.00m
+                        },
+                        new
+                        {
+                            OrderId = 7ul,
+                            ProductId = 33ul,
+                            ProductName = "Cană cu temă de zaruri",
+                            Quantity = 1u,
+                            UnitPrice = 55.00m
+                        },
+                        new
+                        {
+                            OrderId = 8ul,
+                            ProductId = 6ul,
+                            ProductName = "Pandemic",
+                            Quantity = 1u,
+                            UnitPrice = 179.90m
+                        },
+                        new
+                        {
+                            OrderId = 8ul,
+                            ProductId = 21ul,
+                            ProductName = "Tavă de zaruri din catifea",
+                            Quantity = 1u,
+                            UnitPrice = 69.00m
+                        },
+                        new
+                        {
+                            OrderId = 9ul,
+                            ProductId = 11ul,
+                            ProductName = "Wingspan",
+                            Quantity = 1u,
+                            UnitPrice = 275.00m
+                        },
+                        new
+                        {
+                            OrderId = 10ul,
+                            ProductId = 2ul,
+                            ProductName = "Carcassonne",
+                            Quantity = 1u,
+                            UnitPrice = 149.50m
+                        },
+                        new
+                        {
+                            OrderId = 10ul,
+                            ProductId = 36ul,
+                            ProductName = "Huse pentru cărți – Albastru",
+                            Quantity = 1u,
+                            UnitPrice = 49.00m
+                        },
+                        new
+                        {
+                            OrderId = 11ul,
+                            ProductId = 12ul,
+                            ProductName = "Scythe",
+                            Quantity = 1u,
+                            UnitPrice = 399.00m
+                        },
+                        new
+                        {
+                            OrderId = 12ul,
+                            ProductId = 18ul,
+                            ProductName = "Call of Cthulhu: Keeper Rulebook",
+                            Quantity = 1u,
+                            UnitPrice = 249.00m
+                        },
+                        new
+                        {
+                            OrderId = 13ul,
+                            ProductId = 40ul,
+                            ProductName = "Catan: Ediție Aniversară (Retras)",
+                            Quantity = 1u,
+                            UnitPrice = 249.00m
+                        });
                 });
 
             modelBuilder.Entity("Repository.Entity.ProcessedStripeEvent", b =>
@@ -620,6 +1446,80 @@ namespace Repository.Migrations
                     b.HasKey("EventId");
 
                     b.ToTable("processed_stripe_events", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            EventId = "evt_seed_0001",
+                            ProcessedAt = new DateTime(2026, 11, 10, 10, 5, 0, 0, DateTimeKind.Utc),
+                            Type = "checkout.session.completed"
+                        },
+                        new
+                        {
+                            EventId = "evt_seed_0002",
+                            ProcessedAt = new DateTime(2026, 11, 14, 15, 23, 0, 0, DateTimeKind.Utc),
+                            Type = "checkout.session.completed"
+                        },
+                        new
+                        {
+                            EventId = "evt_seed_0003",
+                            ProcessedAt = new DateTime(2026, 11, 18, 9, 12, 0, 0, DateTimeKind.Utc),
+                            Type = "checkout.session.completed"
+                        },
+                        new
+                        {
+                            EventId = "evt_seed_0004",
+                            ProcessedAt = new DateTime(2026, 11, 21, 12, 4, 0, 0, DateTimeKind.Utc),
+                            Type = "checkout.session.completed"
+                        },
+                        new
+                        {
+                            EventId = "evt_seed_0005",
+                            ProcessedAt = new DateTime(2026, 11, 25, 18, 35, 0, 0, DateTimeKind.Utc),
+                            Type = "checkout.session.completed"
+                        },
+                        new
+                        {
+                            EventId = "evt_seed_0006",
+                            ProcessedAt = new DateTime(2026, 11, 28, 11, 5, 0, 0, DateTimeKind.Utc),
+                            Type = "checkout.session.completed"
+                        },
+                        new
+                        {
+                            EventId = "evt_seed_0007",
+                            ProcessedAt = new DateTime(2026, 12, 2, 8, 34, 0, 0, DateTimeKind.Utc),
+                            Type = "checkout.session.completed"
+                        },
+                        new
+                        {
+                            EventId = "evt_seed_0008",
+                            ProcessedAt = new DateTime(2026, 12, 4, 14, 20, 0, 0, DateTimeKind.Utc),
+                            Type = "checkout.session.completed"
+                        },
+                        new
+                        {
+                            EventId = "evt_seed_0009",
+                            ProcessedAt = new DateTime(2026, 11, 29, 20, 0, 0, 0, DateTimeKind.Utc),
+                            Type = "checkout.session.expired"
+                        },
+                        new
+                        {
+                            EventId = "evt_seed_0010",
+                            ProcessedAt = new DateTime(2026, 12, 5, 11, 5, 0, 0, DateTimeKind.Utc),
+                            Type = "payment_intent.payment_failed"
+                        },
+                        new
+                        {
+                            EventId = "evt_seed_0011",
+                            ProcessedAt = new DateTime(2026, 12, 4, 14, 20, 5, 0, DateTimeKind.Utc),
+                            Type = "charge.succeeded"
+                        },
+                        new
+                        {
+                            EventId = "evt_seed_0012",
+                            ProcessedAt = new DateTime(2026, 11, 8, 13, 4, 0, 0, DateTimeKind.Utc),
+                            Type = "checkout.session.completed"
+                        });
                 });
 
             modelBuilder.Entity("Repository.Entity.Product", b =>
@@ -1015,6 +1915,40 @@ namespace Repository.Migrations
                             Price = 49.00m,
                             Stock = 40u,
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 38ul,
+                            AgeRating = "eighteen-plus",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Joc de petrecere pentru adulți, bazat pe asocieri ireverențioase de cărți și umor negru.",
+                            Name = "Cards Against Humanity",
+                            Price = 165.00m,
+                            Stock = 0u,
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 39ul,
+                            AgeRating = "twelve-plus",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Set introductiv de wargaming cu miniaturi Space Marines și Tyranids, pensulă, vopsele și manual de reguli.",
+                            Name = "Warhammer 40,000: Introductory Set",
+                            Price = 329.00m,
+                            Stock = 2u,
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 40ul,
+                            AgeRating = "seven-plus",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DeletedAt = new DateTime(2026, 11, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Ediție limitată aniversară a jocului Catan, retrasă din ofertă.",
+                            Name = "Catan: Ediție Aniversară (Retras)",
+                            Price = 249.00m,
+                            Stock = 0u,
+                            UpdatedAt = new DateTime(2026, 11, 10, 0, 0, 0, 0, DateTimeKind.Utc)
                         });
                 });
 
@@ -1531,6 +2465,55 @@ namespace Repository.Migrations
                             CategoryId = 14ul,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            ProductId = 38ul,
+                            CategoryId = 10ul,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            ProductId = 38ul,
+                            CategoryId = 7ul,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            ProductId = 39ul,
+                            CategoryId = 12ul,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            ProductId = 39ul,
+                            CategoryId = 16ul,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            ProductId = 39ul,
+                            CategoryId = 19ul,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            ProductId = 40ul,
+                            CategoryId = 10ul,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            ProductId = 40ul,
+                            CategoryId = 1ul,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         });
                 });
 
@@ -1825,6 +2808,127 @@ namespace Repository.Migrations
                     b.HasIndex("ProductId", "IsHidden", "CreatedAt");
 
                     b.ToTable("reviews", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1ul,
+                            Body = "Un clasic absolut! A ajuns rapid și cutia a fost impecabil ambalată.",
+                            CreatedAt = new DateTime(2026, 11, 14, 10, 0, 0, 0, DateTimeKind.Utc),
+                            IsHidden = false,
+                            ProductId = 1ul,
+                            Rating = 5,
+                            UpdatedAt = new DateTime(2026, 11, 14, 10, 0, 0, 0, DateTimeKind.Utc),
+                            UserId = 1ul
+                        },
+                        new
+                        {
+                            Id = 2ul,
+                            Body = "Foarte distractiv cu prietenii, dar regulamentul putea fi puțin mai clar la început.",
+                            CreatedAt = new DateTime(2026, 11, 16, 18, 0, 0, 0, DateTimeKind.Utc),
+                            IsHidden = false,
+                            ProductId = 1ul,
+                            Rating = 4,
+                            UpdatedAt = new DateTime(2026, 11, 16, 18, 0, 0, 0, DateTimeKind.Utc),
+                            UserId = 2ul
+                        },
+                        new
+                        {
+                            Id = 3ul,
+                            CreatedAt = new DateTime(2026, 12, 2, 12, 0, 0, 0, DateTimeKind.Utc),
+                            IsHidden = false,
+                            ProductId = 1ul,
+                            Rating = 5,
+                            UpdatedAt = new DateTime(2026, 12, 2, 12, 0, 0, 0, DateTimeKind.Utc),
+                            UserId = 8ul
+                        },
+                        new
+                        {
+                            Id = 4ul,
+                            Body = "Recenzie ascunsă de administrator pentru testarea moderării.",
+                            CreatedAt = new DateTime(2026, 11, 15, 9, 0, 0, 0, DateTimeKind.Utc),
+                            IsHidden = true,
+                            ProductId = 20ul,
+                            Rating = 1,
+                            UpdatedAt = new DateTime(2026, 11, 15, 11, 30, 0, 0, DateTimeKind.Utc),
+                            UserId = 1ul
+                        },
+                        new
+                        {
+                            Id = 5ul,
+                            Body = "Piesele arată superb, iar jocul este ușor de învățat pentru toată familia.",
+                            CreatedAt = new DateTime(2026, 11, 17, 14, 20, 0, 0, DateTimeKind.Utc),
+                            IsHidden = false,
+                            ProductId = 10ul,
+                            Rating = 5,
+                            UpdatedAt = new DateTime(2026, 11, 17, 14, 20, 0, 0, DateTimeKind.Utc),
+                            UserId = 2ul
+                        },
+                        new
+                        {
+                            Id = 6ul,
+                            Body = "Cea mai bună campanie cooperativă pe care am jucat-o. Merită fiecare leu!",
+                            CreatedAt = new DateTime(2026, 11, 21, 20, 0, 0, 0, DateTimeKind.Utc),
+                            IsHidden = false,
+                            ProductId = 5ul,
+                            Rating = 5,
+                            UpdatedAt = new DateTime(2026, 11, 21, 20, 0, 0, 0, DateTimeKind.Utc),
+                            UserId = 3ul
+                        },
+                        new
+                        {
+                            Id = 7ul,
+                            Body = "Zaruri decente pentru preț, dar săculețul inclus este cam subțire.",
+                            CreatedAt = new DateTime(2026, 11, 22, 11, 10, 0, 0, DateTimeKind.Utc),
+                            IsHidden = false,
+                            ProductId = 24ul,
+                            Rating = 3,
+                            UpdatedAt = new DateTime(2026, 11, 22, 11, 10, 0, 0, DateTimeKind.Utc),
+                            UserId = 3ul
+                        },
+                        new
+                        {
+                            Id = 8ul,
+                            Body = "Ediție excelentă, tipar clar și ridicare din magazin fără probleme.",
+                            CreatedAt = new DateTime(2026, 11, 23, 16, 45, 0, 0, DateTimeKind.Utc),
+                            IsHidden = false,
+                            ProductId = 16ul,
+                            Rating = 5,
+                            UpdatedAt = new DateTime(2026, 11, 23, 16, 45, 0, 0, DateTimeKind.Utc),
+                            UserId = 6ul
+                        },
+                        new
+                        {
+                            Id = 9ul,
+                            Body = "Strategie profundă și rejucabilitate uriașă, chiar dacă tablele de jucător sunt simple.",
+                            CreatedAt = new DateTime(2026, 12, 1, 19, 30, 0, 0, DateTimeKind.Utc),
+                            IsHidden = false,
+                            ProductId = 4ul,
+                            Rating = 4,
+                            UpdatedAt = new DateTime(2026, 12, 1, 19, 30, 0, 0, DateTimeKind.Utc),
+                            UserId = 7ul
+                        },
+                        new
+                        {
+                            Id = 10ul,
+                            Body = "Nu a fost pe gustul nostru, preferăm jocuri cu mai puțin noroc la cărți.",
+                            CreatedAt = new DateTime(2026, 12, 2, 10, 15, 0, 0, DateTimeKind.Utc),
+                            IsHidden = false,
+                            ProductId = 7ul,
+                            Rating = 2,
+                            UpdatedAt = new DateTime(2026, 12, 2, 10, 15, 0, 0, DateTimeKind.Utc),
+                            UserId = 7ul
+                        },
+                        new
+                        {
+                            Id = 11ul,
+                            CreatedAt = new DateTime(2026, 12, 3, 14, 0, 0, 0, DateTimeKind.Utc),
+                            IsHidden = false,
+                            ProductId = 8ul,
+                            Rating = 4,
+                            UpdatedAt = new DateTime(2026, 12, 3, 14, 0, 0, 0, DateTimeKind.Utc),
+                            UserId = 8ul
+                        });
                 });
 
             modelBuilder.Entity("Repository.Entity.User", b =>
@@ -1936,6 +3040,66 @@ namespace Repository.Migrations
                             PasswordHash = "$2a$11$JgIdZAb7GLlta0dQy2uBYebWQ.hM8CRMZh5Jo4XU.JDc0mYM7VnZq",
                             Settings = "{}",
                             UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 6ul,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "elena@gamerskeep.com",
+                            IsAdmin = false,
+                            Name = "ElenaRPG",
+                            PasswordHash = "$2a$11$JgIdZAb7GLlta0dQy2uBYebWQ.hM8CRMZh5Jo4XU.JDc0mYM7VnZq",
+                            RefreshToken = "seed-refresh-token-active-elena-001",
+                            RefreshTokenExpiryTime = new DateTime(2026, 12, 31, 23, 59, 59, 0, DateTimeKind.Utc),
+                            Settings = "{}",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 7ul,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "vlad@gamerskeep.com",
+                            IsAdmin = false,
+                            Name = "VladStrategist",
+                            PasswordHash = "$2a$11$JgIdZAb7GLlta0dQy2uBYebWQ.hM8CRMZh5Jo4XU.JDc0mYM7VnZq",
+                            RefreshToken = "seed-refresh-token-expired-vlad-002",
+                            RefreshTokenExpiryTime = new DateTime(2026, 6, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Settings = "{}",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 8ul,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "ioana@gamerskeep.com",
+                            IsAdmin = false,
+                            Name = "IoanaMeeple",
+                            PasswordHash = "$2a$11$JgIdZAb7GLlta0dQy2uBYebWQ.hM8CRMZh5Jo4XU.JDc0mYM7VnZq",
+                            Settings = "{}",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 9ul,
+                            CreatedAt = new DateTime(2026, 12, 1, 10, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "andrei@gamerskeep.com",
+                            IsAdmin = false,
+                            Name = "AndreiNewbie",
+                            PasswordHash = "$2a$11$JgIdZAb7GLlta0dQy2uBYebWQ.hM8CRMZh5Jo4XU.JDc0mYM7VnZq",
+                            Settings = "{}",
+                            UpdatedAt = new DateTime(2026, 12, 1, 10, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 10ul,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DeletedAt = new DateTime(2026, 11, 15, 12, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "mihai.deleted@gamerskeep.com",
+                            IsAdmin = false,
+                            Name = "MihaiInactive",
+                            PasswordHash = "$2a$11$JgIdZAb7GLlta0dQy2uBYebWQ.hM8CRMZh5Jo4XU.JDc0mYM7VnZq",
+                            Settings = "{}",
+                            UpdatedAt = new DateTime(2026, 11, 15, 12, 0, 0, 0, DateTimeKind.Utc)
                         });
                 });
 
@@ -1955,6 +3119,68 @@ namespace Repository.Migrations
                     b.HasIndex("ProductId");
 
                     b.ToTable("wishlist_entries", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            UserId = 1ul,
+                            ProductId = 5ul,
+                            CreatedAt = new DateTime(2026, 11, 12, 10, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            UserId = 1ul,
+                            ProductId = 12ul,
+                            CreatedAt = new DateTime(2026, 11, 14, 12, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            UserId = 1ul,
+                            ProductId = 38ul,
+                            CreatedAt = new DateTime(2026, 11, 20, 14, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            UserId = 2ul,
+                            ProductId = 13ul,
+                            CreatedAt = new DateTime(2026, 11, 16, 9, 30, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            UserId = 2ul,
+                            ProductId = 39ul,
+                            CreatedAt = new DateTime(2026, 11, 22, 16, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            UserId = 3ul,
+                            ProductId = 14ul,
+                            CreatedAt = new DateTime(2026, 11, 19, 19, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            UserId = 3ul,
+                            ProductId = 18ul,
+                            CreatedAt = new DateTime(2026, 11, 25, 20, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            UserId = 6ul,
+                            ProductId = 17ul,
+                            CreatedAt = new DateTime(2026, 11, 28, 11, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            UserId = 7ul,
+                            ProductId = 15ul,
+                            CreatedAt = new DateTime(2026, 12, 1, 15, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            UserId = 8ul,
+                            ProductId = 34ul,
+                            CreatedAt = new DateTime(2026, 12, 3, 18, 0, 0, 0, DateTimeKind.Utc)
+                        });
                 });
 
             modelBuilder.Entity("Repository.Entity.Address", b =>
