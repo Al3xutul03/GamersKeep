@@ -53,6 +53,8 @@ public static class MySqlContainerFixture
     {
         await using var context = CreateContext();
         await context.Reviews.ExecuteDeleteAsync();
+        await context.ProcessedStripeEvents.ExecuteDeleteAsync();
+        await context.CartEntries.ExecuteDeleteAsync();
         await context.Orders.ExecuteDeleteAsync();
         await context.Users.ExecuteDeleteAsync();
     }
