@@ -229,6 +229,7 @@ public class ReviewServiceTests
 
         var summary = await _service.GetProductReviewsSummaryAsync(10, currentUserId: 1);
         Assert.IsFalse(summary.CanUserReview);
+        Assert.IsTrue(summary.IsCurrentUserReviewHidden);
         Assert.IsNull(summary.CurrentUserReview);
     }
 
@@ -248,6 +249,28 @@ public class ReviewServiceTests
         Assert.AreEqual(0, summary.ReviewCount);
         Assert.AreEqual(0.0, summary.AverageRating);
         Assert.IsTrue(summary.CanUserReview);
+    }
+
+    [TestMethod]
+    public async Task GetSummariesAsync_ComputesVisibleAveragesPerProductAndExcludesHidden()
+    {
+        await AddOrderAsync(userId: 1, productId: 10, OrderStatusType.Delivered);
+        await AddOrderAsync(userId: 2, productId: 10, OrderStatusType.Delivered);
+        await AddOrderAsync(userId: 1, productId: 20, OrderStatusType.Delivered);
+
+        await _service.CreateOrUpdateAsync(new ReviewUpsertModel(1, 10, 5, "Great"));
+        var hiddenTarget = await _service.CreateOrUpdateAsync(new ReviewUpsertModel(2, 10, 1, "Hidden"));
+        await _service.CreateOrUpdateAsync(new ReviewUpsertModel(1, 20, 4, null));
+
+        await _service.SetVisibilityAsync(hiddenTarget.Id, isHidden: true);
+
+        var summaries = await _service.GetSummariesAsync([10ul, 20ul, 999ul]);
+
+        Assert.HasCount(2, summaries);
+        Assert.AreEqual(5.0, summaries[10ul].Average);
+        Assert.AreEqual(1, summaries[10ul].Count);
+        Assert.AreEqual(4.0, summaries[20ul].Average);
+        Assert.AreEqual(1, summaries[20ul].Count);
     }
 
     [TestMethod]

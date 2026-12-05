@@ -15,6 +15,12 @@ public interface IReviewService
     Task<ProductReviewsSummaryDto> GetProductReviewsSummaryAsync(ulong productId, ulong? currentUserId = null);
 
     /// <summary>
+    /// Returns visible average rating and review count summaries keyed by product ID
+    /// for catalog cards, recommendations, and wishlists.
+    /// </summary>
+    Task<IReadOnlyDictionary<ulong, RatingSummaryDto>> GetSummariesAsync(IEnumerable<ulong> productIds);
+
+    /// <summary>
     /// Creates a new review or updates the buyer's existing review for a product.
     /// Only users with at least one Delivered order containing the product are permitted.
     /// </summary>

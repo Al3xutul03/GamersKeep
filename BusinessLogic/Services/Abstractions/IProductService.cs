@@ -21,6 +21,8 @@ public interface IProductService
     /// </summary>
     public Task<ICollection<ProductListingModel>> GetProductListingsAsync(ulong page_no, ulong page_size, SearchFilterModel filter);
 
+    public Task<IReadOnlyList<ProductListingModel>> GetRecommendationsAsync(ulong productId, int count = 8);
+
     /// <summary>
     /// Retrieves all non-deleted products for the admin panel (including out-of-stock items), optionally filtered by search query and category ID.
     /// </summary>

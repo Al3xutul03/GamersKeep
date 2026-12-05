@@ -1,0 +1,50 @@
+@model IReadOnlyList<BusinessLogic.Models.Product.ProductListingModel>
+
+@{
+    var wished = ViewData["WishlistIds"] as HashSet<ulong> ?? new HashSet<ulong>();
+    var ratings = ViewData["Ratings"] as IReadOnlyDictionary<ulong, BusinessLogic.Models.Review.RatingSummaryDto>
+        ?? new Dictionary<ulong, BusinessLogic.Models.Review.RatingSummaryDto>();
+}
+
+<section class="carousel" data-carousel aria-labelledby="carousel-title">
+    <div class="carousel__head">
+        <h2 class="carousel__title" id="carousel-title">Ți-ar putea plăcea și</h2>
+        <div class="carousel__controls">
+            <button type="button" class="icon-btn" data-carousel-prev aria-label="Produsele anterioare">&larr;</button>
+            <button type="button" class="icon-btn" data-carousel-next aria-label="Produsele următoare">&rarr;</button>
+        </div>
+    </div>
+
+    <div class="carousel__track" data-carousel-track tabindex="0">
+        @foreach (var item in Model)
+        {
+            <article class="product-card carousel__item">
+                <partial name="_WishlistButton" model="new Application.Models.WishlistButtonModel(item.Id, wished.Contains(item.Id))" />
+                <a asp-controller="Catalog" asp-action="Details" asp-route-id="@item.Id" class="product-card__image-link">
+                    @if (!string.IsNullOrEmpty(item.FirstImageUrl))
+                    {
+                        <img src="@item.FirstImageUrl" alt="@item.Name" class="product-card__img" loading="lazy" />
+                    }
+                    else
+                    {
+                        <div class="product-card__placeholder">
+                            <span>Gamer's Keep</span>
+                        </div>
+                    }
+                </a>
+                <div class="product-card__body">
+                    <h3 class="product-card__title">
+                        <a asp-controller="Catalog" asp-action="Details" asp-route-id="@item.Id">@item.Name</a>
+                    </h3>
+                    <partial name="_Stars" model="ratings.GetValueOrDefault(item.Id) ?? BusinessLogic.Models.Review.RatingSummaryDto.Empty" />
+                    <p class="product-card__price">@item.Price.ToString("F2") RON</p>
+                    <form asp-controller="Cart" asp-action="AddToCart" method="post" style="margin-top: auto;">
+                        <input type="hidden" name="productId" value="@item.Id" />
+                        <input type="hidden" name="quantity" value="1" />
+                        <button type="submit" class="btn btn--primary btn--sm btn--block">Adaugă în coș</button>
+                    </form>
+                </div>
+            </article>
+        }
+    </div>
+</section>

@@ -26,6 +26,7 @@ public class ReviewService(
             : Math.Round(visibleDtos.Average(r => r.Rating), 2, MidpointRounding.AwayFromZero);
 
         var canUserReview = false;
+        var isCurrentUserReviewHidden = false;
         ReviewDto? currentUserReview = null;
 
         if (currentUserId.HasValue && currentUserId.Value > 0)
@@ -37,8 +38,12 @@ public class ReviewService(
             {
                 currentUserReview = ToReviewDto(existing);
             }
+            else if (existing is { IsHidden: true })
+            {
+                isCurrentUserReviewHidden = true;
+            }
 
-            // A verified buyer can create or update their review unless an admin hid it.
+            // A verified buyer (Delivered order) can create or update their review unless an admin hid it.
             canUserReview = hasDelivered && (existing == null || !existing.IsHidden);
         }
 
@@ -47,7 +52,26 @@ public class ReviewService(
             reviewCount,
             visibleDtos,
             canUserReview,
-            currentUserReview);
+            currentUserReview,
+            isCurrentUserReviewHidden);
+    }
+
+    public async Task<IReadOnlyDictionary<ulong, RatingSummaryDto>> GetSummariesAsync(IEnumerable<ulong> productIds)
+    {
+        var ids = productIds.Distinct().ToList();
+        if (ids.Count == 0)
+        {
+            return new Dictionary<ulong, RatingSummaryDto>();
+        }
+
+        var reviews = await reviewRepository.GetVisibleByProductsAsync(ids);
+        return reviews
+            .GroupBy(r => r.ProductId)
+            .ToDictionary(
+                g => g.Key,
+                g => new RatingSummaryDto(
+                    Math.Round(g.Average(r => r.Rating), 2, MidpointRounding.AwayFromZero),
+                    g.Count()));
     }
 
     public async Task<ReviewDto> CreateOrUpdateAsync(ReviewUpsertModel model)

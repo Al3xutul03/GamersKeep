@@ -9,8 +9,20 @@ namespace BusinessLogic.Services;
 
 public class WishlistService(
     IWishlistRepository wishlistRepository,
-    IProductRepository productRepository) : IWishlistService
+    IProductRepository productRepository,
+    ICartService cartService) : IWishlistService
 {
+    public async Task MoveToCartAsync(ulong userId, ulong productId)
+    {
+        var entry = await wishlistRepository.GetByIdAsync((userId, productId), IncludeBehaviour.NoInclude)
+            ?? throw new KeyNotFoundException($"Produsul cu ID-ul {productId} nu este în wishlist.");
+
+        await cartService.AddOrUpdateItemAsync(userId, productId);
+
+        wishlistRepository.Delete(entry);
+        await wishlistRepository.SaveAsync();
+    }
+
     public async Task<IReadOnlyList<WishlistItemDto>> GetUserWishlistAsync(ulong userId)
     {
         var entries = await wishlistRepository.GetByUserIdAsync(

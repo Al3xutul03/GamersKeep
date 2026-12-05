@@ -23,6 +23,11 @@ public class HomeController(ICategoryService categoryService) : Controller
         return View(categories);
     }
 
+    public IActionResult Status(int id)
+    {
+        return View(id);
+    }
+
     public IActionResult Privacy()
     {
         return View();

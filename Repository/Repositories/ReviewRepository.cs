@@ -23,6 +23,20 @@ public class ReviewRepository(DbContext context) : BaseRepository<ulong, Review>
     }
 
     /// <inheritdoc />
+    public async Task<IReadOnlyList<Review>> GetVisibleByProductsAsync(IReadOnlyCollection<ulong> productIds)
+    {
+        if (productIds.Count == 0)
+        {
+            return [];
+        }
+
+        return await _dbSet
+            .AsNoTracking()
+            .Where(r => productIds.Contains(r.ProductId) && !r.IsHidden)
+            .ToListAsync();
+    }
+
+    /// <inheritdoc />
     public async Task<Review?> GetByUserAndProductAsync(ulong userId, ulong productId)
     {
         return await _dbSet

@@ -74,6 +74,8 @@ public class CatalogController(
 
         ViewData["WishlistIds"] = await LoadWishlistIdsAsync();
 
+        ViewData["Ratings"] = await reviewService.GetSummariesAsync(viewModel.Products.Select(p => p.Id));
+
         return View(viewModel);
     }
 
@@ -128,8 +130,12 @@ public class CatalogController(
         model.Reviews = reviewSummary.Reviews;
         model.CanUserReview = reviewSummary.CanUserReview;
         model.CurrentUserReview = reviewSummary.CurrentUserReview;
+        model.IsCurrentUserReviewHidden = reviewSummary.IsCurrentUserReviewHidden;
 
         ViewData["WishlistIds"] = await LoadWishlistIdsAsync();
+        var recommendations = await productService.GetRecommendationsAsync(product.Id);
+        ViewData["Recommendations"] = recommendations;
+        ViewData["Ratings"] = await reviewService.GetSummariesAsync(recommendations.Select(p => p.Id).Append(product.Id));
 
         return View(model);
     }

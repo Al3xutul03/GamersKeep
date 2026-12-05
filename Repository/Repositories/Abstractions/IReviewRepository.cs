@@ -14,6 +14,11 @@ public interface IReviewRepository : IBaseRepository<ulong, Review>
     Task<IReadOnlyList<Review>> GetVisibleByProductIdAsync(ulong productId);
 
     /// <summary>
+    /// Read all visible (non-hidden) reviews across a batch of products (used for rating summaries).
+    /// </summary>
+    Task<IReadOnlyList<Review>> GetVisibleByProductsAsync(IReadOnlyCollection<ulong> productIds);
+
+    /// <summary>
     /// Read a user's existing review for a product (if any), including author info.
     /// </summary>
     Task<Review?> GetByUserAndProductAsync(ulong userId, ulong productId);

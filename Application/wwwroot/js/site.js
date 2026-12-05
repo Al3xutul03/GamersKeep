@@ -20,7 +20,7 @@
     const setOpen = open => {
       nav.classList.toggle('is-open', open);
       navBtn.setAttribute('aria-expanded', String(open));
-      navBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      navBtn.setAttribute('aria-label', open ? 'Închide meniul' : 'Deschide meniul');
     };
     navBtn.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
     document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
@@ -34,6 +34,24 @@
       btn.textContent = show ? 'Hide' : 'Show';
       btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
     });
+  });
+
+  const filtersBtn = document.querySelector('[data-filters-toggle]');
+  const filters = document.querySelector('.catalog-filters');
+  if (filtersBtn && filters) {
+    filtersBtn.addEventListener('click', () => {
+      const open = filters.classList.toggle('is-open');
+      filtersBtn.setAttribute('aria-expanded', String(open));
+      filtersBtn.textContent = open ? 'Ascunde filtrele' : 'Filtre';
+    });
+  }
+
+  document.querySelectorAll('[data-carousel]').forEach(carousel => {
+    const track = carousel.querySelector('[data-carousel-track]');
+    const scroll = direction =>
+      track.scrollBy({ left: direction * track.clientWidth * 0.8, behavior: 'smooth' });
+    carousel.querySelector('[data-carousel-prev]').addEventListener('click', () => scroll(-1));
+    carousel.querySelector('[data-carousel-next]').addEventListener('click', () => scroll(1));
   });
 
   document.querySelectorAll('form[data-submit-lock]').forEach(form => {

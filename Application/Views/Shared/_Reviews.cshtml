@@ -1,0 +1,91 @@
+@model Application.Models.ProductDetailsViewModel
+
+@{
+    var reviews = Model.Reviews ?? Array.Empty<BusinessLogic.Models.Review.ReviewDto>();
+    var currentReview = Model.CurrentUserReview;
+    var successMessage = TempData["ReviewSuccess"] as string ?? TempData["ReviewMessage"] as string;
+}
+
+<section class="reviews" id="reviews" aria-labelledby="reviews-title">
+    <h2 id="reviews-title">Recenzii</h2>
+
+    @if (!string.IsNullOrEmpty(successMessage))
+    {
+        <div class="alert alert--success" role="status">@successMessage</div>
+    }
+    @if (TempData["ReviewError"] is string error)
+    {
+        <div class="alert alert--error" role="alert">@error</div>
+    }
+
+    @if (Model.CanUserReview)
+    {
+        <div class="card review-form">
+            <form asp-controller="Reviews" asp-action="Submit" asp-route-productId="@Model.Product.Id" method="post">
+                <fieldset class="star-input">
+                    <legend class="field__label">@(currentReview != null ? "Actualizează nota ta" : "Nota ta")</legend>
+                    @for (var value = 5; value >= 1; value--)
+                    {
+                        <input type="radio" id="rating-@value" name="rating" value="@value"
+                               checked="@(currentReview?.Rating == value ? "checked" : null)" required />
+                        <label for="rating-@value" title="@value din 5"><span class="visually-hidden">@value din 5</span>★</label>
+                    }
+                </fieldset>
+
+                <div class="field">
+                    <label class="field__label" for="review-body">Recenzia ta (opțional)</label>
+                    <textarea id="review-body" name="body" class="field__input review-form__body" rows="4" maxlength="2000">@currentReview?.Body</textarea>
+                </div>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
+                    <button type="submit" class="btn btn--primary">@(currentReview != null ? "Actualizează recenzia" : "Trimite recenzia")</button>
+                </div>
+            </form>
+
+            @if (currentReview != null)
+            {
+                <form asp-controller="Reviews" asp-action="Delete" asp-route-productId="@Model.Product.Id" method="post" style="margin-top: 0.75rem;">
+                    <button type="submit" class="btn btn--ghost btn--sm">Șterge recenzia mea</button>
+                </form>
+            }
+        </div>
+    }
+    else if (Model.IsCurrentUserReviewHidden)
+    {
+        <p class="field__hint">Recenzia ta pentru acest produs a fost ascunsă de un administrator și nu mai poate fi modificată.</p>
+    }
+    else
+    {
+        <p class="field__hint">Poți lăsa o recenzie doar după ce comanda care conține acest produs a fost livrată.</p>
+    }
+
+    @if (reviews.Count == 0)
+    {
+        <p class="hero__text">Acest produs nu are încă recenzii.</p>
+    }
+    else
+    {
+        <ul class="review-list">
+            @foreach (var review in reviews)
+            {
+                <li class="card review">
+                    <div class="review__head">
+                        <strong>@review.AuthorName</strong>
+                        <span class="review__date">
+                            @review.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy")
+                            @if (review.UpdatedAt > review.CreatedAt.AddSeconds(1))
+                            {
+                                <span>(actualizată)</span>
+                            }
+                        </span>
+                    </div>
+                    <span class="review__stars" role="img" aria-label="@review.Rating din 5 stele">@(new string('★', review.Rating) + new string('☆', 5 - review.Rating))</span>
+                    @if (!string.IsNullOrEmpty(review.Body))
+                    {
+                        <p class="review__body">@review.Body</p>
+                    }
+                </li>
+            }
+        </ul>
+    }
+</section>

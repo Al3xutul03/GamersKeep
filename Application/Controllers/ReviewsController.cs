@@ -75,7 +75,7 @@ public class ReviewsController(IReviewService reviewService) : Controller
             return LocalRedirect(returnUrl);
         }
 
-        return RedirectToAction("Details", "Catalog", new { id = productId });
+        return RedirectToAction("Details", "Catalog", new { id = productId }, "reviews");
     }
 
     private bool TryGetUserId(out ulong userId)

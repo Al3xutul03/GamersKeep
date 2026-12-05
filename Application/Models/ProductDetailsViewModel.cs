@@ -20,4 +20,5 @@ public class ProductDetailsViewModel
     public IReadOnlyList<ReviewDto> Reviews { get; set; } = [];
     public bool CanUserReview { get; set; }
     public ReviewDto? CurrentUserReview { get; set; }
+    public bool IsCurrentUserReviewHidden { get; set; }
 }

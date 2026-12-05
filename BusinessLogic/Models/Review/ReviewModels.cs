@@ -29,9 +29,15 @@ public record ReviewUpsertModel(
     int Rating,
     string? Body = null);
 
+public record RatingSummaryDto(double Average, int Count)
+{
+    public static readonly RatingSummaryDto Empty = new(0, 0);
+}
+
 public record ProductReviewsSummaryDto(
     double AverageRating,
     int ReviewCount,
     IReadOnlyList<ReviewDto> Reviews,
     bool CanUserReview,
-    ReviewDto? CurrentUserReview);
+    ReviewDto? CurrentUserReview,
+    bool IsCurrentUserReviewHidden = false);

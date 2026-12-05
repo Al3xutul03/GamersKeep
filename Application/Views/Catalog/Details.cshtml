@@ -28,6 +28,8 @@
     var maxQty = Math.Max(1, (int)product.Stock);
     var currentLabel = Model.Variants.FirstOrDefault(v => v.IsCurrent)?.Label ?? string.Empty;
     var wished = ViewData["WishlistIds"] as HashSet<ulong> ?? new HashSet<ulong>();
+    var ratings = ViewData["Ratings"] as IReadOnlyDictionary<ulong, BusinessLogic.Models.Review.RatingSummaryDto>
+        ?? new Dictionary<ulong, BusinessLogic.Models.Review.RatingSummaryDto>();
 }
 
 <a class="pdp__back" asp-controller="Catalog" asp-action="Index">&larr; Înapoi la catalog</a>
@@ -48,6 +50,7 @@
 
     <div class="pdp__info">
         <h1 class="pdp__title">@product.Name</h1>
+        <partial name="_Stars" model="ratings.GetValueOrDefault(product.Id) ?? BusinessLogic.Models.Review.RatingSummaryDto.Empty" />
 
         <div class="pdp__meta">
             <span class="badge">Vârstă @AgeLabel(product.AgeRating)</span>
@@ -116,6 +119,13 @@
         </div>
     </div>
 </div>
+
+@if (ViewData["Recommendations"] is IReadOnlyList<BusinessLogic.Models.Product.ProductListingModel> { Count: > 0 } recommendations)
+{
+    <partial name="_ProductCarousel" model="recommendations" />
+}
+
+<partial name="_Reviews" model="Model" />
 
 @section Scripts {
     <script>
