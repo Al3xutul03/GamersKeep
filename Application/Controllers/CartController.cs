@@ -35,7 +35,7 @@ public class CartController(ICartService cartService, IProductService productSer
         return View(cart);
     }
 
-    [HttpPost]
+    [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> AddToCart(ulong productId, int quantity = 1)
     {
         if (!TryGetUserId(out var userId))
@@ -53,7 +53,7 @@ public class CartController(ICartService cartService, IProductService productSer
         return RedirectToAction("Index");
     }
 
-    [HttpPost]
+    [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> RemoveFromCart(ulong productId)
     {
         if (!TryGetUserId(out var userId))

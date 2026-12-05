@@ -1,21 +1,39 @@
-@model IReadOnlyList<BusinessLogic.Models.Review.AdminReviewDto>
+@model Application.Models.Admin.AdminReviewsViewModel
 
 @{
     ViewData["Title"] = "Recenzii · Admin";
+    var filters = new (bool? Value, string Label)[]
+    {
+        (null, "Toate"),
+        (false, "Vizibile"),
+        (true, "Ascunse")
+    };
+    var currentUrl = Context.Request.Path + Context.Request.QueryString;
 }
 
 <div class="page-head">
     <h1 class="page-head__title">Recenzii</h1>
-    <p class="page-head__sub">@Model.Count în total</p>
+    <p class="page-head__sub">@Model.Reviews.Count rezultate</p>
 </div>
 
 <partial name="~/Views/Admin/_AdminNav.cshtml" />
 <partial name="~/Views/Admin/_AdminAlerts.cshtml" />
 
-<section class="card admin-section">
-    @if (Model.Count == 0)
+<div class="chip-row" role="group" aria-label="Filtrează după vizibilitate">
+    @foreach (var (value, label) in filters)
     {
-        <p class="hero__text">Nu există recenzii încă.</p>
+        var query = value.HasValue
+            ? $"?isHidden={value.Value.ToString().ToLowerInvariant()}" + (Model.ProductIdFilter.HasValue ? $"&productId={Model.ProductIdFilter.Value}" : "")
+            : (Model.ProductIdFilter.HasValue ? $"?productId={Model.ProductIdFilter.Value}" : "");
+        <a class="chip" href="/admin/reviews@query"
+           aria-current="@(Model.IsHiddenFilter == value ? "true" : null)">@label</a>
+    }
+</div>
+
+<section class="card admin-section">
+    @if (Model.Reviews.Count == 0)
+    {
+        <p class="hero__text">Nu există recenzii pentru acest filtru.</p>
     }
     else
     {
@@ -31,18 +49,26 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach (var review in Model)
+                @foreach (var review in Model.Reviews)
                 {
                     <tr>
                         <td><a asp-controller="Catalog" asp-action="Details" asp-route-id="@review.ProductId">@review.ProductName</a></td>
-                        <td>@review.UserName</td>
+                        <td>
+                            <div>@review.AuthorName</div>
+                            @if (!string.IsNullOrEmpty(review.AuthorEmail))
+                            {
+                                <small class="review__date">@review.AuthorEmail</small>
+                            }
+                        </td>
                         <td>@review.Rating / 5</td>
-                        <td class="review__body">@review.Body</td>
+                        <td class="review__body">@(string.IsNullOrEmpty(review.Body) ? "—" : review.Body)</td>
                         <td>
                             <span class="badge @(review.IsHidden ? "badge--danger" : "badge--success")">@(review.IsHidden ? "Ascunsă" : "Vizibilă")</span>
                         </td>
                         <td class="num">
-                            <form asp-controller="AdminReviews" asp-action="Visibility" asp-route-id="@review.Id" method="post">
+                            <form asp-controller="Admin" asp-action="SetReviewVisibility" asp-route-reviewId="@review.Id" method="post">
+                                <input type="hidden" name="isHidden" value="@((!review.IsHidden).ToString().ToLowerInvariant())" />
+                                <input type="hidden" name="returnUrl" value="@currentUrl" />
                                 <button type="submit" class="btn btn--ghost btn--sm">@(review.IsHidden ? "Afișează" : "Ascunde")</button>
                             </form>
                         </td>

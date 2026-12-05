@@ -1,4 +1,5 @@
 ﻿using BusinessLogic.Models.Product;
+using BusinessLogic.Models.Review;
 
 namespace Application.Models;
 
@@ -16,4 +17,8 @@ public class ProductDetailsViewModel
 {
     public ProductReadModel Product { get; set; } = null!;
     public List<ProductVariantOption> Variants { get; set; } = new();
+    public IReadOnlyList<ReviewDto> Reviews { get; set; } = [];
+    public bool CanUserReview { get; set; }
+    public ReviewDto? CurrentUserReview { get; set; }
+    public bool IsCurrentUserReviewHidden { get; set; }
 }

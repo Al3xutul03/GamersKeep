@@ -28,7 +28,8 @@ public class ProductService(
         var product = await ProductRepository.GetByIdAsync(id, IncludeBehaviour.GivenIncludes, q =>
             q.Include(p => p.Images)
              .Include(p => p.Categories)
-                .ThenInclude(pc => pc.Category));
+                .ThenInclude(pc => pc.Category)
+             .Include(p => p.Reviews));
 
         if (product == null || product.DeletedAt != null)
         {
@@ -44,6 +45,7 @@ public class ProductService(
             q.Include(p => p.Images)
              .Include(p => p.Categories)
                 .ThenInclude(pc => pc.Category)
+             .Include(p => p.Reviews)
              .Where(p => p.DeletedAt == null));
 
         return _mapper.Map<IEnumerable<ProductReadModel>>(products);
@@ -56,6 +58,7 @@ public class ProductService(
             q.Include(p => p.Images)
              .Include(p => p.Categories)
                 .ThenInclude(pc => pc.Category)
+             .Include(p => p.Reviews)
              .Where(p => p.DeletedAt == null &&
                          (string.IsNullOrEmpty(trimmedQuery) || p.Name.Contains(trimmedQuery)) &&
                          (!categoryId.HasValue || p.Categories.Any(pc => pc.DeletedAt == null && pc.CategoryId == categoryId.Value)))
@@ -250,6 +253,7 @@ public class ProductService(
             q.Include(p => p.Images)
              .Include(p => p.Categories)
                 .ThenInclude(pc => pc.Category)
+             .Include(p => p.Reviews)
              .Where(CreateFilterExpression(filter)));
 
         products = filter.SortBy switch
@@ -257,10 +261,26 @@ public class ProductService(
             SortByType.Name => filter.SortDescending ? products.OrderByDescending(p => p.Name) : products.OrderBy(p => p.Name),
             SortByType.Price => filter.SortDescending ? products.OrderByDescending(p => p.Price) : products.OrderBy(p => p.Price),
             SortByType.Date => filter.SortDescending ? products.OrderByDescending(p => p.CreatedAt) : products.OrderBy(p => p.CreatedAt),
+            SortByType.Rating => filter.SortDescending
+                ? products.OrderByDescending(GetVisibleAverageRating).ThenByDescending(GetVisibleReviewCount)
+                : products.OrderBy(GetVisibleAverageRating).ThenBy(GetVisibleReviewCount),
             _ => products
         };
 
         return [.. products.Select(p => _mapper.Map<ProductListingModel>(p))];
+    }
+
+    private static double GetVisibleAverageRating(Product product)
+    {
+        var visible = product.Reviews?.Where(r => !r.IsHidden).ToList();
+        return visible is { Count: > 0 }
+            ? visible.Average(r => r.Rating)
+            : 0.0;
+    }
+
+    private static int GetVisibleReviewCount(Product product)
+    {
+        return product.Reviews?.Count(r => !r.IsHidden) ?? 0;
     }
 
     public async Task<IReadOnlyList<ProductListingModel>> GetRecommendationsAsync(ulong productId, int count = 8)
@@ -287,6 +307,7 @@ public class ProductService(
             q.Include(p => p.Images)
              .Include(p => p.Categories)
                 .ThenInclude(pc => pc.Category)
+             .Include(p => p.Reviews)
              .Where(p => p.Id != productId && p.DeletedAt == null && p.Stock > 0));
 
         var currentBaseName = BaseName(current.Name);

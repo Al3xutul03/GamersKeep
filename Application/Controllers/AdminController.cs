@@ -17,12 +17,14 @@ public class AdminController(
     IOrderService orderService,
     IProductService productService,
     ICategoryService categoryService,
-    IImageStorageService imageStorageService) : Controller
+    IImageStorageService imageStorageService,
+    IReviewService? reviewService = null) : Controller
 {
     private readonly IOrderService _orderService = orderService;
     private readonly IProductService _productService = productService;
     private readonly ICategoryService _categoryService = categoryService;
     private readonly IImageStorageService _imageStorageService = imageStorageService;
+    private readonly IReviewService? _reviewService = reviewService;
 
     // ---- Dashboard ----
 
@@ -351,6 +353,51 @@ public class AdminController(
         }
 
         return RedirectToAction(nameof(Categories));
+    }
+
+    // ---- Reviews Moderation ----
+
+    [HttpGet("reviews")]
+    public async Task<IActionResult> Reviews([FromQuery] bool? isHidden = null, [FromQuery] ulong? productId = null)
+    {
+        if (_reviewService == null)
+        {
+            throw new InvalidOperationException("IReviewService is not configured.");
+        }
+
+        var reviews = await _reviewService.GetAllForAdminAsync(isHidden, productId);
+        return View(new AdminReviewsViewModel(reviews, isHidden, productId));
+    }
+
+    [HttpPost("reviews/{reviewId:long}/visibility"), ValidateAntiForgeryToken]
+    public async Task<IActionResult> SetReviewVisibility(
+        ulong reviewId,
+        [FromForm] bool isHidden,
+        [FromForm] string? returnUrl = null)
+    {
+        if (_reviewService == null)
+        {
+            throw new InvalidOperationException("IReviewService is not configured.");
+        }
+
+        var updated = await _reviewService.SetVisibilityAsync(reviewId, isHidden);
+        if (updated == null)
+        {
+            TempData["AdminError"] = "Recenzia nu a fost găsită.";
+        }
+        else
+        {
+            TempData["AdminSuccess"] = isHidden
+                ? "Recenzia a fost ascunsă."
+                : "Recenzia a fost făcută vizibilă.";
+        }
+
+        if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
+        {
+            return LocalRedirect(returnUrl);
+        }
+
+        return RedirectToAction(nameof(Reviews));
     }
 
     private ulong GetCurrentUserId()

@@ -62,4 +62,9 @@ public class Product
     /// Order items referencing this product.
     /// </summary>
     public ICollection<OrderItem> OrderItems { get; set; } = [];
+
+    /// <summary>
+    /// Customer reviews for this product.
+    /// </summary>
+    public ICollection<Review> Reviews { get; set; } = [];
 }

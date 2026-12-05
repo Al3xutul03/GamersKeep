@@ -67,4 +67,9 @@ public class User
     /// Orders placed by the user.
     /// </summary>
     public ICollection<Order> Orders { get; set; } = [];
+
+    /// <summary>
+    /// Product reviews authored by the user.
+    /// </summary>
+    public ICollection<Review> Reviews { get; set; } = [];
 }

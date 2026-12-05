@@ -5,5 +5,6 @@ public enum SortByType
     None,
     Name,
     Price,
-    Date
+    Date,
+    Rating
 }

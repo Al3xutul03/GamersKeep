@@ -22,12 +22,12 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<ProductImage> ProductImages { get; set; } = null!;
     public DbSet<CartEntry> CartEntries { get; set; } = null!;
     public DbSet<WishlistEntry> WishlistEntries { get; set; } = null!;
-    public DbSet<Review> Reviews { get; set; } = null!;
     public DbSet<Address> Addresses { get; set; } = null!;
     public DbSet<DeliveryMethod> DeliveryMethods { get; set; } = null!;
     public DbSet<Order> Orders { get; set; } = null!;
     public DbSet<OrderItem> OrderItems { get; set; } = null!;
     public DbSet<ProcessedStripeEvent> ProcessedStripeEvents { get; set; } = null!;
+    public DbSet<Review> Reviews { get; set; } = null!;
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -88,6 +88,11 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                   .WithOne(o => o.User)
                   .HasForeignKey(o => o.UserId)
                   .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasMany(u => u.Reviews)
+                  .WithOne(r => r.User)
+                  .HasForeignKey(r => r.UserId)
+                  .OnDelete(DeleteBehavior.Cascade);
         });
 
         modelBuilder.Entity<Product>(entity =>
@@ -135,6 +140,11 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                   .WithOne(oi => oi.Product)
                   .HasForeignKey(oi => oi.ProductId)
                   .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasMany(p => p.Reviews)
+                  .WithOne(r => r.Product)
+                  .HasForeignKey(r => r.ProductId)
+                  .OnDelete(DeleteBehavior.Cascade);
         });
 
         modelBuilder.Entity<Category>(entity =>
@@ -214,30 +224,6 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             entity.HasOne(w => w.Product)
                   .WithMany()
                   .HasForeignKey(w => w.ProductId)
-                  .OnDelete(DeleteBehavior.Cascade);
-        });
-
-        modelBuilder.Entity<Review>(entity =>
-        {
-            entity.ToTable("reviews");
-            entity.HasKey(r => r.Id);
-            entity.Property(r => r.Id)
-                  .ValueGeneratedOnAdd();
-            entity.Property(r => r.Rating)
-                  .IsRequired();
-            entity.Property(r => r.Body)
-                  .HasMaxLength(1000);
-            entity.Property(r => r.CreatedAt)
-                  .IsRequired();
-            entity.HasIndex(r => new { r.UserId, r.ProductId })
-                  .IsUnique();
-            entity.HasOne(r => r.User)
-                  .WithMany()
-                  .HasForeignKey(r => r.UserId)
-                  .OnDelete(DeleteBehavior.Cascade);
-            entity.HasOne(r => r.Product)
-                  .WithMany()
-                  .HasForeignKey(r => r.ProductId)
                   .OnDelete(DeleteBehavior.Cascade);
         });
 
@@ -413,6 +399,30 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                   .IsRequired();
             entity.Property(e => e.ProcessedAt)
                   .IsRequired();
+        });
+
+        modelBuilder.Entity<Review>(entity =>
+        {
+            entity.ToTable("reviews");
+            entity.HasKey(r => r.Id);
+            entity.Property(r => r.Id)
+                  .ValueGeneratedOnAdd();
+            entity.Property(r => r.Rating)
+                  .IsRequired();
+            entity.Property(r => r.Body)
+                  .HasMaxLength(2000);
+            entity.Property(r => r.IsHidden)
+                  .IsRequired()
+                  .HasDefaultValue(false);
+            entity.Property(r => r.CreatedAt)
+                  .IsRequired();
+            entity.Property(r => r.UpdatedAt)
+                  .IsRequired();
+            // One review per buyer per product.
+            entity.HasIndex(r => new { r.UserId, r.ProductId })
+                  .IsUnique();
+            // Public product reviews: visible reviews, newest first.
+            entity.HasIndex(r => new { r.ProductId, r.IsHidden, r.CreatedAt });
         });
 
         AppDbContextSeed.SeedData(modelBuilder);

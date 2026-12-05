@@ -125,15 +125,25 @@ public class CatalogController(
             }
         }
 
+        var currentUserId = TryGetCurrentUserId();
+        var reviewSummary = await reviewService.GetProductReviewsSummaryAsync(id, currentUserId);
+        model.Reviews = reviewSummary.Reviews;
+        model.CanUserReview = reviewSummary.CanUserReview;
+        model.CurrentUserReview = reviewSummary.CurrentUserReview;
+        model.IsCurrentUserReviewHidden = reviewSummary.IsCurrentUserReviewHidden;
+
         ViewData["WishlistIds"] = await LoadWishlistIdsAsync();
         var recommendations = await productService.GetRecommendationsAsync(product.Id);
         ViewData["Recommendations"] = recommendations;
         ViewData["Ratings"] = await reviewService.GetSummariesAsync(recommendations.Select(p => p.Id).Append(product.Id));
-        ViewData["Reviews"] = await reviewService.GetProductReviewsAsync(product.Id);
-        ViewData["CanReview"] = ulong.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var userId)
-            && await reviewService.CanReviewAsync(userId, product.Id);
 
         return View(model);
+    }
+
+    private ulong? TryGetCurrentUserId()
+    {
+        var claim = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        return ulong.TryParse(claim, out var userId) ? userId : null;
     }
 
     private async Task<HashSet<ulong>> LoadWishlistIdsAsync()

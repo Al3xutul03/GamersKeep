@@ -159,4 +159,31 @@ public class ProductServiceTests
         var afterDelete = await _productService.GetByIdAsync(created.Id);
         Assert.IsNull(afterDelete);
     }
+
+    [TestMethod]
+    public async Task ProductRatings_CalculateAverageIgnoringHiddenReviews_AndSupportRatingSort()
+    {
+        var now = DateTime.UtcNow;
+        await _context.Reviews.AddRangeAsync(
+            new Review { ProductId = 1, UserId = 1, Rating = 5, Body = "Great", IsHidden = false, CreatedAt = now, UpdatedAt = now },
+            new Review { ProductId = 1, UserId = 2, Rating = 3, Body = "Ok", IsHidden = false, CreatedAt = now, UpdatedAt = now },
+            new Review { ProductId = 1, UserId = 3, Rating = 1, Body = "Hidden spam", IsHidden = true, CreatedAt = now, UpdatedAt = now },
+            new Review { ProductId = 3, UserId = 1, Rating = 5, Body = "Best", IsHidden = false, CreatedAt = now, UpdatedAt = now });
+        await _context.SaveChangesAsync();
+
+        var catan = await _productService.GetByIdAsync(1);
+        Assert.IsNotNull(catan);
+        Assert.AreEqual(4.0, catan!.AverageRating);
+        Assert.AreEqual(2, catan.ReviewCount);
+
+        var sortedDesc = (await _productService.GetProductListingsAsync(
+            1, 10, new SearchFilterModel(SortBy: BusinessLogic.Enums.Types.SortByType.Rating, SortDescending: true))).ToList();
+
+        Assert.AreEqual("Gloomhaven", sortedDesc[0].Name);
+        Assert.AreEqual(5.0, sortedDesc[0].AverageRating);
+        Assert.AreEqual(1, sortedDesc[0].ReviewCount);
+        Assert.AreEqual("Catan", sortedDesc[1].Name);
+        Assert.AreEqual(4.0, sortedDesc[1].AverageRating);
+        Assert.AreEqual(2, sortedDesc[1].ReviewCount);
+    }
 }

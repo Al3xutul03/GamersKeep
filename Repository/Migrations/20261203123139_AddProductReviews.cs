@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Repository.Migrations
 {
     /// <inheritdoc />
-    public partial class AddReviews : Migration
+    public partial class AddProductReviews : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -21,10 +21,11 @@ namespace Repository.Migrations
                     UserId = table.Column<ulong>(type: "bigint unsigned", nullable: false),
                     ProductId = table.Column<ulong>(type: "bigint unsigned", nullable: false),
                     Rating = table.Column<int>(type: "int", nullable: false),
-                    Body = table.Column<string>(type: "varchar(1000)", maxLength: 1000, nullable: true)
+                    Body = table.Column<string>(type: "varchar(2000)", maxLength: 2000, nullable: true)
                         .Annotation("MySql:CharSet", "utf8mb4"),
-                    IsHidden = table.Column<bool>(type: "tinyint(1)", nullable: false),
-                    CreatedAt = table.Column<DateTime>(type: "datetime(6)", nullable: false)
+                    IsHidden = table.Column<bool>(type: "tinyint(1)", nullable: false, defaultValue: false),
+                    CreatedAt = table.Column<DateTime>(type: "datetime(6)", nullable: false),
+                    UpdatedAt = table.Column<DateTime>(type: "datetime(6)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -45,9 +46,9 @@ namespace Repository.Migrations
                 .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateIndex(
-                name: "IX_reviews_ProductId",
+                name: "IX_reviews_ProductId_IsHidden_CreatedAt",
                 table: "reviews",
-                column: "ProductId");
+                columns: new[] { "ProductId", "IsHidden", "CreatedAt" });
 
             migrationBuilder.CreateIndex(
                 name: "IX_reviews_UserId_ProductId",

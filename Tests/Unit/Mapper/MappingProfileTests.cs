@@ -194,4 +194,31 @@ public class MappingProfileTests
         Assert.AreEqual(1, entity.Categories.Count);
         Assert.AreEqual(10ul, entity.Categories.First().ProductId);
     }
+
+    [TestMethod]
+    public void Map_ProductWithReviews_ComputesVisibleAverageRatingAndCount()
+    {
+        var entity = new Product
+        {
+            Id = 10,
+            Name = "Gloomhaven",
+            AgeRating = AgeRatingType.SixteenPlus,
+            Description = "Dungeon crawler",
+            Price = 699.00m,
+            Reviews = new List<Review>
+            {
+                new() { Id = 1, ProductId = 10, UserId = 1, Rating = 5, IsHidden = false },
+                new() { Id = 2, ProductId = 10, UserId = 2, Rating = 4, IsHidden = false },
+                new() { Id = 3, ProductId = 10, UserId = 3, Rating = 1, IsHidden = true }
+            }
+        };
+
+        var readDto = _mapper.Map<ProductReadModel>(entity);
+        var listingDto = _mapper.Map<ProductListingModel>(entity);
+
+        Assert.AreEqual(4.5, readDto.AverageRating);
+        Assert.AreEqual(2, readDto.ReviewCount);
+        Assert.AreEqual(4.5, listingDto.AverageRating);
+        Assert.AreEqual(2, listingDto.ReviewCount);
+    }
 }

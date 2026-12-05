@@ -89,4 +89,13 @@ public class OrderRepository(DbContext context) : BaseRepository<ulong, Order>(c
     {
         return await _dbSet.AnyAsync(o => o.OrderNumber == orderNumber);
     }
+
+    /// <inheritdoc />
+    public async Task<bool> HasUserDeliveredProductAsync(ulong userId, ulong productId)
+    {
+        return await _dbSet.AnyAsync(o =>
+            o.UserId == userId &&
+            o.Status == OrderStatusType.Delivered &&
+            o.Items.Any(oi => oi.ProductId == productId));
+    }
 }
