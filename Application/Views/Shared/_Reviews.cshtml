@@ -1,0 +1,68 @@
+@model Application.Models.ProductDetailsViewModel
+
+@{
+    var reviews = ViewData["Reviews"] as IReadOnlyList<BusinessLogic.Models.Review.ReviewDto> ?? Array.Empty<BusinessLogic.Models.Review.ReviewDto>();
+    var canReview = ViewData["CanReview"] is true;
+}
+
+<section class="reviews" id="reviews" aria-labelledby="reviews-title">
+    <h2 id="reviews-title">Recenzii</h2>
+
+    @if (TempData["ReviewMessage"] is string message)
+    {
+        <div class="alert alert--success" role="status">@message</div>
+    }
+    @if (TempData["ReviewError"] is string error)
+    {
+        <div class="alert alert--error" role="alert">@error</div>
+    }
+
+    @if (canReview)
+    {
+        <form class="card review-form" asp-controller="Reviews" asp-action="Create" asp-route-productId="@Model.Product.Id" method="post">
+            <fieldset class="star-input">
+                <legend class="field__label">Nota ta</legend>
+                @for (var value = 5; value >= 1; value--)
+                {
+                    <input type="radio" id="rating-@value" name="rating" value="@value" required />
+                    <label for="rating-@value" title="@value din 5"><span class="visually-hidden">@value din 5</span>★</label>
+                }
+            </fieldset>
+
+            <div class="field">
+                <label class="field__label" for="review-body">Recenzia ta (opțional)</label>
+                <textarea id="review-body" name="body" class="field__input review-form__body" rows="4" maxlength="1000"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--primary">Trimite recenzia</button>
+        </form>
+    }
+    else
+    {
+        <p class="field__hint">Poate lăsa o recenzie, o singură dată, doar cine a cumpărat produsul.</p>
+    }
+
+    @if (reviews.Count == 0)
+    {
+        <p class="hero__text">Acest produs nu are încă recenzii.</p>
+    }
+    else
+    {
+        <ul class="review-list">
+            @foreach (var review in reviews)
+            {
+                <li class="card review">
+                    <div class="review__head">
+                        <strong>@review.UserName</strong>
+                        <span class="review__date">@review.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy")</span>
+                    </div>
+                    <span class="review__stars" role="img" aria-label="@review.Rating din 5 stele">@(new string('★', review.Rating) + new string('☆', 5 - review.Rating))</span>
+                    @if (!string.IsNullOrEmpty(review.Body))
+                    {
+                        <p class="review__body">@review.Body</p>
+                    }
+                </li>
+            }
+        </ul>
+    }
+</section>

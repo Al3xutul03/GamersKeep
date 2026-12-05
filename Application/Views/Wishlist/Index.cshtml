@@ -2,6 +2,8 @@
 
 @{
     ViewData["Title"] = "Wishlist";
+    var ratings = ViewData["Ratings"] as IReadOnlyDictionary<ulong, BusinessLogic.Models.Review.RatingSummaryDto>
+        ?? new Dictionary<ulong, BusinessLogic.Models.Review.RatingSummaryDto>();
 }
 
 <div class="page-head">
@@ -11,6 +13,16 @@
         <p class="page-head__sub">@Model.Count @(Model.Count == 1 ? "produs salvat" : "produse salvate")</p>
     }
 </div>
+
+@if (TempData["WishlistMessage"] is string message)
+{
+    <div class="alert alert--success" role="status">@message <a asp-controller="Cart" asp-action="Index">Vezi coșul</a></div>
+}
+
+@if (TempData["WishlistError"] is string error)
+{
+    <div class="alert alert--error" role="alert">@error</div>
+}
 
 @if (Model.Count == 0)
 {
@@ -44,6 +56,7 @@ else
                     <h2 class="product-card__title">
                         <a asp-controller="Catalog" asp-action="Details" asp-route-id="@item.ProductId">@item.Name</a>
                     </h2>
+                    <partial name="_Stars" model="ratings.GetValueOrDefault(item.ProductId) ?? BusinessLogic.Models.Review.RatingSummaryDto.Empty" />
                     <p class="product-card__price">@item.Price.ToString("F2") RON</p>
                     @if (item.Stock == 0)
                     {
@@ -51,10 +64,9 @@ else
                     }
                     <div class="product-card__actions" style="display: flex; gap: 0.5rem; margin-top: auto;">
                         <a asp-controller="Catalog" asp-action="Details" asp-route-id="@item.ProductId" class="btn btn--ghost btn--sm">Detalii</a>
-                        <form asp-controller="Cart" asp-action="AddToCart" method="post" style="flex: 1;">
+                        <form asp-controller="Wishlist" asp-action="MoveToCart" method="post" style="flex: 1;">
                             <input type="hidden" name="productId" value="@item.ProductId" />
-                            <input type="hidden" name="quantity" value="1" />
-                            <button type="submit" class="btn btn--primary btn--sm btn--block" disabled="@(item.Stock == 0)">Coș</button>
+                            <button type="submit" class="btn btn--primary btn--sm btn--block" disabled="@(item.Stock == 0)">Mută în coș</button>
                         </form>
                     </div>
                 </div>

@@ -9,4 +9,6 @@ public interface IWishlistService
     Task<HashSet<ulong>> GetProductIdsAsync(ulong userId);
 
     Task<bool> ToggleAsync(ulong userId, ulong productId);
+
+    Task MoveToCartAsync(ulong userId, ulong productId);
 }

@@ -1,0 +1,13 @@
+@model int
+
+@{
+    var notFound = Model == 404;
+    ViewData["Title"] = notFound ? "Pagina nu există" : "A apărut o problemă";
+}
+
+<div class="catalog-empty">
+    <div class="catalog-empty__icon">🎲</div>
+    <h1>@(notFound ? "Ai dat un 1 natural" : "A apărut o problemă")</h1>
+    <p class="hero__text">@(notFound ? "Pagina pe care o cauți nu există." : $"Cererea nu a putut fi procesată (cod {Model}).")</p>
+    <a asp-controller="Catalog" asp-action="Index" class="btn btn--primary">Înapoi la catalog</a>
+</div>
