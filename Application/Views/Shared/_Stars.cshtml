@@ -1,0 +1,13 @@
+@model BusinessLogic.Models.Review.RatingSummaryDto
+
+@{
+    var percent = (Model.Average / 5 * 100).ToString("F0", System.Globalization.CultureInfo.InvariantCulture);
+    var label = Model.Count == 0
+        ? "Fără recenzii"
+        : $"{Model.Average:F1} din 5 stele, {Model.Count} {(Model.Count == 1 ? "recenzie" : "recenzii")}";
+}
+
+<div class="rating" role="img" aria-label="@label" title="@label">
+    <span class="rating__stars" aria-hidden="true">★★★★★<span class="rating__fill" style="width: @percent%">★★★★★</span></span>
+    <span class="rating__count" aria-hidden="true">(@Model.Count)</span>
+</div>

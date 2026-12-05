@@ -263,6 +263,47 @@ public class ProductService(
         return [.. products.Select(p => _mapper.Map<ProductListingModel>(p))];
     }
 
+    public async Task<IReadOnlyList<ProductListingModel>> GetRecommendationsAsync(ulong productId, int count = 8)
+    {
+        if (count <= 0)
+        {
+            return [];
+        }
+
+        var current = await ProductRepository.GetByIdAsync(productId, IncludeBehaviour.GivenIncludes, q =>
+            q.Include(p => p.Categories));
+
+        if (current == null || current.DeletedAt != null)
+        {
+            return [];
+        }
+
+        var categoryIds = current.Categories
+            .Where(c => c.DeletedAt == null)
+            .Select(c => c.CategoryId)
+            .ToHashSet();
+
+        var candidates = await ProductRepository.GetAllAsync(IncludeBehaviour.GivenIncludes, q =>
+            q.Include(p => p.Images)
+             .Include(p => p.Categories)
+                .ThenInclude(pc => pc.Category)
+             .Where(p => p.Id != productId && p.DeletedAt == null && p.Stock > 0));
+
+        var currentBaseName = BaseName(current.Name);
+
+        return candidates
+            .Where(p => BaseName(p.Name) != currentBaseName)
+            .OrderByDescending(p => p.Categories.Count(c => c.DeletedAt == null && categoryIds.Contains(c.CategoryId)))
+            .ThenBy(p => Math.Abs(p.Price - current.Price))
+            .ThenBy(p => p.Id)
+            .DistinctBy(p => BaseName(p.Name))
+            .Take(count)
+            .Select(p => _mapper.Map<ProductListingModel>(p))
+            .ToList();
+    }
+
+    private static string BaseName(string name) => name.Split(" – ")[0];
+
     private static void ValidateProductInput(string? name, string? description, decimal price)
     {
         if (string.IsNullOrWhiteSpace(name))

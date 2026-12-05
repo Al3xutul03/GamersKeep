@@ -22,6 +22,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<ProductImage> ProductImages { get; set; } = null!;
     public DbSet<CartEntry> CartEntries { get; set; } = null!;
     public DbSet<WishlistEntry> WishlistEntries { get; set; } = null!;
+    public DbSet<Review> Reviews { get; set; } = null!;
     public DbSet<Address> Addresses { get; set; } = null!;
     public DbSet<DeliveryMethod> DeliveryMethods { get; set; } = null!;
     public DbSet<Order> Orders { get; set; } = null!;
@@ -213,6 +214,30 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             entity.HasOne(w => w.Product)
                   .WithMany()
                   .HasForeignKey(w => w.ProductId)
+                  .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<Review>(entity =>
+        {
+            entity.ToTable("reviews");
+            entity.HasKey(r => r.Id);
+            entity.Property(r => r.Id)
+                  .ValueGeneratedOnAdd();
+            entity.Property(r => r.Rating)
+                  .IsRequired();
+            entity.Property(r => r.Body)
+                  .HasMaxLength(1000);
+            entity.Property(r => r.CreatedAt)
+                  .IsRequired();
+            entity.HasIndex(r => new { r.UserId, r.ProductId })
+                  .IsUnique();
+            entity.HasOne(r => r.User)
+                  .WithMany()
+                  .HasForeignKey(r => r.UserId)
+                  .OnDelete(DeleteBehavior.Cascade);
+            entity.HasOne(r => r.Product)
+                  .WithMany()
+                  .HasForeignKey(r => r.ProductId)
                   .OnDelete(DeleteBehavior.Cascade);
         });
 
