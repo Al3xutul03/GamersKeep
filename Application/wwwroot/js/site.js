@@ -67,4 +67,13 @@
       }, 0);
     });
   });
+
+  window.addEventListener('pageshow', () => {
+    document.querySelectorAll('form[data-submit-lock] button[type="submit"]').forEach(btn => {
+      if (btn.disabled && btn.dataset.originalText !== undefined) {
+        btn.disabled = false;
+        btn.textContent = btn.dataset.originalText;
+      }
+    });
+  });
 })();
