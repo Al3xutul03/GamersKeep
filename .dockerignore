@@ -12,6 +12,7 @@
 **/*.dbmdl
 **/*.jfm
 **/azds.yaml
+**/backups
 **/bin
 **/charts
 **/docker-compose*

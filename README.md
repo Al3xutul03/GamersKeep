@@ -109,6 +109,14 @@ dotnet test
 
 > Integration tests use **Testcontainers** (`mysql:8.4`), so Docker Desktop must be running when executing the full suite.
 
+### Automated Daily Database Backups
+
+The hosted service `DatabaseBackupWorker` automatically creates gzip-compressed SQL backups (`<db>_yyyyMMdd_HHmmss.sql.gz`) every day at `02:00 UTC` (plus a catch-up backup on startup if no backup exists from the last 24 hours) and prunes backups older than 7 days:
+
+- **In Docker (`.\debug.ps1`):** Uses `/usr/bin/mysqldump` inside the container and persists backups to the `./backups` folder on your host (preserved even across `-ResetDb`).
+- **Running locally (`dotnet run` / Visual Studio):** Uses `mysqldump` if installed, or automatically falls back to a built-in consistent-snapshot SQL exporter over `MySqlConnector`, saving files to `Application/backups/`.
+- Configure schedule, directory, retention, or enable/disable under the `DatabaseBackup` section in `Application/appsettings.json` (or via `DatabaseBackup__*` environment variables).
+
 ---
 
 ## Test Accounts

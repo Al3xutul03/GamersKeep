@@ -74,11 +74,15 @@ foreach ($p in $ports) {
     }
 }
 
+$backupsDir = Join-Path $PSScriptRoot 'backups'
+New-Item -ItemType Directory -Force -Path $backupsDir | Out-Null
+
 $runArgs = @(
     'run', '-d',
     '--name', $Name,
     '-p', "${Port}:8080",
     '-v', 'gamerskeep-data:/var/lib/mysql',
+    '-v', "${backupsDir}:/backups",
     '-e', "Stripe__SuccessUrl=http://localhost:${Port}/Checkout/Confirmation?session_id={CHECKOUT_SESSION_ID}",
     '-e', "Stripe__CancelUrl=http://localhost:${Port}/Checkout/Cancel?orderId={ORDER_ID}"
 )
