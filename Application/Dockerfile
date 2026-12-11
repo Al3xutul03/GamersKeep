@@ -21,8 +21,8 @@ USER root
 RUN apt-get update \
     && apt-get install -y --no-install-recommends mysql-server-core-8.0 mysql-client-core-8.0 \
     && rm -rf /var/lib/apt/lists/* \
-    && mkdir -p /var/lib/mysql /var/run/mysqld \
-    && chown -R "$APP_UID:$APP_UID" /var/lib/mysql /var/run/mysqld
+    && mkdir -p /var/lib/mysql /var/run/mysqld /backups \
+    && chown -R "$APP_UID:$APP_UID" /var/lib/mysql /var/run/mysqld /backups
 
 # Startup script: initialise + start MySQL, create the app database/user,
 # then run the app. If either process exits, the whole container stops.
@@ -120,13 +120,14 @@ RUN sed -i 's/\r$//' /usr/local/bin/start.sh && chmod 755 /usr/local/bin/start.s
 USER $APP_UID
 WORKDIR /app
 ENV Stripe__SuccessUrl="http://localhost:8080/Checkout/Confirmation?session_id={CHECKOUT_SESSION_ID}" \
-    Stripe__CancelUrl="http://localhost:8080/Checkout/Cancel?orderId={ORDER_ID}"
+    Stripe__CancelUrl="http://localhost:8080/Checkout/Cancel?orderId={ORDER_ID}" \
+    DatabaseBackup__Directory="/backups"
 EXPOSE 8080
 EXPOSE 8081
 # MySQL, only needs publishing if you want to inspect the DB from the host.
 EXPOSE 3306
-# Expose the data directory as a volume for persistence.
-VOLUME ["/var/lib/mysql"]
+# Expose the data and backup directories as volumes for persistence.
+VOLUME ["/var/lib/mysql", "/backups"]
 
 
 # This stage is used to build the service project

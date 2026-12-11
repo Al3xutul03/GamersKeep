@@ -1,6 +1,7 @@
-# Local secrets
+# Local secrets & database backups
 .env
 *.zip
+backups/
 
 # Build output / IDE
 **/bin/
